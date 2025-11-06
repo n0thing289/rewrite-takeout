@@ -3,6 +3,9 @@
     "Vue.volar",
     "dbaeumer.vscode-eslint",
     "EditorConfig.EditorConfig",
-    "esbenp.prettier-vscode"
+    "esbenp.prettier-vscode",
+    "jingwang37.element-plus-snippets",
+    "noxussj.element-plus",
+    "mxp131011.element-plus-doc",
   ]
 }

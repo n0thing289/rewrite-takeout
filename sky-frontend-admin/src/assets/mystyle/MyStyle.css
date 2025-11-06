@@ -1,0 +1,7 @@
+.el-container,el-header,el-aside,el-main,el-footer,div {
+  box-sizing: border-box;
+}
+body{
+  margin: 0;
+  padding: 0;
+}
