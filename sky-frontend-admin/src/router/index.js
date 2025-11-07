@@ -18,6 +18,12 @@ const router = createRouter({
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/login/LoginView.vue'),
     },
+    //dashboard页面
+    {
+      path: '/dashboard',
+      name: 'dashboard',
+      component: () => import('../views/dashboard/DashboardView.vue'),
+    },
   ],
 })
 

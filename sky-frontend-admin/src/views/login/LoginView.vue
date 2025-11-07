@@ -3,12 +3,24 @@
     <div class="container">
       <!-- 左侧 -->
       <div class="aside">
-        <el-image src="src\assets\login\login-l.png" lazy loading="lazy" fit="fill" class="img"></el-image>
+        <el-image
+          src="src\assets\login\login-l.png"
+          lazy
+          loading="lazy"
+          fit="fill"
+          class="img"
+        ></el-image>
       </div>
       <!-- 右侧 -->
       <div class="main">
         <div class="main-header">
-          <el-image src="src\assets\login\icon_logo.png" lazy loading="lazy" fit="fill" class="img"></el-image>
+          <el-image
+            src="src\assets\login\icon_logo.png"
+            lazy
+            loading="lazy"
+            fit="fill"
+            class="img"
+          ></el-image>
         </div>
 
         <div class="main-input">
@@ -33,17 +45,18 @@
       </div>
     </div>
   </div>
-
 </template>
 
-
 <script setup>
-import { ref } from 'vue';
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-const username = ref('');
-const password = ref('');
+const router = useRouter()
+const username = ref('')
+const password = ref('')
 const login = () => {
-  console.log("login >>>", "username=" + username.value + "&password=" + password.value);
+  console.log('login >>>', 'username=' + username.value + '&password=' + password.value)
+  router.push('/dashboard')
 }
 </script>
 
@@ -56,7 +69,6 @@ const login = () => {
   align-items: center;
   background-color: rgba(50, 50, 50, 1);
 
-
   .container {
     height: 500px;
     width: 1000px;
@@ -64,7 +76,6 @@ const login = () => {
     flex-wrap: nowrap;
     border-radius: 20px;
     overflow: hidden;
-
 
     .aside {
       height: 100%;
@@ -108,6 +119,5 @@ const login = () => {
       }
     }
   }
-
 }
 </style>

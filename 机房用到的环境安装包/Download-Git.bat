@@ -1,0 +1,2 @@
+powershell -Command "Invoke-WebRequest -Uri 'https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/Git for Windows v2.51.2.windows.1/Git-2.51.2-64-bit.exe' -OutFile 'C:\Users\Administrator\Downloads\Git-2.51.2-64-bit.exe'"
+pause
