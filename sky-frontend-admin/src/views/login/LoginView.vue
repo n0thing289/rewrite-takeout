@@ -52,10 +52,14 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const username = ref('')
-const password = ref('')
+const username = ref('admin')
+const password = ref('admin')
 const login = () => {
   console.log('login >>>', 'username=' + username.value + '&password=' + password.value)
+  //假装登陆
+  localStorage.setItem('user_account', JSON.stringify({
+    username:username.value,
+    password:password.value}));
   router.push('/dashboard')
 }
 </script>
