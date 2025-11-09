@@ -1,40 +1,42 @@
 <template>
-  <el-container class="layout">
+  <el-container class="HomeViewLayout">
     <el-header class="header">
       <!-- logo -->
-      <el-row align="middle" class="row">
-        <el-col :span="3">
-          <el-image class="img" src="src\assets\login\icon_logo.png" fit="fill" lazy loading="lazy" />
+      <el-row justify="space-between" class="row">
+        <el-col :span="12">
+          <!-- left -->
+          <el-row :gutter="0" justify="start" align="middle" style="height :100%;">
+            <el-col :span="5">
+              <el-image class="img" src="src\assets\login\icon_logo.png" fit="fill" lazy loading="lazy" />
+            </el-col>
+            <el-col :span="2">
+              <el-button size="small">
+                <el-icon>
+                  <Fold />
+                </el-icon>
+              </el-button>
+            </el-col>
+            <el-col :span="2">
+              <el-text tag="mark">营业中</el-text>
+            </el-col>
+          </el-row>
         </el-col>
-        <el-col :span="1">
-          <el-button size="small">
-            <el-icon>
-              <Fold />
-            </el-icon>
-          </el-button>
-        </el-col>
-        <el-col :span="2">
-          <el-text tag="mark">营业中</el-text>
-        </el-col>
-        <el-col :span="13"></el-col>
-        <el-col :span="3">
-          <el-button>
-            <el-icon>
-              <Clock />
-            </el-icon>
-            营业状态设置</el-button>
-        </el-col>
-        <el-col :span="2">
-
-          <el-select v-model="value" placeholder="管理员">
-            <!-- <el-option
-          v-for="item in options"
-          :key="item.value"
-          :label="item.label"
-          :value="管理员"
-        /> -->
-          </el-select>
-
+        <el-col :span="12">
+          <el-row justify="end" align="middle" style="height:100%;">
+            <el-col :span="5">
+              <el-button>
+                <el-icon>
+                  <Clock />
+                </el-icon>
+                营业状态设置
+              </el-button>
+            </el-col>
+            <el-col :span="4">
+              <el-select v-model="value" placeholder="管理员">
+                <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
+            </el-col>
+          </el-row>
         </el-col>
       </el-row>
 
@@ -123,10 +125,23 @@
   </el-container>
 </template>
 
-<script setup></script>
+<script setup>
+import { ref } from 'vue';
+const value = ref('');
+const options = ref([
+  {
+    label: '修改密码',
+    value: '修改密码'
+  },
+  {
+    label: '退出登陆',
+    value: '退出登陆'
+  }
+]);
+</script>
 
 <style lang="scss" scoped>
-.layout {
+.HomeViewLayout {
   height: 100%;
   width: 100%;
 
@@ -139,10 +154,6 @@
     .row {
       width: 100%;
       height: 100%;
-
-      .img {
-        width: 150px;
-      }
     }
   }
 

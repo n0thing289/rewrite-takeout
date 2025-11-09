@@ -1,9 +1,8 @@
 <template>
   <div class="header">
     <div class="meta">
-      <el-text type="primary" class="title">{{title}}</el-text>
-      <el-text type="info" class="date"
-        v-if="isNeedDateTitle">2025.02.24</el-text>
+      <el-text type="primary" class="title">{{ title }}</el-text>
+      <el-text type="info" class="date" v-if="isNeedDateTitle">2025.02.24</el-text>
     </div>
     <div class="link">
       <el-link type="info" href="" target="_blank">
@@ -18,16 +17,16 @@
 
 <script lang="js" setup>
 defineProps({
-  title:{
-    type:String,
+  title: {
+    type: String,
     default: "请输入标题"
   },
-  linkTitle:{
-    type:String,
+  linkTitle: {
+    type: String,
     default: "请输入链接文字"
   },
-  isNeedDateTitle:{
-    type:Boolean,
+  isNeedDateTitle: {
+    type: Boolean,
     default: false
   }
 })
@@ -35,6 +34,7 @@ defineProps({
 
 <style lang="scss" scoped>
 .header {
+  width: 100%;
   height: 40px;
   // border: 1px rgb(214, 214, 148) solid;
   display: flex;
@@ -65,4 +65,3 @@ defineProps({
   }
 }
 </style>
-

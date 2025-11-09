@@ -62,14 +62,14 @@ const router = createRouter({
 
 const isAuthenticated = () => {
   const user_account = JSON.parse(localStorage.getItem('user_account'));
-  console.log(user_account);
+  // console.log(user_account);
   if (user_account == null) return false;
   if (user_account.password == "admin") return true;//校验通过
   return false;//校验失败
 }
 router.beforeEach((to, from) => {
-  console.log(to);
-  console.log(from);
+  // console.log(to);
+  // console.log(from);
   //
   if (to.path !== '/login' && !isAuthenticated()) {
     return '/login';

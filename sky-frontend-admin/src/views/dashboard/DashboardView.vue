@@ -1,66 +1,26 @@
 <template>
-  <!-- 第一栏 -->
-  <div class="box">
-    <div class="header">
-      <div class="meta">
-        <el-text type="primary" class="title">今日数据</el-text>
-        <el-text type="info" class="date">2025.02.24</el-text>
-      </div>
-      <div class="link">
-        <el-link type="info" href="" target="_blank">
-          详细数据
-          <el-icon>
-            <ArrowRight />
-          </el-icon>
-        </el-link>
-      </div>
+  <div class="DashboardViewLayout">
+    <!-- 第一栏 -->
+    <div class="box publicBackgroundStyle">
+      <HeaderCard title="今日数据" isNeedDateTitle linkTitle="详细数据" />
+      <BodyCard>
+        <ItemCard title="营业额" :content="'$1000'" isVertical>
+        </ItemCard>
+        <ItemCard title="有效订单" :content="1" isVertical>
+        </ItemCard>
+        <ItemCard title="订单完成率" :content="'1%'" isVertical>
+        </ItemCard>
+        <ItemCard title="平均客单价" :content="'$100'" isVertical>
+        </ItemCard>
+        <ItemCard title="新增客户" :content="0" isVertical>
+        </ItemCard>
+      </BodyCard>
     </div>
-
-    <div class="body">
-      <div class="row">
-        <div class="item">
-          <text class="title">营业额</text>
-          <text class="content">$123</text>
-        </div>
-        <div class="item">
-          <text class="title">营业额</text>
-          <text class="content">$123</text>
-        </div>
-        <div class="item">
-          <text class="title">订单完成率</text>
-          <text class="content">10%</text>
-        </div>
-        <div class="item">
-          <text class="title">平均客单价</text>
-          <text class="content">$100</text>
-        </div>
-        <div class="item">
-          <text class="title">新增客户</text>
-          <text class="content">0</text>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div style="width: 100%; height: 15px;"></div>
-  <!-- 第二栏 -->
-  <div class="box2">
-    <div class="header">
-      <div class="meta">
-        <el-text type="primary" class="title">订单管理</el-text>
-        <el-text type="info" class="date">2025.02.24</el-text>
-      </div>
-      <div class="link">
-        <el-link type="info" href="" target="_blank">
-          订单明细
-          <el-icon>
-            <ArrowRight />
-          </el-icon>
-        </el-link>
-      </div>
-    </div>
-
-    <div class="body">
-      <div class="row">
+    <div style="width: 100%; height: 15px;"></div>
+    <!-- 第二栏 -->
+    <div class="row2 publicBackgroundStyle">
+      <HeaderCard title="订单管理" isNeedDateTitle linkTitle="订单明细" />
+      <BodyCard>
         <ItemCard title="待接单" :content="1">
           <template #icon>
             <el-icon>
@@ -96,210 +56,216 @@
             </el-icon>
           </template>
         </ItemCard>
+      </BodyCard>
+    </div>
+    <div style="width: 100%;height: 15px;"></div>
+    <!-- 第三栏 -->
+    <div class="row3">
+      <div class="box3 publicBackgroundStyle">
+        <HeaderCard title="菜品总览" :isNeedDateTitle="false" linkTitle="菜品管理"></HeaderCard>
+        <BodyCard>
+          <!-- itemcard -->
+          <ItemCard title="已起售" :content="111">
+            <template #icon>
+              <el-icon>
+                <CircleCheck />
+              </el-icon>
+            </template>
+          </ItemCard>
+          <ItemCard title="已停售" :content="121">
+            <template #icon>
+              <el-icon>
+                <CircleClose />
+              </el-icon>
+            </template>
+          </ItemCard>
+
+          <ItemCard title="新增菜品" isBtn>
+          </ItemCard>
+        </BodyCard>
+      </div>
+      <div class="box3 publicBackgroundStyle">
+        <HeaderCard title="套餐总览" :isNeedDateTitle="false" linkTitle="套餐管理"></HeaderCard>
+        <BodyCard>
+          <!-- itemcard -->
+          <ItemCard title="已起售" :content="11">
+            <template #icon>
+              <el-icon>
+                <CircleCheck />
+              </el-icon>
+            </template>
+          </ItemCard>
+          <ItemCard title="已停售" :content="0">
+            <template #icon>
+              <el-icon>
+                <CircleClose />
+              </el-icon>
+            </template>
+          </ItemCard>
+
+          <ItemCard title="新增套餐" isBtn>
+          </ItemCard>
+        </BodyCard>
+      </div>
+    </div>
+    <div style="width: 100%;height: 15px;"></div>
+    <!-- 第四栏 -->
+    <div class="row4 publicBackgroundStyle">
+      <div class="header">
+        <span>订单信息</span>
+        <el-radio-group class="btn" v-model="isCollapse" fill="rgb(253, 193, 0)" text-color="black">
+          <el-radio-button :value="false">待接单</el-radio-button>
+          <el-radio-button :value="true">待派送</el-radio-button>
+        </el-radio-group>
+      </div>
+      <div class="body">
+        <el-table :data="tableData" style="width: 100%">
+          <el-table-column prop="date" label="Date" width="180" />
+          <el-table-column prop="name" label="Name" width="180" />
+          <el-table-column prop="address" label="Address" />
+        </el-table>
       </div>
     </div>
   </div>
-  <div style="width: 100%;height: 15px;"></div>
-  <!-- 第三栏 -->
-  <div class="box3">
-    <HeaderCard title="菜品总览" :isNeedDateTitle="false" linkTitle="菜品管理"></HeaderCard>
-    <BodyCard>
-      <!-- itemcard -->
-      <ItemCard title="已起售" :content="111">
-        <template #icon>
-          <el-icon>
-            <CircleCheck />
-          </el-icon>
-        </template>
-      </ItemCard>
-    </BodyCard>
-  </div>
-
 </template>
 
 <script setup>
 import ItemCard from '@/components/dashboard/ItemCard.vue';
 import HeaderCard from '@/components/dashboard/HeaderCard.vue';
 import BodyCard from '@/components/dashboard/BodyCard.vue';
-import BoxCard from '@/components/dashboard/BoxCard.vue';
+import { ref } from 'vue';
+// import BoxCard from '@/components/dashboard/BoxCard.vue';
+
+const isCollapse = ref(false);
 </script>
 
 <style lang="scss" scoped>
-.box {
-  // border: 1px red solid;
-  background-color: rgb(255, 255, 255);
-  /* x 偏移量 | y 偏移量 | 阴影模糊半径 | 阴影扩散半径 | 阴影颜色 */
-  box-shadow: 0px 0px 20px 1px rgba(0, 0, 0, 0.2);
+.DashboardViewLayout {
 
-  .header {
-    height: 40px;
-    // border: 1px rgb(214, 214, 148) solid;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: center;
-
-    .meta {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding-left: 15px;
-      padding-top: 15px;
-
-      .title {
-        color: black;
-        font-size: large;
-        font-weight: bold;
-        margin-right: 6px;
-      }
-
-      .date {}
-    }
-
-    .link {
-      padding-top: 15px;
-      padding-right: 15px;
-    }
-  }
-
-  .body {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-
-    .row {
-      width: calc(100% - 30px);
-      display: flex;
-      justify-content: space-between;
-
-      .item {
-        width: 200px;
-        height: 100px;
-        background-color: rgb(238, 209, 134);
-        display: flex;
-        flex-direction: column;
-
-        margin-top: 8px;
-        margin-bottom: 10px;
-
-        border-radius: 10px;
-
-        .title {
-          padding-top: 10px;
-          padding-left: 5px;
-          font-size: medium;
-        }
-
-        .content {
-          padding-top: 10px;
-          padding-left: 5px;
-          font-size: x-large;
-          font-weight: bold;
-        }
-      }
-    }
-
-  }
-
-  //el-col实现一行5个均分
-  // .el-col-5 {
-  //   width: 20%;
-  //   max-width: 20%; //加了这一个就有效了1210/5=242, 每一个的宽度应该是242才对,但是不加这个是252
-
+  // .background {
+  //   // border: 1px red solid;
+  //   background-color: rgb(255, 255, 255);
+  //   /* x 偏移量 | y 偏移量 | 阴影模糊半径 | 阴影扩散半径 | 阴影颜色 */
+  //   box-shadow: 0px 0px 20px 1px rgba(0, 0, 0, 0.2);
   // }
 
-}
+  .box {
+    // .header {
+    //   height: 40px;
+    //   // border: 1px rgb(214, 214, 148) solid;
+    //   display: flex;
+    //   flex-wrap: nowrap;
+    //   justify-content: space-between;
+    //   align-items: center;
 
-.box2 {
-  // border: 1px red solid;
-  background-color: rgb(255, 255, 255);
-  /* x 偏移量 | y 偏移量 | 阴影模糊半径 | 阴影扩散半径 | 阴影颜色 */
-  box-shadow: 0px 0px 20px 1px rgba(0, 0, 0, 0.2);
+    //   .meta {
+    //     display: flex;
+    //     justify-content: center;
+    //     align-items: center;
+    //     padding-left: 15px;
+    //     padding-top: 15px;
 
-  .header {
-    height: 40px;
-    // border: 1px rgb(214, 214, 148) solid;
+    //     .title {
+    //       color: black;
+    //       font-size: large;
+    //       font-weight: bold;
+    //       margin-right: 6px;
+    //     }
+
+    //     .date {}
+    //   }
+
+    //   .link {
+    //     padding-top: 15px;
+    //     padding-right: 15px;
+    //   }
+    // }
+
+    // .body {
+    //   width: 100%;
+    //   display: flex;
+    //   justify-content: center;
+
+    //   .row {
+    //     width: calc(100% - 30px);
+    //     display: flex;
+    //     justify-content: space-between;
+
+    //     .item {
+    //       width: 200px;
+    //       height: 100px;
+    //       background-color: rgb(238, 209, 134);
+    //       display: flex;
+    //       flex-direction: column;
+
+    //       margin-top: 8px;
+    //       margin-bottom: 10px;
+
+    //       border-radius: 10px;
+
+    //       .title {
+    //         padding-top: 10px;
+    //         padding-left: 5px;
+    //         font-size: medium;
+    //       }
+
+    //       .content {
+    //         padding-top: 10px;
+    //         padding-left: 5px;
+    //         font-size: x-large;
+    //         font-weight: bold;
+    //       }
+    //     }
+    //   }
+
+    // }
+  }
+
+  .row2 {
+    .el-icon {
+      font-size: x-large;
+    }
+  }
+
+
+  .row3 {
     display: flex;
-    flex-wrap: nowrap;
     justify-content: space-between;
-    align-items: center;
 
-    .meta {
+    .box3 {
+      width: calc(50% - 10px);
+    }
+  }
+
+  .row4 {
+    .header {
+      width: 100%;
+      height: 40px;
+      // border: 1px rgb(214, 214, 148) solid;
       display: flex;
-      justify-content: center;
+      flex-wrap: nowrap;
+      justify-content: space-between;
       align-items: center;
       padding-left: 15px;
       padding-top: 15px;
 
-      .title {
+      span {
         color: black;
         font-size: large;
         font-weight: bold;
-        margin-right: 6px;
+
       }
 
-      .date {}
-    }
-
-    .link {
-      padding-top: 15px;
-      padding-right: 15px;
-    }
-  }
-
-  .body {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-
-    .row {
-      width: calc(100% - 30px);
-      display: flex;
-      justify-content: space-between;
-
-      .item {
-        width: 200px;
-        height: 60px;
-        background-color: rgb(238, 209, 134);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
-        margin-top: 8px;
-        margin-bottom: 10px;
-
-        border-radius: 10px;
-
-        .left {
-          display: flex;
-          // justify-content: flex-start;
-          align-items: center;
-          color: black;
-          padding-left: 5px;
-
-          .el-icon {
-            font-size: x-large;
-          }
-
-          text {
-            font-size: medium;
-          }
-        }
-
-        .content {
-          font-size: x-large;
-          font-weight: bold;
-          padding-right: 7px;
-        }
+      .btn {
+        padding-right: 15px;
       }
     }
 
+    .body {
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
   }
-}
-.box3{
-    // border: 1px red solid;
-      background-color: rgb(255, 255, 255);
-      /* x 偏移量 | y 偏移量 | 阴影模糊半径 | 阴影扩散半径 | 阴影颜色 */
-      box-shadow: 0px 0px 20px 1px rgba(0, 0, 0, 0.2);
 }
 </style>

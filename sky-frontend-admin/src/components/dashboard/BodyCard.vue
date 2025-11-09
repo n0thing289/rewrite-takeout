@@ -20,6 +20,7 @@
     width: calc(100% - 30px);
     display: flex;
     justify-content: space-between;
+    column-gap: 10px;
   }
 }
 </style>

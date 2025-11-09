@@ -1,11 +1,29 @@
 //import './assets/main.css'
+//自己的样式
 import './assets/mystyle/MyStyle.css'
+//vue
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-import * as ElementPlusIconsVue from '@element-plus/icons-vue'
-
 import App from './App.vue'
 import router from './router'
+//pinia
+import { createPinia } from 'pinia'
+//elementplus 图标
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+//echarts 和 echarts插件
+import Echarts from 'vue-echarts';
+import { use } from "echarts/core";
+import { CanvasRenderer } from 'echarts/renderers'
+import { BarChart, LineChart } from 'echarts/charts'// 引入柱状图图表，图表后缀都为 Chart
+import { GridComponent, TooltipComponent, TitleComponent } from 'echarts/components'
+use([
+  CanvasRenderer,
+  BarChart,
+  LineChart,
+  GridComponent,
+  TooltipComponent,
+  TitleComponent
+
+]);
 
 const app = createApp(App)
 //注册pinna
@@ -16,4 +34,7 @@ app.use(router)
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
+//引入echarts的插件, 然后就可以用组件的方式使用
+app.component('e-charts', Echarts)
 app.mount('#app')
+

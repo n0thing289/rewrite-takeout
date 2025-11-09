@@ -1,0 +1,34 @@
+
+ <el-col :span="3">
+          <el-image class="img" src="src\assets\login\icon_logo.png" fit="fill" lazy loading="lazy" />
+        </el-col>
+        <el-col :span="1">
+          <el-button size="small">
+            <el-icon>
+              <Fold />
+            </el-icon>
+          </el-button>
+        </el-col>
+        <el-col :span="1">
+          <el-text tag="mark">营业中</el-text>
+        </el-col>
+        <el-col :span="14"></el-col>
+        <el-col :span="2">
+          <el-button>
+            <el-icon>
+              <Clock />
+            </el-icon>
+            营业状态设置</el-button>
+        </el-col>
+        <el-col :span="2">
+
+          <el-select v-model="value" placeholder="管理员">
+            <!-- <el-option
+          v-for="item in options"
+          :key="item.value"
+          :label="item.label"
+          :value="管理员"
+        /> -->
+          </el-select>
+
+        </el-col>
