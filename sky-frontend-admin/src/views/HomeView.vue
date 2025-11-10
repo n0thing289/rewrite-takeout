@@ -47,7 +47,7 @@
         <el-col :span="3">
           <el-aside class="aside">
             <!-- 左侧菜单导航 -->
-            <el-menu router default-active="/dashboard" :mode="vertical">
+            <el-menu router :default-active="useRoute().fullPath" mode="vertical">
               <div style="width: 100%;height: 30px;">
 
               </div>
@@ -126,7 +126,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 const value = ref('');
 const options = ref([
   {
@@ -138,6 +138,11 @@ const options = ref([
     value: '退出登陆'
   }
 ]);
+import { useRoute, useRouter } from 'vue-router';
+onMounted(() => {
+  console.log(useRoute());
+  if (useRoute().path === '/') useRouter().push('/dashboard');
+})
 </script>
 
 <style lang="scss" scoped>

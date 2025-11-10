@@ -9,6 +9,9 @@ import router from './router'
 import { createPinia } from 'pinia'
 //elementplus 图标
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+//elementplus 国际化
+import ElementPlus from 'element-plus'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
 //echarts 和 echarts插件
 import Echarts from 'vue-echarts';
 import { use } from "echarts/core";
@@ -34,6 +37,10 @@ app.use(router)
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
+//开启elementplus国际化
+app.use(ElementPlus, {
+  locale: zhCn,
+})
 //引入echarts的插件, 然后就可以用组件的方式使用
 app.component('e-charts', Echarts)
 app.mount('#app')

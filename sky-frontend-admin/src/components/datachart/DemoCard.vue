@@ -9,7 +9,7 @@
     <!-- 投top10表格 -->
     <div class="public top10" v-else>
       <el-scrollbar>
-        <el-row :gutter="10" v-for="item in top10Arr" :key="item.name">
+        <el-row :gutter="0" v-for="item in top10Arr" :key="item.name">
           <el-col :span="4">
             <el-text type="primary" class="text">{{ item.name }}</el-text>
           </el-col>
@@ -152,9 +152,21 @@ onMounted(() => {
   .chart {}
 
   .top10 {
+    width: 100%;
+
+    .el-scrollbar {
+      width: 100%;
+    }
 
     .el-row {
+      width: 100%;
       margin-bottom: 40px;
+
+      :deep(.el-col:first-child) {
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 5px;
+      }
     }
 
     .text {
@@ -165,7 +177,7 @@ onMounted(() => {
     }
 
     .el-progress {
-      width: calc(100% - 10px);
+      width: calc(100% - 20px);
     }
 
     .el-progress :deep(.el-progress-bar__inner) {

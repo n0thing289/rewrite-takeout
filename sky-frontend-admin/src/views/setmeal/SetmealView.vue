@@ -1,12 +1,15 @@
 <template>
-  <div>套餐管理视图!!!</div>
-  <div>套餐管理视图!!!</div>
-  <div>套餐管理视图!!!</div>
-  <div>套餐管理视图!!!</div>
-  <div>套餐管理视图!!!</div>
-
+  <div class="SetmealViewLayout">
+  </div>
 </template>
 
-<script setup></script>
+<script setup>
 
-<style lang="scss" scoped></style>
+</script>
+
+<style lang="scss" scoped>
+.SetmealViewLayout {
+  width: 100%;
+
+}
+</style>

@@ -11,30 +11,37 @@ const router = createRouter({
       children: [
         {//工作台
           path: 'dashboard',
+          name:'dashboard',
           component: () => import('../views/dashboard/DashboardView.vue'),
         },
         {//数据报表
           path: 'datachart',
+          name: 'datachart',
           component: () => import('../views/datachart/DataChartView.vue'),
         },
         {//订单管理
           path: 'order',
+          name: 'order',
           component: () => import('../views/order/OrderView.vue'),
         },
         {//套餐管理
           path: 'setmeal',
+          name: 'setmeal',
           component: () => import('../views/setmeal/SetmealView.vue'),
         },
         {//菜品管理
           path: 'dish',
+          name: 'dish',
           component: () => import('../views/dish/DishView.vue'),
         },
         {//分类管理
           path: 'classify',
+          name: 'classify',
           component: () => import('../views/classify/ClassifyView.vue'),
         },
         {//员工管理
           path: 'employee',
+          name: 'employee',
           component: () => import('../views/employee/EmployeeView.vue'),
         }
       ]
@@ -48,15 +55,6 @@ const router = createRouter({
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/login/LoginView.vue'),
     },
-    //home页面
-    // {
-    //   path: '/dashboard',
-    //   name: 'dashboard',
-    //   component: () => import('../views/dashboard/DashboardView.vue'),
-
-    // },
-    //dashboard页面
-
   ],
 })
 
