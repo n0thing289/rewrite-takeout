@@ -1,6 +1,6 @@
 <template>
   <div class="MySearchHeaderComponentLayout">
-    <el-row :gutter="0">
+    <el-row :gutter="0" justify="space-between" align="middle">
       <!-- 左侧 -->
       <el-col :span="18" class="left">
         <!-- <div>
@@ -19,7 +19,7 @@
           <div><el-button>查询</el-button></div> -->
         <slot name="left"></slot>
       </el-col>
-      
+
       <!-- 右侧 -->
       <el-col :span="24 - 18" class="right">
         <slot name="right"></slot>
@@ -40,25 +40,56 @@
     display: flex;
     padding-top: 20px;
     padding-left: 20px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
 
-    div {
+
+    :deep(.item) {
+      flex: 4;
       height: 100%;
       display: flex;
       flex-wrap: nowrap;
       justify-content: flex-start;
       align-items: center;
-      padding-right: 10px;
+      padding-right: 5px;
 
-      span {
+      .left {
         min-width: fit-content;
         font-size: small;
         padding-right: 5px;
+        // flex:1;
       }
 
+      .right {
+
+        flex-basis: 180px;
+
+        .orderview-el-input {
+          width: 100%;
+        }
+
+        .orderview-el-date-picker {
+          width: 100%;
+        }
+
+        .setmeal-el-input {
+          width: 100%;
+        }
+
+        .setmeal-el-select {
+          width: 100%;
+        }
+      }
+
+      // :deep(.item:last-child) {
+      //   padding-left: 5px;
+      // }
     }
 
-    div:last-child {
-      padding-left: 5px;
+    :deep(.item:last-child) {
+      flex: 1;
+      padding: 0;
     }
   }
 }

@@ -1,7 +1,7 @@
 <template>
   <!-- 头栏 -->
   <div class="MyRadioComponentLayout">
-    <el-row :gutter="0" align="middle" justify="space-between">
+    <el-row :gutter="0" align="middle" justify="starts">
       <el-col :span="12" class="left">
         <!-- <el-radio-group v-model="value" @change="(e) => { value = e; }">
             <el-radio-button label="全部订单" :value="0"></el-radio-button>
@@ -41,7 +41,7 @@
       justify-content: flex-start;
       align-items: center;
 
-      .el-text {
+      :deep(.el-text) {
         width: fit-content;
         padding-left: 10px;
         white-space: nowrap;
@@ -49,7 +49,7 @@
       }
 
       :deep(.el-radio-group) {
-        flex: 1;
+        flex: 2;
         height: 100%;
         width: 100%;
         display: flex;
@@ -68,7 +68,6 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        // color: yellowgreen;
       }
     }
 

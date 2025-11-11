@@ -20,25 +20,45 @@
     <!-- 表格主体 -->
     <div class="main publicBackgroundStyle">
       <MySearchHeaderComponent>
-        
-      </MySearchHeaderComponent>
-      <div class="header">
-        <div>
-          <span>订单号:</span>
-          <el-input v-model="input" placeholder="请填写订单号" />
-        </div>
-        <div>
-          <span>手机号:</span>
-          <el-input v-model="input" placeholder="请填写手机号" />
-        </div>
-        <div>
-          <span>下单时间:</span>
-          <el-date-picker v-model="value2" type="daterange" unlink-panels range-separator="至" start-placeholder="开始日期"
-            end-placeholder="结束日期" :shortcuts="shortcuts" size="default" />
-        </div>
-        <div><el-button>查询</el-button></div>
-      </div>
+        <template #left>
+          <div class="item">
+            <div class="left">
+              <span>订单号:</span>
+            </div>
+            <div class="right">
+              <el-input v-model="input" placeholder="请填写订单号" class="orderview-el-input" />
+            </div>
+          </div>
 
+          <div class="item">
+            <div class="left">
+              <span>手机号:</span>
+            </div>
+            <div class="right">
+              <el-input v-model="input" placeholder="请填写手机号" class="orderview-el-input" />
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <span>下单时间:</span>
+            </div>
+            <div class="right">
+              <el-date-picker v-model="value2" type="daterange" unlink-panels range-separator="至"
+                start-placeholder="开始日期" end-placeholder="结束日期" :shortcuts="shortcuts" size="default"
+                class="orderview-el-date-picker" />
+
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="right">
+              <el-button @click="console.log(input)">查询</el-button>
+            </div>
+          </div>
+        </template>
+      </MySearchHeaderComponent>
+      <!-- 表格 -->
       <div class="table">
         <el-table :data="tableData" style="width: 100%">
           <el-table-column type="selection" width="55" />
@@ -72,6 +92,16 @@ import MyHeaderComponent from '@/components/public-components/MyRadioGroupCompon
 import MySearchHeaderComponent from '@/components/public-components/MySearchHeaderComponent.vue';
 
 const value = ref(0);
+const value2 = ref(0);
+const input = ref('');
+const shortcuts = ref([
+  {
+    text: 'lastweek',
+    onClick: () => {
+      console.log('lastweek');
+    }
+  }
+]);
 const tableData = [
   {
     id: 13823887397,
@@ -116,33 +146,6 @@ const tableData = [
 <style lang="scss" scoped>
 .OrderViewLayout {
   .main {
-    .header {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      padding-top: 20px;
-      padding-left: 20px;
-
-      div {
-        height: 100%;
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        align-items: center;
-        padding-right: 10px;
-
-        span {
-          min-width: fit-content;
-          font-size: small;
-          padding-right: 5px;
-        }
-
-      }
-
-      div:last-child {
-        padding-left: 5px;
-      }
-    }
 
     .table {
       padding-top: 10px;
