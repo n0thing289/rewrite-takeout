@@ -27,16 +27,63 @@
           </div>
           <div class="item">
             <div class="right">
-              <el-button @click="console.log(value)">查询</el-button>
+              <MyButtonComponent black>
+                <el-button @click="console.log(value)">查询</el-button>
+              </MyButtonComponent>
             </div>
           </div>
         </template>
+
+        <template #right>
+          <MyButtonComponent red>
+            <el-button type="default">批量删除</el-button>
+          </MyButtonComponent>
+
+          <MyButtonComponent yellow>
+            <el-button type="default">+ 新建套餐</el-button>
+          </MyButtonComponent>
+        </template>
       </MySearchHeaderComponent>
+    </div>
+
+    <div class="main">
+      <!-- 表格 -->
+      <div class="table">
+        <el-table :data="tableData" style="width: 100%">
+          <el-table-column type="selection" width="55" align="center" />
+          <el-table-column prop="setmealName" label="套餐名称" width="100" align="center" />
+          <el-table-column prop="imgUrl" label="图片" width="120" align="center">
+            <template #default="scope">
+              <el-image style="width: 100px; height: 100px" :src="scope.row.imgUrl" fit="fill" />
+            </template>
+          </el-table-column>
+          <el-table-column prop="classify" label="套餐分类" width="120" align="center" />
+          <el-table-column prop="price" label="套餐价" width="120" align="center" />
+          <el-table-column prop="status" label="售卖状态" align="center" />
+          <el-table-column prop="lastOperationTime" label="最后操作时间" align="center" />
+          <el-table-column prop="opration" label="操作" align="center">
+            <template #default="scope">
+              <div>
+                <el-button size="small" type="primary" @click="handleEdit(scope.$index, scope.row)">
+                  取消
+                </el-button>
+                <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">
+                  查看
+                </el-button>
+                <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">
+                  停售
+                </el-button>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import MyButtonComponent from '@/components/public-components/MyButtonComponent.vue';
 import MySearchHeaderComponent from '@/components/public-components/MySearchHeaderComponent.vue';
 import { ref } from 'vue';
 const value = ref('');
@@ -51,11 +98,27 @@ const options = ref([
     value: '退出登陆'
   }
 ]);
+const tableData = ref([
+  {
+    id: 19897987,
+    setmealName: '超值套餐1',
+    imgUrl: 'https://ts3.tc.mm.bing.net/th/id/OIP-C.G_yfHiP_RTNUcIrEn4IAugHaE7?w=310&h=198&c=7&rs=1&bgcl=fffffe&r=0&o=6&cb=ucfimgc1&dpr=1.5&pid=23.1',
+    classify: '川菜',
+    price: 99,
+    status: "已起售",
+    lastOperationTime: "2025-11-11",
+  }
+]);
 </script>
 
 <style lang="scss" scoped>
 .SetmealViewLayout {
   width: 100%;
 
+  .header {}
+
+  .main {
+    .table {}
+  }
 }
 </style>

@@ -34,11 +34,14 @@
 
 <style lang="scss" scoped>
 .MySearchHeaderComponentLayout {
+  padding-top: 20px;
+  padding-bottom: 20px;
+
   .left {
     width: 100%;
     height: 100%;
     display: flex;
-    padding-top: 20px;
+
     padding-left: 20px;
     flex-wrap: nowrap;
     justify-content: flex-start;
@@ -62,8 +65,7 @@
       }
 
       .right {
-
-        flex-basis: 180px;
+        flex-basis: 200px;
 
         .orderview-el-input {
           width: 100%;
@@ -71,6 +73,7 @@
 
         .orderview-el-date-picker {
           width: 100%;
+
         }
 
         .setmeal-el-input {
@@ -91,6 +94,14 @@
       flex: 1;
       padding: 0;
     }
+  }
+
+  .right {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 20px;
   }
 }
 </style>

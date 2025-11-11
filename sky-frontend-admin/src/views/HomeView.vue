@@ -149,9 +149,9 @@ onMounted(() => {
 .HomeViewLayout {
   height: 100%;
   width: 100%;
-
+  max-width: 100%;
   .header {
-    width: 100vw;
+    width: 100%;
     height: 60px;
     background: rgb(255, 162, 60);
     background: linear-gradient(90deg, rgba(255, 162, 60, 1) 0%, rgba(255, 156, 33, 1) 100%, rgba(255, 215, 0, 1) 100%);
@@ -163,7 +163,7 @@ onMounted(() => {
   }
 
   .asidemain {
-    width: 100vw;
+    width: 100%;
     height: calc(100vh - 60px); //依赖.header的height
 
     .row {
@@ -229,14 +229,11 @@ onMounted(() => {
       .main {
         width: 100%;
         height: 100%;
+        max-width: 100%;
         // border: 1px gold solid;
         background-color: #fffbfb;
       }
     }
-
-
-
-
   }
 }
 </style>
