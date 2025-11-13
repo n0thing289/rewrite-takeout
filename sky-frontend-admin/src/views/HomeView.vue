@@ -47,7 +47,7 @@
         <el-col :span="3">
           <el-aside class="aside">
             <!-- 左侧菜单导航 -->
-            <el-menu router :default-active="useRoute().fullPath" mode="vertical">
+            <el-menu router :default-active="defaultActive()" mode="vertical">
               <div style="width: 100%;height: 30px;">
 
               </div>
@@ -115,12 +115,17 @@
         </el-col>
         <el-col :span="21">
           <el-main class="main">
-            <router-view />
+            <!-- <transition name="el-fade-in-linear">
+              <router-view />
+            </transition> -->
+            <router-view v-slot="{ Component }">
+              <transition name="el-fade-in-linear">
+                <component :is="Component" />
+              </transition>
+            </router-view>
           </el-main>
         </el-col>
       </el-row>
-
-
     </el-container>
   </el-container>
 </template>
@@ -140,9 +145,15 @@ const options = ref([
 ]);
 import { useRoute, useRouter } from 'vue-router';
 onMounted(() => {
-  console.log(useRoute());
+  // console.log(useRoute());
   if (useRoute().path === '/') useRouter().push('/dashboard');
 })
+const defaultActive = () => {
+  let lastIndex = useRoute().fullPath.lastIndexOf('/') == 0 ?
+    useRoute().fullPath.length : useRoute().fullPath.lastIndexOf('/');
+  // console.log(useRoute().fullPath.substring(0, lastIndex));
+  return useRoute().fullPath.substring(0, lastIndex);
+}
 </script>
 
 <style lang="scss" scoped>
@@ -150,6 +161,7 @@ onMounted(() => {
   height: 100%;
   width: 100%;
   max-width: 100%;
+
   .header {
     width: 100%;
     height: 60px;

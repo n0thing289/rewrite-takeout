@@ -11,7 +11,7 @@ const router = createRouter({
       children: [
         {//工作台
           path: 'dashboard',
-          name:'dashboard',
+          name: 'dashboard',
           component: () => import('../views/dashboard/DashboardView.vue'),
         },
         {//数据报表
@@ -43,7 +43,12 @@ const router = createRouter({
           path: 'employee',
           name: 'employee',
           component: () => import('../views/employee/EmployeeView.vue'),
-        }
+        },
+        {
+          path: 'setmeal/add',
+          name: 'addSetmeal',
+          component: () => import('../views/setmeal/AddSetmealView.vue'),
+        },
       ]
     },
     //登陆页面

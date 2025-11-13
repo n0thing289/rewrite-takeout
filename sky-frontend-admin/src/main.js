@@ -45,7 +45,8 @@ app.use(ElementPlus, {
   locale: zhCn,
 })
 //使用elementplus 过度动画组件
-// app.component(ElCollapseTransition.name, ElCollapseTransition)
+app.component('el-fade-in-linear', ElCollapseTransition)
+app.component('el-fade-in', ElCollapseTransition)
 //引入echarts的插件, 然后就可以用组件的方式使用
 app.component('e-charts', Echarts)
 app.mount('#app')

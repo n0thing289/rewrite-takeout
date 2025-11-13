@@ -40,7 +40,9 @@
           </MyButtonComponent>
 
           <MyButtonComponent yellow>
-            <el-button type="default">+ 新建套餐</el-button>
+            <el-button type="default" @click="() => { router.replace('/setmeal/add') }">
+              + 新增套餐
+            </el-button>
           </MyButtonComponent>
         </template>
       </MySearchHeaderComponent>
@@ -102,6 +104,8 @@ import MyButtonComponent from '@/components/public-components/MyButtonComponent.
 import MySearchHeaderComponent from '@/components/public-components/MySearchHeaderComponent.vue';
 import MyPaginationComponent from '@/components/public-components/MyPaginationComponent.vue';
 import { ref } from 'vue';
+import router from '@/router';
+import { RouterView } from 'vue-router';
 const value = ref('');
 const input = ref('');
 const options = ref([

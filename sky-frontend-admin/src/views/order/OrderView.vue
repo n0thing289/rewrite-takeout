@@ -78,7 +78,7 @@
                   </el-button>
                 </MyButtonComponent>
                 <MyButtonComponent blue>
-                  <el-button size="small" type="primary" @click="handleDelete(scope.$index, scope.row)">
+                  <el-button size="small" type="primary" @click="handleInspect(scope.$index, scope.row)">
                     查看
                   </el-button>
                 </MyButtonComponent>
@@ -96,6 +96,95 @@
             @current-change="handleCurrentChange" />
         </MyPaginationComponent>
       </div>
+
+      <!-- 对话框 -->
+      <el-dialog v-model="dialogVisible" title="订单信息" width="800" :before-close="handleClose" class="dialog">
+        <div class="body">
+          <el-row :gutter="0" justify="space-between" class="row1">
+            <el-col :span="12">
+              <div class="left">
+                <span>订单号: </span>
+                <span>173973987937</span>
+                <span>
+                  <el-button disabled type="primary" size="small" round>待派送</el-button>
+                </span>
+              </div>
+            </el-col>
+            <el-col :span="12">
+              <div class="right">
+                <span>下单时间: </span>
+                <span>2025-11-13 8:00</span>
+              </div>
+            </el-col>
+          </el-row>
+          <el-divider />
+          <el-row :gutter="0" class="row2">
+            <el-col :span="12">
+              <div class="left">
+                <div> <span>用户名: </span> <span>盼盼1号</span></div>
+                <div> <span>预计送达时间: </span> <span>2025-02-24 11:21</span></div>
+                <div> <span>地址: </span> <span>高明区广东职业技术学院</span> </div>
+              </div>
+            </el-col>
+            <el-col :span="12">
+              <div class="right">
+                <div><span>手机号: </span> <span>18911011011</span></div>
+              </div>
+            </el-col>
+          </el-row>
+          <el-row class="row3">
+            <el-col :span="24" class="line">
+              <el-button type="warning" size="small" disabled style="color: black;margin-left: 10px;">备注</el-button>
+              <span>备注内容备注内容备注内容备注内容备注内容</span>
+            </el-col>
+          </el-row>
+          <el-row :gutter="0" class="row4">
+            <el-col :span="4">
+              <div class="left">
+                <span>菜品</span>
+              </div>
+            </el-col>
+            <el-col :span="20">
+              <div class="right">
+                <div class="item"><span>翘嘴2斤x1</span> <span>$9.9</span></div>
+                <div class="item"><span>清炒西兰花x1</span> <span>$9.9</span></div>
+                <div class="item"><span>王老吉x3</span> <span>$9.9</span></div>
+                <div class="item"><span>鸡蛋汤</span> <span>$9.9</span></div>
+                <div class="item"><span>雪花啤酒x3</span> <span>$9.9</span></div>
+                <div class="item"><span>跺脚鱼头x3</span> <span>$9.9</span></div>
+              </div>
+              <span class="dishsmallcount">菜品小计: <span class="count">$999</span></span>
+            </el-col>
+          </el-row>
+          <el-divider />
+          <el-row :gutter="0" class="row5">
+            <el-col :span="4">
+              <div class="left">
+                <span>费用</span>
+              </div>
+
+            </el-col>
+            <el-col :span="20">
+              <div class="right">
+                <div class="item"> <span>菜品小计: </span><span>$999</span></div>
+                <div class="item"> <span>派送费: </span> <span>$9</span></div>
+                <div class="item"> <span>打包费:</span> <span>$9</span></div>
+                <div class="item"> <span>合计: </span> <span>$999</span></div>
+                <div class="item"> <span>支付渠道: </span> <span>微信支付</span></div>
+                <div class="item"> <span>支付时间: </span> <span>2025-11-13 12:00</span></div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+        <template #footer>
+          <div class="dialog-footer">
+            <el-button @click="dialogVisible = false">Cancel</el-button>
+            <el-button type="primary" @click="dialogVisible = false">
+              Confirm
+            </el-button>
+          </div>
+        </template>
+      </el-dialog>
     </div>
   </div>
 
@@ -157,7 +246,11 @@ const tableData = [
     finalMoney: 243
   },
 ]
-
+const dialogVisible = ref(false);
+const handleInspect = (index, row) => {
+  console.log(index, row);
+  dialogVisible.value = !dialogVisible.value;
+}
 </script>
 
 <style lang="scss" scoped>
@@ -168,6 +261,127 @@ const tableData = [
       padding-top: 10px;
 
     }
+  }
+
+  .dialog {
+
+
+    .body {
+      padding: 20px;
+      background-color: rgb(250, 250, 250);
+
+      .el-button {
+        background-color: var(--el-button-bg-color);
+        cursor: default;
+
+      }
+
+      .row1 {
+        .left {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          column-gap: 15px;
+
+        }
+
+        .right {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          column-gap: 15px;
+        }
+      }
+
+      .row2 {
+        .left {
+          display: flex;
+          flex-direction: column;
+          row-gap: 5px;
+
+          div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            span:first-child {
+              font-weight: bold;
+            }
+
+            span:last-child {
+              padding-right: 50px;
+            }
+          }
+        }
+
+        .right {
+          div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            span:first-child {
+              font-weight: bold;
+            }
+
+            span:last-child {
+              padding-right: 50px;
+            }
+          }
+        }
+      }
+
+      .row3 {
+        margin: 10px 0 10px;
+        padding: 10px 0 10px;
+        border: 1px rgba(248, 245, 224, 1) solid;
+        background-color: rgba(255, 251, 241, 1);
+
+        .line {
+          display: flex;
+          column-gap: 20px;
+        }
+      }
+
+      .row4 {
+        .left {}
+
+        .right {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          row-gap: 10px;
+
+          .item {
+            flex-basis: calc(100% / 2); //每个item得到父元素容器的宽度的一般
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            span:last-child {
+              padding-right: 100px;
+            }
+          }
+        }
+
+        .dishsmallcount {
+          display: block;
+          padding-top: 20px;
+          // font-size: ;
+          font-weight: bolder;
+
+          .count {
+            font-weight: normal;
+            color: red;
+          }
+        }
+      }
+
+      .row5 {
+        @extend .row4;
+      }
+    }
+
   }
 }
 </style>
