@@ -12,6 +12,9 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 //elementplus 国际化
 import ElementPlus from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
+//elementplus 过度动画
+import { ElCollapseTransition } from 'element-plus'
+import 'element-plus/theme-chalk/base.css'// fade/zoom
 //echarts 和 echarts插件
 import Echarts from 'vue-echarts';
 import { use } from "echarts/core";
@@ -41,6 +44,8 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 app.use(ElementPlus, {
   locale: zhCn,
 })
+//使用elementplus 过度动画组件
+// app.component(ElCollapseTransition.name, ElCollapseTransition)
 //引入echarts的插件, 然后就可以用组件的方式使用
 app.component('e-charts', Echarts)
 app.mount('#app')

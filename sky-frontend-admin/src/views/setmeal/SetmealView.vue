@@ -63,20 +63,35 @@
           <el-table-column prop="lastOperationTime" label="最后操作时间" align="center" />
           <el-table-column prop="opration" label="操作" align="center">
             <template #default="scope">
-              <div>
-                <el-button size="small" type="primary" @click="handleEdit(scope.$index, scope.row)">
-                  取消
-                </el-button>
-                <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">
-                  查看
-                </el-button>
-                <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">
-                  停售
-                </el-button>
+              <div style="display: flex; justify-content: center; align-items: center;">
+                <MyButtonComponent blue>
+                  <el-button size="small" type="primary" @click="handleEdit(scope.$index, scope.row)">
+                    修改
+                  </el-button>
+                </MyButtonComponent>
+                <MyButtonComponent red>
+                  <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">
+                    删除
+                  </el-button>
+                </MyButtonComponent>
+                <MyButtonComponent red>
+                  <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">
+                    停售
+                  </el-button>
+                </MyButtonComponent>
               </div>
             </template>
           </el-table-column>
         </el-table>
+      </div>
+      <!-- 分页 -->
+      <div class="pagination">
+        <MyPaginationComponent>
+          <el-pagination v-model:current-page="currentPage4" v-model:page-size="pageSize4"
+            :page-sizes="[100, 200, 300, 400]" :size="size" :disabled="disabled" :background="background"
+            layout="total, sizes, prev, pager, next, jumper" :total="400" @size-change="handleSizeChange"
+            @current-change="handleCurrentChange" />
+        </MyPaginationComponent>
       </div>
     </div>
   </div>
@@ -85,6 +100,7 @@
 <script setup>
 import MyButtonComponent from '@/components/public-components/MyButtonComponent.vue';
 import MySearchHeaderComponent from '@/components/public-components/MySearchHeaderComponent.vue';
+import MyPaginationComponent from '@/components/public-components/MyPaginationComponent.vue';
 import { ref } from 'vue';
 const value = ref('');
 const input = ref('');

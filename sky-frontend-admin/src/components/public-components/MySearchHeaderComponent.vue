@@ -46,7 +46,7 @@
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
-
+    column-gap: 10px;
 
     :deep(.item) {
       flex: 4;
@@ -55,7 +55,7 @@
       flex-wrap: nowrap;
       justify-content: flex-start;
       align-items: center;
-      padding-right: 5px;
+      column-gap: 5px;
 
       .left {
         min-width: fit-content;
@@ -84,14 +84,9 @@
           width: 100%;
         }
       }
-
-      // :deep(.item:last-child) {
-      //   padding-left: 5px;
-      // }
     }
 
     :deep(.item:last-child) {
-      flex: 1;
       padding: 0;
     }
   }
@@ -102,6 +97,7 @@
     justify-content: flex-end;
     align-items: center;
     padding-right: 20px;
+    column-gap: 10px;
   }
 }
 </style>

@@ -71,15 +71,30 @@
           <el-table-column prop="finalMoney" label="实收金额" />
           <el-table-column prop="opration" label="操作">
             <template #default="scope">
-              <el-button size="small" type="danger" @click="handleEdit(scope.$index, scope.row)">
-                取消
-              </el-button>
-              <el-button size="small" type="primary" @click="handleDelete(scope.$index, scope.row)">
-                查看
-              </el-button>
+              <div style="display: flex;justify-content: center;align-items: center;">
+                <MyButtonComponent red>
+                  <el-button size="small" type="danger" @click="handleEdit(scope.$index, scope.row)">
+                    取消
+                  </el-button>
+                </MyButtonComponent>
+                <MyButtonComponent blue>
+                  <el-button size="small" type="primary" @click="handleDelete(scope.$index, scope.row)">
+                    查看
+                  </el-button>
+                </MyButtonComponent>
+              </div>
             </template>
           </el-table-column>
         </el-table>
+      </div>
+      <!-- 分页 -->
+      <div class="pagination">
+        <MyPaginationComponent>
+          <el-pagination v-model:current-page="currentPage4" v-model:page-size="pageSize4"
+            :page-sizes="[100, 200, 300, 400]" :size="size" :disabled="disabled" :background="background"
+            layout="total, sizes, prev, pager, next, jumper" :total="400" @size-change="handleSizeChange"
+            @current-change="handleCurrentChange" />
+        </MyPaginationComponent>
       </div>
     </div>
   </div>
@@ -90,6 +105,8 @@
 import { ref } from 'vue';
 import MyHeaderComponent from '@/components/public-components/MyRadioGroupComponent.vue';
 import MySearchHeaderComponent from '@/components/public-components/MySearchHeaderComponent.vue';
+import MyPaginationComponent from '@/components/public-components/MyPaginationComponent.vue';
+import MyButtonComponent from '@/components/public-components/MyButtonComponent.vue';
 
 const value = ref(0);
 const value2 = ref(0);
