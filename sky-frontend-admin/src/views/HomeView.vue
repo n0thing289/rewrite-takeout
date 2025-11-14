@@ -50,64 +50,63 @@
             <el-menu router :default-active="defaultActive()" mode="vertical" :collapse="menuCollapse">
               <el-menu-item>
                 <div style="width: 100%;height: 30px;">
-              </div>
+                </div>
               </el-menu-item>
               <el-menu-item index="/dashboard">
+                <el-icon>
+                  <HomeFilled />
+                </el-icon>
                 <template #title>
                   <div class="isActived">
-                    <el-icon>
-                      <HomeFilled />
-                    </el-icon>
                     <span>工作台</span>
                   </div>
                 </template>
               </el-menu-item>
               <el-menu-item index="/datachart">
+                <el-icon>
+                  <PieChart />
+                </el-icon>
                 <template #title>
-                  <el-icon>
-                    <PieChart />
-                  </el-icon>
                   <span>数据报表</span>
                 </template>
               </el-menu-item>
               <el-menu-item index="/order">
+                <el-icon>
+                  <List />
+                </el-icon>
                 <template #title>
-                  <el-icon>
-                    <List />
-                  </el-icon>
                   <span>订单管理</span>
                 </template>
               </el-menu-item>
               <el-menu-item index="/setmeal">
+                <el-icon>
+                  <Present />
+                </el-icon>
                 <template #title>
-                  <el-icon>
-                    <Present />
-                  </el-icon>
                   <span>套餐管理</span>
                 </template>
               </el-menu-item>
               <el-menu-item index="/dish">
+                <el-icon>
+                  <Dish />
+                </el-icon>
                 <template #title>
-                  <el-icon>
-                    <Dish />
-                  </el-icon>
                   <span>菜品管理</span>
                 </template>
               </el-menu-item>
               <el-menu-item index="/classify">
+                <el-icon>
+                  <Menu />
+                </el-icon>
                 <template #title>
-                  <el-icon>
-                    <Menu />
-                  </el-icon>
                   <span>分类管理</span>
                 </template>
-
               </el-menu-item>
               <el-menu-item index="/employee">
+                <el-icon>
+                  <Avatar />
+                </el-icon>
                 <template #title>
-                  <el-icon>
-                    <Avatar />
-                  </el-icon>
                   <span>员工管理</span>
                 </template>
               </el-menu-item>
