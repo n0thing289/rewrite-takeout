@@ -10,7 +10,7 @@
               <el-image class="img" src="src\assets\login\icon_logo.png" fit="fill" lazy loading="lazy" />
             </el-col>
             <el-col :span="2">
-              <el-button size="small">
+              <el-button size="small" @click="menuCollapse = !menuCollapse">
                 <el-icon>
                   <Fold />
                 </el-icon>
@@ -47,10 +47,11 @@
         <el-col :span="3">
           <el-aside class="aside">
             <!-- 左侧菜单导航 -->
-            <el-menu router :default-active="defaultActive()" mode="vertical">
-              <div style="width: 100%;height: 30px;">
-
+            <el-menu router :default-active="defaultActive()" mode="vertical" :collapse="menuCollapse">
+              <el-menu-item>
+                <div style="width: 100%;height: 30px;">
               </div>
+              </el-menu-item>
               <el-menu-item index="/dashboard">
                 <template #title>
                   <div class="isActived">
@@ -154,6 +155,7 @@ const defaultActive = () => {
   // console.log(useRoute().fullPath.substring(0, lastIndex));
   return useRoute().fullPath.substring(0, lastIndex);
 }
+const menuCollapse = ref(false);
 </script>
 
 <style lang="scss" scoped>
@@ -187,7 +189,7 @@ const defaultActive = () => {
         height: 100%;
 
         .el-menu {
-          width: 100%;
+          max-width: 100%;
           height: 100%;
           --el-menu-text-color: #fff;
           --el-menu-active-color: #111;
