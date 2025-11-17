@@ -47,6 +47,11 @@ app.use(ElementPlus, {
 //使用elementplus 过度动画组件
 app.component('el-fade-in-linear', ElCollapseTransition)
 app.component('el-fade-in', ElCollapseTransition)
+app.component('el-zoom-in-left', ElCollapseTransition)
+app.component('el-zoom-in-center', ElCollapseTransition)
+app.component('el-zoom-in-top', ElCollapseTransition)
+app.component('el-zoom-in-bottom', ElCollapseTransition)
+app.component('el-collapse-transition', ElCollapseTransition)
 //引入echarts的插件, 然后就可以用组件的方式使用
 app.component('e-charts', Echarts)
 app.mount('#app')

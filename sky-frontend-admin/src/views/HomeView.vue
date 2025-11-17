@@ -118,9 +118,9 @@
             <!-- <transition name="el-fade-in-linear">
               <router-view />
             </transition> -->
-            <router-view v-slot="{ Component }">
-              <transition name="el-fade-in-linear">
-                <component :is="Component" />
+            <router-view v-slot="{ Component, route}">
+              <transition name="el-zoom-in-center">
+                  <component :is="Component" :key="route.path" />
               </transition>
             </router-view>
           </el-main>
@@ -234,9 +234,6 @@ const menuCollapse = ref(false);
 
 
         }
-
-
-
       }
 
       .main {

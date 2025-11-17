@@ -101,6 +101,9 @@ const value = ref(0);
 
 <style lang="scss" scoped>
 .DataChartViewLayout {
+  width: 100%;
+  height: 100%;
+
   .header {
     .left {
       display: flex;
@@ -119,9 +122,10 @@ const value = ref(0);
   }
 
   .main {
+    width: 100%;
+
     .header {
       display: flex;
-
       .title {
         font-size: x-large;
         font-weight: bold;

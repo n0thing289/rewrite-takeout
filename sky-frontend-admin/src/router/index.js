@@ -44,10 +44,17 @@ const router = createRouter({
           name: 'employee',
           component: () => import('../views/employee/EmployeeView.vue'),
         },
+        //套餐管理-新增/修改/查看 页面
         {
           path: 'setmeal/add',
           name: 'addSetmeal',
           component: () => import('../views/setmeal/AddSetmealView.vue'),
+        },
+        //菜品管理-新增/修改/查看 页面
+        {
+          path: 'dish/add',
+          name: 'addDish',
+          component: () => import('../views/dish/AddDishView.vue'),
         },
       ]
     },
@@ -60,7 +67,7 @@ const router = createRouter({
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/login/LoginView.vue'),
     },
-  ],
+  ]
 })
 
 const isAuthenticated = () => {
