@@ -56,6 +56,18 @@ const router = createRouter({
           name: 'addDish',
           component: () => import('../views/dish/AddDishView.vue'),
         },
+        //分类管理-新增修改 菜品分类和套餐分类
+        {
+          path: 'classify/add',
+          name: 'addClassify',
+          component: () => import('../views/classify/AddClassifyView.vue'),
+        },
+        //员工管理-新增修改
+        {
+          path: 'employee/add',
+          name: 'addEmployee',
+          component: () => import('../views/employee/AddEmployeeView.vue'),
+        },
       ]
     },
     //登陆页面

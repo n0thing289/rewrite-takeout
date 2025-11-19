@@ -115,14 +115,14 @@
         </el-col>
         <el-col :span="21">
           <el-main class="main">
-            <!-- <transition name="el-fade-in-linear">
+            <transition name="el-fade-in-linear">
               <router-view />
-            </transition> -->
-            <router-view v-slot="{ Component, route}">
-              <transition name="el-zoom-in-center">
-                  <component :is="Component" :key="route.path" />
+            </transition>
+            <!-- <router-view v-slot="{ Component, route }">
+              <transition name="el-fade-in-linear">
+                <component :is="Component" :key="route.path" mode="out-in" />
               </transition>
-            </router-view>
+            </router-view> -->
           </el-main>
         </el-col>
       </el-row>

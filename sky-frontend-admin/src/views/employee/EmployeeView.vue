@@ -19,7 +19,9 @@
 
         <template #right>
           <MyButtonComponent yellow>
-            <el-button @click="console.log(value)">+ 添加员工</el-button>
+            <el-button @click="()=>{
+              router.push({path:'/employee/add', replace:true})
+            }">+ 添加员工</el-button>
           </MyButtonComponent>
         </template>
       </MySearchHeaderComponent>
@@ -61,6 +63,7 @@
 import MySearchHeaderComponent from '@/components/public-components/MySearchHeaderComponent.vue';
 import MyButtonComponent from '@/components/public-components/MyButtonComponent.vue';
 import { ref } from 'vue';
+import router from '@/router';
 const tableData = ref([
   {
     id: 19897987,

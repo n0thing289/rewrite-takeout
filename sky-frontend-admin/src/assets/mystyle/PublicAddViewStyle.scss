@@ -1,0 +1,117 @@
+// @import './AddDishViewStyle.scss';
+%Layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  row-gap: 30px;
+  height: 100%;
+  width: 100%;
+}
+
+%form {
+  width: 1000px;
+  padding-top: 50px;
+
+  .row1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .item {
+      flex-basis: calc(100% / 2);
+      padding-right: 200px;
+    }
+
+    //菜品名称
+    .name {
+      padding-right: 100px;
+    }
+
+  }
+
+  .row2 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
+    .item {
+      flex-basis: 100%;
+    }
+
+    //菜品价格
+    .price {
+      flex-basis: calc(100% / 2);
+      padding-right: 100px;
+    }
+
+    //图片上传的样式
+    .imge {
+      .upload {
+        width: 150px;
+        height: 150px;
+        background-color: rgb(240, 240, 240);
+        border: 1px grey dashed;
+
+        :deep(.el-upload) {
+          width: 100%;
+          height: 100%;
+
+          .el-upload-dragger {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0);
+          }
+        }
+      }
+
+      .upload:hover {
+        border-color: rgba(64, 158, 255, 1);
+        color: rgba(64, 158, 255, 1);
+      }
+
+      .upload-description {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: center;
+        padding-left: 40px;
+
+        span {
+          flex-basis: 100%;
+          font-size: 14px;
+          line-height: 18px;
+        }
+      }
+    }
+
+    //菜品描述
+    .description {
+      padding-right: 300px;
+    }
+
+    //添加菜品表格的样式
+    .content.contentBackground {
+      background-color: rgba(245, 245, 245, 1);
+      box-shadow: 0px 0px 1px 1px rgba(74, 86, 116, 0.75);
+    }
+
+    //添加菜品口味那一行
+    // @extend %addDishFavorRow
+    //添加菜品那一行
+    // @extend %addDishRow;
+  }
+}
+
+//底部那一行按钮
+%footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+}

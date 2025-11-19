@@ -38,11 +38,23 @@
 
         <template #right>
           <MyButtonComponent black>
-            <el-button type="default">+ 新建菜品分类</el-button>
+            <el-button type="default" @click="() => {
+              router.push({
+                path: '/classify/add',
+                replace: true,
+                query: { type: 1 }
+              })
+            }">+ 新建菜品分类</el-button>
           </MyButtonComponent>
 
           <MyButtonComponent yellow>
-            <el-button type="default">+ 新建套餐分类</el-button>
+            <el-button type="default" @click="() => {
+              router.push({
+                path: '/classify/add',
+                replace: true,
+                query: { type: 2 }
+              })
+            }">+ 新建套餐分类</el-button>
           </MyButtonComponent>
         </template>
       </MySearchHeaderComponent>
@@ -99,6 +111,7 @@ import MyButtonComponent from '@/components/public-components/MyButtonComponent.
 import MySearchHeaderComponent from '@/components/public-components/MySearchHeaderComponent.vue';
 import MyPaginationComponent from '@/components/public-components/MyPaginationComponent.vue';
 import { ref } from 'vue';
+import router from '@/router';
 const value = ref('');
 const input = ref('');
 const options = ref([

@@ -232,6 +232,26 @@ const onChangeCheckDishFavorList = (e) => {
 </script>
 
 <style lang="scss" scoped>
+@import '../../assets/mystyle/PublicAddViewStyle.scss';
+@import '../../assets/mystyle/AddDishViewStyle.scss';
+.AddDishViewLayout{
+  @extend %Layout;
+
+  .form{
+    @extend %form;
+    .row2{
+      @extend %addDishFavorRow;
+    }
+  }
+
+  .footer{
+    @extend %footer;
+  }
+
+  @extend %addDishFavorDialog;
+}
+
+/*
 .AddDishViewLayout {
   display: flex;
   flex-direction: column;
@@ -509,5 +529,5 @@ const onChangeCheckDishFavorList = (e) => {
     //对话框脚部样式
     .addDishDialog-footer {}
   }
-}
+}*/
 </style>

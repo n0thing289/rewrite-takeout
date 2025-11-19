@@ -1,0 +1,168 @@
+%addDishFavorRow {
+  .content {
+    width: 700px;
+    // width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+
+    .row {
+      width: 100%;
+
+      .wrapper {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        background-color: white;
+
+        .el-col {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+    }
+  }
+}
+
+//添加菜品口味对话框
+%addDishFavorDialog {
+
+  //对话框主体内容样式
+  .addDishFavorDialog-body {
+    height: 400px;
+
+    .body-left {
+      // border: 1px blue solid;
+      height: 100%;
+
+      .menu {
+        height: 100%;
+
+        .el-menu-item {
+          height: 40px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-weight: bold;
+        }
+
+        .el-menu-item.is-active {
+          color: rgb(202, 183, 8);
+          border-right: 2px rgb(202, 183, 8) solid;
+        }
+
+        .el-menu-item:hover {
+          background-color: rgb(255, 230, 0);
+          color: white;
+        }
+      }
+    }
+
+    .body-center {
+      border-right: 1px rgba(220, 223, 230) solid;
+      height: 100%;
+
+      .checkbox-group {
+        height: 100%;
+
+        .checkbox {
+          // width: 100%;
+          margin: 0 15px 0 15px;
+          border: 1px rgb(236, 236, 236) solid;
+          border-radius: 5px;
+          border-top: 0;
+          height: 40px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          :deep(.el-checkbox__input) {
+            padding-left: 10px;
+          }
+
+          :deep(.el-checkbox__label) {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            span {
+              flex-basis: calc(100% / 3);
+            }
+
+            span:first-child {
+              text-align: left;
+            }
+
+            span:nth-child(2) {
+              text-align: center;
+            }
+
+            span:last-child {
+              text-align: right;
+              padding-right: 10px;
+            }
+          }
+        }
+
+        .checkbox:first-child {
+          border-top: 2px rgb(234, 234, 234) solid;
+        }
+
+        .checkbox:last-child {
+          border-bottom: 2px rgb(234, 234, 234) solid;
+        }
+      }
+    }
+
+    .body-right {
+      // border: 1px red solid;
+      height: 100%;
+
+      .title {
+        font-size: larger;
+        font-weight: bold;
+        padding: 10px 0 10px 10px;
+      }
+
+      .content {
+        height: 350px;
+
+        .item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          height: 40px;
+          margin: 15px;
+          border-radius: 10px;
+          box-shadow: 0px 0px 1px 1px rgba(74, 86, 116, 0.75);
+
+          span {
+            flex-basis: calc(100% / 3);
+          }
+
+          span:first-child {
+            text-align: left;
+            padding-left: 10px;
+          }
+
+          span:nth-child(2) {
+            text-align: center;
+          }
+
+          span:last-child {
+            text-align: right;
+            padding-right: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  //对话框脚部样式
+  .addDishDialog-footer {}
+}
+

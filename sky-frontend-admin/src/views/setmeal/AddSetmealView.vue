@@ -2,10 +2,10 @@
   <div class="AddSetmealViewLayout">
     <el-form ref="setmealFormRef" :model="form" label-width="auto" size="large" :rules="formRules" class="form">
       <div class="row1">
-        <el-form-item label="套餐名称:" prop="name" class="item">
+        <el-form-item label="套餐名称:" prop="name" class="name item">
           <el-input v-model="form.name" placeholder="请输入套餐名称" clearable />
         </el-form-item>
-        <el-form-item label="套餐分类:" prop="classify" class="item">
+        <el-form-item label="套餐分类:" prop="classify" class="classify item">
           <el-select v-model="form.classify" placeholder="请选择分类">
             <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
@@ -13,7 +13,7 @@
       </div>
       <!--  -->
       <div class="row2">
-        <el-form-item label="套餐价格:" prop="price" class="item" clearable>
+        <el-form-item label="套餐价格:" prop="price" class="price item" clearable>
           <el-input v-model.number="form.price" placeholder="请输入套餐价格" />
         </el-form-item>
         <div class="item"></div>
@@ -48,10 +48,9 @@
 
         </el-form-item>
         <div class="item"></div>
-        <el-form-item label="套餐图片:" prop="img" class="item">
-          <el-upload drag class="avatar-uploader upload"
-            action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15" :show-file-list="false"
-            :on-success="handleAvatarSuccess" :before-upload="beforeAvatarUpload">
+        <el-form-item label="套餐图片:" prop="img" class="imge item">
+          <el-upload drag class="upload" action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15"
+            :show-file-list="false" :on-success="handleAvatarSuccess" :before-upload="beforeAvatarUpload">
             <img v-if="imageUrl" :src="imageUrl" class="avatar" />
             <el-icon v-else class="avatar-uploader-icon">
               <Plus />
@@ -65,7 +64,7 @@
           </div>
         </el-form-item>
         <div class="item"></div>
-        <el-form-item label="套餐描述:" prop="description" class="item">
+        <el-form-item label="套餐描述:" prop="description" class="description item">
           <el-input type="textarea" :autosize="{ minRows: 4, maxRows: 5 }" v-model="form.description" maxlength="100"
             show-word-limit word-limit-position>
             套餐描述
@@ -254,6 +253,28 @@ const deletePortion = (index, row) => {
 </script>
 
 <style lang="scss" scoped>
+@import '../../assets/mystyle/PublicAddViewStyle.scss';
+@import '../../assets/mystyle/AddSetmealViewStyle';
+
+.AddSetmealViewLayout {
+  @extend %Layout;
+
+  .form {
+    @extend %form;
+
+    .row2 {
+      @extend %addDishRow;
+    }
+  }
+
+  .footer {
+    @extend %footer;
+  }
+
+  @extend %addDishDialog;
+}
+
+/*
 .AddSetmealViewLayout {
   display: flex;
   flex-direction: column;
@@ -544,4 +565,5 @@ const deletePortion = (index, row) => {
     .addDishDialog-footer {}
   }
 }
+*/
 </style>
