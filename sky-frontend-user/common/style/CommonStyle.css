@@ -1,0 +1,6 @@
+.pageBg{
+	background: 
+	linear-gradient(to bottom,rgba(0,0,0,0),#fff 400rpx),
+	linear-gradient(to right, #70c8a4, #fbf2e3);
+	min-height: 90vh;
+}
