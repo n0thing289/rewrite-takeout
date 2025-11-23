@@ -55,16 +55,119 @@
 							</view>
 							<view class="footer">
 								<text>${{item.price}}</text>
-								<button class="btn" type="default" size="mini"
-								 hover-class="my-button-hover">选择规格</button>
+								<button class="btn" type="default" size="mini" hover-class="my-button-hover"
+									@click="onOpenSpecPopup(item)">选择规格</button>
 							</view>
 						</view>
 					</view>
 				</scroll-view>
 			</view>
 		</view>
+		<!-- 购物车结算 -->
+		<view class="shopcast">
+			<view class="left" @click="onOpenShopCastPopup">
+				<uni-badge type='error' :text="shopcastList.length" absolute="rightTop" max-num='99'>
+					<uni-icons type="cart-filled" size="45"></uni-icons>
+				</uni-badge>
+
+			</view>
+			<view class="center">
+				${{99}} <br />
+				免配送费
+			</view>
+			<view class="right">
+				<button class="goToPayBtn">去结算</button>
+			</view>
+		</view>
 		<!-- 底部安全区占位盒子 -->
 		<view :style="{height:getSafeArea().bottom + 'px',width:'100%'}"></view>
+
+		<!-- -------------------------------------------------------------------------- -->
+		<!-- 弹出层-选择规格 -->
+		<uni-popup ref="specPopup">
+			<view class="specBox">
+				<view class="top">
+					<image :src="activeItem.imgUrl" mode="aspectFill"></image>
+					<view class="titleName">
+						{{activeItem.name}}
+						<view class="slected">
+							已选：一人份 、 烧饼、加辣
+						</view>
+						<view class="menoy">
+							￥9.9
+						</view>
+					</view>
+				</view>
+
+				<view class="favor" v-for="item in activeItem.favor" :key="item">
+					<view class="name">
+						{{item.name}}
+					</view>
+					<view class="btngroup">
+						<!-- <button type="default" v-for="canchooseValue in item.canChooseValues"
+						 :key="canchooseValue"
+						 @click="onClickFavorBtn(item, canchooseValue)">
+							{{canchooseValue}}
+						</button> -->
+
+						<radio-group @change="onRadioChange" :value="item.selectedValues">
+							<radio v-for="(canchooseValue, index) in item.canChooseValues" :key="index" :value="canchooseValue"
+								class="radio-item">
+								<view class="radio-text">{{ canchooseValue }}</view>
+							</radio>
+						</radio-group>
+					</view>
+				</view>
+
+				<button class="addShopCastBtn" @click="onAddShopCast(activeItem)">加入购物车</button>
+
+
+			</view>
+
+		</uni-popup>
+
+		<!-- 购物车弹出层 -->
+		<uni-popup ref="shopcastPopup" class="shopcastPopup">
+			<view class="shopcastBox">
+				<view class="title">
+					已选菜品/套餐
+					$999
+				</view>
+				<view class="dishes" v-if="shopcastList.length">
+					<view class="dishItem" v-for="item in shopcastList" :key="item">
+						<view class="left">
+							<image :src="item.imgUrl" mode="aspectFill"></image>
+						</view>
+						<view class="center">
+							<view class="title">
+								{{item.name}}
+							</view>
+							<view class="detail">
+								<view>{{'已选口味'}}</view>
+								<view>${{item.price}}</view>
+							</view>
+						</view>
+						<view class="right">
+							<view class="btnBox">
+								<view class="minus">
+									<uni-icons type="minus" size="30"></uni-icons>
+								</view>
+								<view class="number">
+									1
+								</view>
+								<view class="plus">
+									<uni-icons type="plus-filled" size="30"></uni-icons>
+								</view>
+							</view>
+						</view>
+
+					</view>
+				</view>
+				<view class="" v-else>
+					空空如也
+				</view>
+			</view>
+		</uni-popup>
 	</view>
 </template>
 
@@ -92,9 +195,13 @@
 					imgUrl: '/static/logo.png',
 					detail: "原料：鱼+辣椒+时蔬",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
+
+
 				},
 				{
 					name: '蒜香烤鱼',
@@ -103,9 +210,11 @@
 					imgUrl: "/static/myImages/yujie.jpg",
 					detail: "原料：鱼+蒜+时蔬",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '万州烤鱼',
@@ -114,9 +223,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "原料：鱼+蒜+时蔬",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
 				},
 			]
 		},
@@ -129,9 +240,11 @@
 					imgUrl: "/static/myImages/yujie.jpg",
 					detail: "原料：牛蛙",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '牛蛙火锅',
@@ -140,9 +253,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "原料：牛蛙",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
 				},
 			]
 
@@ -156,9 +271,11 @@
 				imgUrl: '/static/logo.png',
 				detail: "原料：茄子",
 				monthSales: 0,
-				favor: {
-					ladu: ['微辣', '中辣', '中辣']
-				}
+				favor: [{
+					name: '辣度',
+					canChooseValues: ['微辣', '中辣', '中辣'],
+					selectedValues: []
+				}]
 			}, ]
 		},
 		{
@@ -170,9 +287,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "原料：茄子",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '小白菜',
@@ -181,9 +300,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "原料：白菜",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '萝卜',
@@ -192,9 +313,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "原料：萝卜",
 					monthSales: 0,
-					favor: {
-						ladu: ['微辣', '中辣', '中辣']
-					}
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
 				},
 			]
 		},
@@ -235,9 +358,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "啤酒",
 					monthSales: 0,
-					favor: {
-						size: ['大', '中', '小', '一打']
-					}
+					favor: [{
+						name: '大小',
+						canChooseValues: ['大', '中', '小', '一打'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '七喜',
@@ -246,9 +371,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "七喜",
 					monthSales: 0,
-					favor: {
-						size: ['大', '中', '小', '一打']
-					}
+					favor: [{
+						name: '大小',
+						canChooseValues: ['大', '中', '小', '一打'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '冰红茶',
@@ -257,9 +384,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "冰红茶",
 					monthSales: 0,
-					favor: {
-						size: ['大', '中', '小', '一打']
-					}
+					favor: [{
+						name: '大小',
+						canChooseValues: ['大', '中', '小', '一打'],
+						selectedValues: []
+					}]
 				},
 			]
 		},
@@ -272,9 +401,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "紫菜蛋花汤",
 					monthSales: 0,
-					favor: {
-						size: ['大份', '中份', '小份']
-					}
+					favor: [{
+						name: '大小',
+						canChooseValues: ['大份', '中份', '小份'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '客家瘦肉汤',
@@ -283,9 +414,11 @@
 					imgUrl: '/static/logo.png',
 					detail: "客家瘦肉汤",
 					monthSales: 0,
-					favor: {
-						size: ['大份', '中份', '小份']
-					}
+					favor: [{
+						name: '大小',
+						canChooseValues: ['大份', '中份', '小份'],
+						selectedValues: []
+					}]
 				},
 				{
 					name: '鸡汤来咯',
@@ -294,14 +427,16 @@
 					imgUrl: '/static/logo.png',
 					detail: "鸡汤来咯",
 					monthSales: 0,
-					favor: {
-						size: ['大份', '中份', '小份']
-					}
+					favor: [{
+						name: '大小',
+						canChooseValues: ['大份', '中份', '小份'],
+						selectedValues: []
+					}]
 				},
 			]
 		},
 	]);
-	//
+	//右侧对应菜品
 	const activeClassify = ref('');
 	const activeDishesList = computed(() => {
 		let arr = dishData.value.filter((dish => {
@@ -314,6 +449,43 @@
 		console.log(item);
 		activeClassify.value = item.classify;
 		console.log(activeDishesList.value);
+	}
+	//弹出层-选择规格
+	const specPopup = ref();
+	const activeItem = ref({}); //当前点开的菜品/套餐
+	const onOpenSpecPopup = (item) => {
+		//弹出
+		specPopup.value.open('bottom');
+		//更新activeItem，弹出层需要用到当前菜品对象
+		activeItem.value = item;
+		console.log(activeItem.value);
+	}
+	const seletedSpecList = ref([]);
+	const onClickFavorBtn = (item, choseValue) => {
+		item.selectedValues = []
+		item.selectedValues.push(choseValue);
+		let isFind = seletedSpecList.value.find((spec) => {
+			return spec.name == item.name
+		})
+		if (isFind) { //如果找到就给他删去， 同一口味不允许重复添加口味子型
+			seletedSpecList.value =
+				seletedSpecList.value.filter((spec) => spec.name != item.name)
+		}
+		seletedSpecList.value.push(item);
+		console.log(seletedSpecList.value);
+	}
+	//弹出层-购物车
+	const shopcastList = ref([]);
+	const shopcastPopup = ref();
+	const onAddShopCast = (item) => {
+		//添加当前点开的item到购物车列表中
+		shopcastList.value.push(item);
+		//关闭选择规格的弹出层
+		specPopup.value.close();
+	}
+	const onOpenShopCastPopup = () => { //打开购物车弹出层
+		//弹出
+		shopcastPopup.value.open('bottom');
 	}
 </script>
 
@@ -331,6 +503,7 @@
 		flex-direction: column;
 		justify-content: space-between;
 		align-content: space-between;
+
 		// background-color: white;
 		.bg-img {
 			width: 100%;
@@ -359,7 +532,7 @@
 			width: 695rpx;
 			margin: 10rpx auto 0;
 			border-radius: 5px;
-			box-shadow:0px 0px 5px 0px rgba(0,0,0,0.75);
+			box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
 
 			.row1 {
 				border-bottom: 2px grey dashed;
@@ -402,12 +575,14 @@
 				display: flex;
 				justify-content: space-between;
 				align-items: center;
-				.left{
+
+				.left {
 					font-size: small;
 					padding-left: 10px;
 					line-height: 20px;
 				}
-				.right{
+
+				.right {
 					width: 90rpx;
 					height: 90rpx;
 					text-align: center;
@@ -442,8 +617,11 @@
 					width: 150rpx;
 					height: 130rpx;
 					text-align: center;
-					line-height: 130rpx;
 					font-size: small;
+					word-break: break-all;
+					display: flex;
+					justify-content: center;
+					align-items: center;
 				}
 
 
@@ -525,11 +703,11 @@
 									background-color: rgba(246, 193, 8, 1);
 									border-color: rgba(246, 193, 8, 1);
 								}
-								
-								.my-button-hover{
-										color: rgba(246, 193, 8, 1);
-										background-color: black;
-										border-color: #dfdfdf;
+
+								.my-button-hover {
+									color: rgba(246, 193, 8, 1);
+									background-color: black;
+									border-color: #dfdfdf;
 								}
 
 								// .btn:hover {
@@ -545,5 +723,177 @@
 			}
 
 		}
+
+		//购物车一栏按钮
+		.shopcast {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			// background-color: white;
+			padding: 10rpx 0 10rpx;
+			.left {
+				padding-left: 20rpx;
+			}
+
+			.center {
+				flex: 1;
+				padding-left: 40rpx;
+			}
+
+			.right {
+				padding-right: 20rpx;
+
+				.goToPayBtn {
+					width: 200rpx;
+					background-color: #f8d36b;
+					color: white;
+					font-weight: normal;
+					border-radius: 50px;
+					height: 70rpx;
+					line-height: 70rpx;
+				}
+			}
+		}
+
+		//选择规格 的弹出层样式
+		.specBox {
+			width: 100%;
+			// height: 50vh;
+			// border: 1px red solid;
+			background-color: #ffffff;
+			border-radius: 20px 20px 0 0;
+			padding-bottom: 20rpx;
+
+			.top {
+				width: fit-content;
+				height: 190rpx;
+				display: flex;
+				align-items: center;
+				column-gap: 10rpx;
+				padding: 20rpx;
+				
+				image {
+					width: 190rpx;
+					height: 190rpx;
+					border-radius: 10px;
+					overflow: hidden;
+				}
+
+				.titleName {
+					height: 100%;
+					font-weight: bold;
+					display: flex;
+					flex-direction: column;
+					justify-content: flex-start;
+					align-items: flex-start;
+
+					.slected {
+						font-weight: normal;
+						color: #707070;
+					}
+				}
+			}
+
+			.favor {
+				padding: 0 20rpx 20rpx;
+
+				.btngroup {
+					display: flex;
+
+					/* 隐藏原生 radio 的圆形按钮 */
+					:deep(.radio-item) {
+						display: none;
+					}
+
+					:deep(.uni-radio-input) {
+						display: none;
+					}
+
+					/* 自定义单选按钮样式 */
+					.radio-text {
+						padding: 8px 16px;
+						border: 1px solid #ccc;
+						border-radius: 4px;
+						margin-right: 8px;
+						font-size: 14px;
+					}
+
+					/* 选中状态样式 */
+					.radio-item.uni-radio-checked .radio-text {
+						background-color: #f8d36b;
+						/* 图中黄色背景 */
+						border-color: #f8d36b;
+					}
+				}
+			}
+
+			//加入购物车按钮样式
+			.addShopCastBtn {
+				width: 95%;
+				border-radius: 50px;
+				background-color: #f8d36b;
+				color: white;
+				font-weight: bold;
+			}
+		}
+
+		//购物车 弹出层样式
+		.shopcastPopup {
+			.shopcastBox {
+				background-color: white;
+
+				.title {
+					padding: 20rpx;
+				}
+
+				.dishes {
+					border-top: 1px red solid;
+
+					// padding: 0 20rpx 0;
+					.dishItem {
+						width: 100%;
+						height: 200rpx;
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+
+						column-gap: 10rpx;
+
+						.left {
+							padding-left: 20rpx;
+
+							image {
+								width: 150rpx;
+								height: 150rpx;
+							}
+						}
+
+						.center {
+							flex: 1;
+							height: 100%;
+						}
+
+						.right {
+							width: fit-content;
+							height: 150rpx;
+							display: flex;
+							justify-content: center;
+							align-items: flex-end;
+							padding-right: 20rpx;
+
+							.btnBox {
+								width: fit-content;
+								display: flex;
+								justify-content: center;
+								align-items: center;
+								column-gap: 10rpx;
+							}
+						}
+					}
+				}
+			}
+		}
+
+
 	}
 </style>
