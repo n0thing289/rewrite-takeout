@@ -1,38 +1,42 @@
 <template>
 	<view class="indexLayout pageBg">
-		<view :style="{height: getMenuButtonRect().top + 'px',width:'100%'}"></view>
+		<view class="header">
+			<view :style="{height: getMenuButtonRect().top + 'px',width:'100%'}"></view>
 
-		<view class="user-center" :style="{height:getMenuButtonRect().height + 'px',width:'100%'}">
-			<uni-icons type="contact" size="30"></uni-icons>
-			<text>个人中心</text>
-		</view>
+			<view class="user-center" :style="{height:getMenuButtonRect().height + 'px',width:'100%'}">
+				<uni-icons type="contact" size="30"></uni-icons>
+				<text>个人中心</text>
+			</view>
 
-		<view class="infoBox">
-			<view class="row1">
-				<view class="left">
-					<image src="/static/myImages/mini-logo.png" mode="aspectFill"></image>
-				</view>
-				<view class="right">
-					<view style="display: flex;align-items: center;">
-						<view class="shopName">苍穹外卖</view>
-						<text class="status">休息中</text>
+			<view class="infoBox">
+				<view class="row1">
+					<view class="left">
+						<image src="/static/myImages/mini-logo.png" mode="aspectFill"></image>
 					</view>
-					<view>距离1.5km, 配送费6元，预计市场12min</view>
+					<view class="right">
+						<view style="display: flex;align-items: center;">
+							<view class="shopName">苍穹外卖</view>
+							<text class="status">休息中</text>
+						</view>
+						<view>距离1.5km, 配送费6元，预计市场12min</view>
+					</view>
 				</view>
-			</view>
-			<view class="row2">
-				<view class="left">
-					<view>苍穹外卖为顾客打造专业的大众化美食外送餐饮</view>
-					<view>北京市朝阳区新街大道1号</view>
-				</view>
-				<view class="right">
-					<uni-icons type="phone-filled" size="30"></uni-icons>
+				<view class="row2">
+					<view class="left">
+						<view>苍穹外卖为顾客打造专业的大众化美食外送餐饮</view>
+						<view>北京市朝阳区新街大道1号</view>
+					</view>
+					<view class="right">
+						<uni-icons type="phone-filled" size="30"></uni-icons>
+					</view>
 				</view>
 			</view>
 		</view>
+
 
 		<view class="body">
 			<view class="menu">
+				
 				<view :class="activeClassify==item.classify?'activeMenuStyle':''" class="item" v-for="item in dishData"
 					:key="item.classify" @click="onClickMenuItem(item)">
 					{{item.classify}}
@@ -41,7 +45,7 @@
 
 			<view class="dishes">
 				<scroll-view class="scroll" scroll-y enable-flex>
-					<view class="dishItem" v-for="item in activeDishesList" :key="item">
+					<view class="dishItem" v-for="item,index in activeDishesList" :key="index">
 						<view class="left">
 							<image :src="item.imgUrl" mode="aspectFill"></image>
 						</view>
@@ -60,27 +64,20 @@
 							</view>
 						</view>
 					</view>
+					<uni-load-more status="noMore"></uni-load-more>
 				</scroll-view>
 			</view>
 		</view>
-		<!-- 购物车结算 -->
-		<view class="shopcast">
-			<view class="left" @click="onOpenShopCastPopup">
-				<uni-badge type='error' :text="shopcastList.length" absolute="rightTop" max-num='99'>
-					<uni-icons type="cart-filled" size="45"></uni-icons>
-				</uni-badge>
 
-			</view>
-			<view class="center">
-				${{99}} <br />
-				免配送费
-			</view>
-			<view class="right">
-				<button class="goToPayBtn">去结算</button>
+		<view class="footer">
+			<!-- 购物车结算 -->
+			<ShopCast :num="shopcastList.length" :totalPrice="9" :onOpenShopCastPopup="onOpenShopCastPopup"
+				:onClickButton="onGoToPay">
+			</ShopCast>
+			<!-- 底部安全区占位盒子 -->
+			<view :style="{height:getSafeArea().bottom + 'px',width:'100%'}">
 			</view>
 		</view>
-		<!-- 底部安全区占位盒子 -->
-		<view :style="{height:getSafeArea().bottom + 'px',width:'100%'}"></view>
 
 		<!-- -------------------------------------------------------------------------- -->
 		<!-- 弹出层-选择规格 -->
@@ -120,10 +117,7 @@
 				</view>
 
 				<button class="addShopCastBtn" @click="onAddShopCast(activeItem)">加入购物车</button>
-
-
 			</view>
-
 		</uni-popup>
 
 		<!-- 购物车弹出层 -->
@@ -183,12 +177,53 @@
 		getSafeArea,
 		getMenuButtonRect
 	} from '../../common/util.js'
-	console.log(getWXStatusHeight());
-	console.log(getSafeArea());
+	// console.log(getWXStatusHeight());
+	// console.log(getSafeArea());
 	//左侧菜单数据
 	const dishData = ref([{
 			classify: '蜀味烤鱼',
 			dishes: [{
+					name: '水煮鱼',
+					status: '在售',
+					price: 40,
+					imgUrl: '/static/logo.png',
+					detail: "原料：鱼+辣椒+时蔬",
+					monthSales: 0,
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
+
+
+				},
+				{
+					name: '蒜香烤鱼',
+					status: '在售',
+					price: 41,
+					imgUrl: "/static/myImages/yujie.jpg",
+					detail: "原料：鱼+蒜+时蔬",
+					monthSales: 0,
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
+				},
+				{
+					name: '万州烤鱼',
+					status: '在售',
+					price: 42,
+					imgUrl: '/static/logo.png',
+					detail: "原料：鱼+蒜+时蔬",
+					monthSales: 0,
+					favor: [{
+						name: '辣度',
+						canChooseValues: ['微辣', '中辣', '中辣'],
+						selectedValues: []
+					}]
+				},
+				{
 					name: '水煮鱼',
 					status: '在售',
 					price: 40,
@@ -435,6 +470,18 @@
 				},
 			]
 		},
+		{
+			classify:'1',
+			dishes:[]
+		},
+		{
+			classify:'2',
+			dishes:[]
+		},{
+			classify:'3',
+			dishes:[]
+		},
+		
 	]);
 	//右侧对应菜品
 	const activeClassify = ref('');
@@ -487,6 +534,13 @@
 		//弹出
 		shopcastPopup.value.open('bottom');
 	}
+	const onGoToPay = () => { //点击去结算按钮 跳转到结算页面
+		uni.navigateTo({
+			url: '/pages/order/commit-order',
+		})
+		//传递购物车数据
+		uni.setStorageSync('ShopCastList', shopcastList.value);
+	}
 </script>
 
 <style lang="scss" scoped>
@@ -515,86 +569,92 @@
 			}
 		}
 
-		//个人中心
-		.user-center {
-			// flex:1;
-			width: 100%;
-			padding-left: 20rpx;
-			display: flex;
-			justify-content: flex-start;
-			align-items: center;
-		}
+		.header {
 
-		//信息框
-		.infoBox {
-			// flex:1;
-			background-color: whitesmoke;
-			width: 695rpx;
-			margin: 10rpx auto 0;
-			border-radius: 5px;
-			box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
-
-			.row1 {
-				border-bottom: 2px grey dashed;
+			//个人中心
+			.user-center {
+				// flex:1;
+				width: 100%;
+				padding-left: 20rpx;
 				display: flex;
-				justify-content: space-between;
+				justify-content: flex-start;
 				align-items: center;
+			}
 
-				.left {
-					flex: 1;
+			//信息框
+			.infoBox {
+				// flex:1;
+				background-color: whitesmoke;
+				width: 695rpx;
+				margin: 10rpx auto 0;
+				border-radius: 5px;
+				box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+
+				.row1 {
+					border-bottom: 2px grey dashed;
 					display: flex;
-					justify-content: center;
+					justify-content: space-between;
 					align-items: center;
 
-					image {
-						width: 70rpx;
-						height: 70rpx;
+					.left {
+						flex: 1;
+						display: flex;
+						justify-content: center;
+						align-items: center;
+
+						image {
+							width: 70rpx;
+							height: 70rpx;
+						}
+					}
+
+					.right {
+						flex: 6;
+
+						.shopName {
+							font-size: large;
+							font-weight: bold;
+						}
+
+						.status {
+							margin-left: 10px;
+							background-color: red;
+							border-radius: 10px;
+							font-size: small;
+							padding: 2px;
+							color: yellow;
+						}
 					}
 				}
 
-				.right {
-					flex: 6;
+				.row2 {
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
 
-					.shopName {
-						font-size: large;
-						font-weight: bold;
-					}
-
-					.status {
-						margin-left: 10px;
-						background-color: red;
-						border-radius: 10px;
+					.left {
 						font-size: small;
-						padding: 2px;
-						color: yellow;
+						padding-left: 10px;
+						line-height: 20px;
 					}
-				}
-			}
 
-			.row2 {
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-
-				.left {
-					font-size: small;
-					padding-left: 10px;
-					line-height: 20px;
-				}
-
-				.right {
-					width: 90rpx;
-					height: 90rpx;
-					text-align: center;
-					line-height: 90rpx;
-					padding-right: 5px;
+					.right {
+						width: 90rpx;
+						height: 90rpx;
+						text-align: center;
+						line-height: 90rpx;
+						padding-right: 5px;
+					}
 				}
 			}
 		}
+
 
 		//主体内容
 		.body {
 			flex: 1; //占满剩余高度
+			overflow: auto;//滚动条
+			
 			display: flex;
 			justify-content: flex-start;
 			align-items: flex-start;
@@ -623,9 +683,6 @@
 					justify-content: center;
 					align-items: center;
 				}
-
-
-
 			}
 
 			//右侧菜品样式
@@ -633,7 +690,6 @@
 				flex: 1;
 				height: 100%;
 				// border: 1px red solid;
-
 				.scroll {
 					width: 100%;
 					height: 100%;
@@ -641,32 +697,30 @@
 					flex-direction: column;
 					justify-content: flex-start;
 					align-items: center;
-
-					// column-gap: 10px;组件原因控不住gap
+					
+					// gap: 10px;//组件原因控不住gap
 					.dishItem {
 						width: calc(100% - 40rpx);
-						height: 200rpx;
+						// height: 200rpx;
 						display: flex;
 						justify-content: flex-start;
 						align-items: center;
 						column-gap: 5px;
-						padding: 0 5px 0;
+						padding: 10rpx;
 						// border: 1px aqua solid;
 						border-radius: 10px;
-						box-shadow: 0px 0px 1px 1px rgba(74, 86, 116, 0.75);
+						box-shadow: 0px 0px 3px 1px rgba(74, 86, 116, 0.55);
 						margin-top: 2px;
-						margin-bottom: 5px;
+						margin-bottom: 10px;
 
 						.left {
 							flex: 1;
-							height: 100%;
 							display: flex;
 							justify-content: center;
 							align-items: center;
-
 							image {
-								width: 190rpx;
-								height: 190rpx;
+								width: 150rpx;
+								height: 150rpx;
 								border-radius: 10px;
 								overflow: hidden;
 							}
@@ -724,37 +778,6 @@
 
 		}
 
-		//购物车一栏按钮
-		.shopcast {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			// background-color: white;
-			padding: 10rpx 0 10rpx;
-			.left {
-				padding-left: 20rpx;
-			}
-
-			.center {
-				flex: 1;
-				padding-left: 40rpx;
-			}
-
-			.right {
-				padding-right: 20rpx;
-
-				.goToPayBtn {
-					width: 200rpx;
-					background-color: #f8d36b;
-					color: white;
-					font-weight: normal;
-					border-radius: 50px;
-					height: 70rpx;
-					line-height: 70rpx;
-				}
-			}
-		}
-
 		//选择规格 的弹出层样式
 		.specBox {
 			width: 100%;
@@ -766,12 +789,12 @@
 
 			.top {
 				width: fit-content;
-				height: 190rpx;
+				// height: 190rpx;
 				display: flex;
 				align-items: center;
 				column-gap: 10rpx;
 				padding: 20rpx;
-				
+
 				image {
 					width: 190rpx;
 					height: 190rpx;
@@ -871,6 +894,10 @@
 						.center {
 							flex: 1;
 							height: 100%;
+
+							.title {
+								padding-left: 0rpx;
+							}
 						}
 
 						.right {

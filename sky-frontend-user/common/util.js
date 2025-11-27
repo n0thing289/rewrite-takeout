@@ -3,22 +3,19 @@ function getWXStatusHeight() {
 	const barTop = wx.getSystemInfoSync().statusBarHeight
 	// 获取胶囊按钮位置信息
 	const menuButtonInfo = wx.getMenuButtonBoundingClientRect()
-	console.log("menuButtonInfo: ",menuButtonInfo);
+	// console.log("menuButtonInfo: ",menuButtonInfo);
 	// 获取导航栏高度
 	const barHeight = menuButtonInfo.height + (menuButtonInfo.top - barTop) * 2
 	let barWidth = menuButtonInfo.width
-
-
 	return {
 		barHeight,
 		barTop,
 		barWidth
 	}
-
 }
-
+//获取安全距离边边的距离
 function getSafeArea() {
-	const systemInfo = uni.getSystemInfoSync();
+	const systemInfo = uni.getWindowInfo();
 	const {
 		safeAreaInsets
 	} = systemInfo;
@@ -26,7 +23,7 @@ function getSafeArea() {
 	// console.log("底部安全距离:", safeAreaInsets.bottom);
 	return safeAreaInsets;
 }
-
+//获取微信按钮的各种尺寸
 function getMenuButtonRect(){
 	const menuButtonInfo = wx.getMenuButtonBoundingClientRect()
 	/**

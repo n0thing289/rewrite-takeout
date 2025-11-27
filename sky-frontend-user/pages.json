@@ -1,11 +1,21 @@
 {
 	"pages": [{
-		"path": "pages/index/index"
-	}],
+			"path": "pages/index/index"
+		},
+		{
+			"path": "pages/pay/pay"
+		},
+		{
+			"path": "pages/order/commit-order"
+		},
+		{
+			"path": "pages/address/address"
+		}
+	],
 	"globalStyle": {
 		"navigationStyle": "custom"
 	}
-		
+
 	// 	"navigationBarTextStyle": "black",
 	// 	"navigationBarTitleText": "uni-app",
 	// 	"navigationBarBackgroundColor": "#F8F8F8",
@@ -13,5 +23,5 @@
 	// 	"app-plus": {
 	// 		"background": "#efeff4"
 	// 	}
-	
+
 }
