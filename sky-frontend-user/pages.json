@@ -9,7 +9,22 @@
 			"path": "pages/order/commit-order"
 		},
 		{
+			"path": "pages/order/commited-order"
+		},
+		{
+			"path": "pages/order/look-order"
+		},
+		{
 			"path": "pages/address/address"
+		},
+		{
+			"path": "pages/address/addAddress"
+		},
+		{
+			"path": "pages/my/my",
+			"style": {
+				"navigationBarTitleText": ""
+			}
 		}
 	],
 	"globalStyle": {

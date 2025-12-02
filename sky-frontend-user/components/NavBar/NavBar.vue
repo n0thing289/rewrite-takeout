@@ -4,8 +4,8 @@
 		<view :style="{height: getMenuButtonRect().top + 'px',width:'100%'}" class="bg"></view>
 		<!-- 头部提交订单导航条 -->
 		<view class="top bg" :style="{height: getMenuButtonRect().height+'px'}">
-			<uni-icons class="icon" type="back" size="30" color="white" @click="onClickGoBack"></uni-icons>
-			<text class="text">{{NavBarTitle}}</text>
+			<uni-icons class="icon" type="back" size="30" :color="fontColor" @click="onClickGoBack"></uni-icons>
+			<text class="text" :style="{color: fontColor}">{{NavBarTitle}}</text>
 			<view class="emptyBox"></view>
 		</view>
 		<view class="bg" style="width: 100%;height: 5px;">
@@ -22,6 +22,10 @@
 		NavBarTitle:{
 			type: String,
 			default: 'default NavBarTitle'
+		},
+		fontColor:{
+			type: String,
+			default: 'white'
 		}
 	})
 	//返回上一页的事件

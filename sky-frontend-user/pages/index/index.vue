@@ -4,8 +4,11 @@
 			<view :style="{height: getMenuButtonRect().top + 'px',width:'100%'}"></view>
 
 			<view class="user-center" :style="{height:getMenuButtonRect().height + 'px',width:'100%'}">
-				<uni-icons type="contact" size="30"></uni-icons>
-				<text>个人中心</text>
+				<view @click="onClickGoToMy" style="display: flex;align-items: center;">
+					<uni-icons type="contact" size="30"></uni-icons>
+					<text>个人中心</text>
+				</view>
+				
 			</view>
 
 			<view class="infoBox">
@@ -497,6 +500,12 @@
 		activeClassify.value = item.classify;
 		console.log(activeDishesList.value);
 	}
+	//事件-点击去往个人中心页面
+	const onClickGoToMy = ()=>{
+		uni.navigateTo({
+			url:'/pages/my/my'
+		})
+	}
 	//弹出层-选择规格
 	const specPopup = ref();
 	const activeItem = ref({}); //当前点开的菜品/套餐
@@ -589,7 +598,7 @@
 				margin: 10rpx auto 0;
 				border-radius: 5px;
 				box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
-
+				padding: 20rpx;
 				.row1 {
 					border-bottom: 2px grey dashed;
 					display: flex;
