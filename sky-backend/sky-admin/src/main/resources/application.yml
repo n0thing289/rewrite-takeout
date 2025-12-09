@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: SkyApplication
+  profiles:
+    active: dev
+
+  datasource:
+    username: ${sky.datasource.username}
+    password: ${sky.datasource.password}
+    url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: ${sky.datasource.driver-class-name}
+#    hikari:
+
+  data:
+    redis:
+      host: ${sky.redis.host}
+      port: ${sky.redis.port}
+      password: ${sky.redis.password}
+      database: ${sky.redis.database}
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:/com/sky/mapper/*.xml
+  type-aliases-package: com.sky.domain.entity

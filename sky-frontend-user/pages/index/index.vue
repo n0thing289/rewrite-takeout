@@ -8,7 +8,7 @@
 					<uni-icons type="contact" size="30"></uni-icons>
 					<text>个人中心</text>
 				</view>
-				
+
 			</view>
 
 			<view class="infoBox">
@@ -39,7 +39,6 @@
 
 		<view class="body">
 			<view class="menu">
-				
 				<view :class="activeClassify==item.classify?'activeMenuStyle':''" class="item" v-for="item in dishData"
 					:key="item.classify" @click="onClickMenuItem(item)">
 					{{item.classify}}
@@ -47,7 +46,7 @@
 			</view>
 
 			<view class="dishes">
-				<scroll-view class="scroll" scroll-y enable-flex>
+				<scroll-view class="scroll" scroll-y enable-flex :show-scrollbar="false">
 					<view class="dishItem" v-for="item,index in activeDishesList" :key="index">
 						<view class="left">
 							<image :src="item.imgUrl" mode="aspectFill"></image>
@@ -474,17 +473,17 @@
 			]
 		},
 		{
-			classify:'1',
-			dishes:[]
+			classify: '1',
+			dishes: []
 		},
 		{
-			classify:'2',
-			dishes:[]
-		},{
-			classify:'3',
-			dishes:[]
+			classify: '2',
+			dishes: []
+		}, {
+			classify: '3',
+			dishes: []
 		},
-		
+
 	]);
 	//右侧对应菜品
 	const activeClassify = ref('');
@@ -501,9 +500,9 @@
 		console.log(activeDishesList.value);
 	}
 	//事件-点击去往个人中心页面
-	const onClickGoToMy = ()=>{
+	const onClickGoToMy = () => {
 		uni.navigateTo({
-			url:'/pages/my/my'
+			url: '/pages/my/my'
 		})
 	}
 	//弹出层-选择规格
@@ -599,6 +598,7 @@
 				border-radius: 5px;
 				box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
 				padding: 20rpx;
+
 				.row1 {
 					border-bottom: 2px grey dashed;
 					display: flex;
@@ -662,18 +662,20 @@
 		//主体内容
 		.body {
 			flex: 1; //占满剩余高度
-			overflow: auto;//滚动条
-			
+			overflow: overlay;
 			display: flex;
-			justify-content: flex-start;
-			align-items: flex-start;
 			margin-top: 10px;
+
+			.menu::-webkit-scrollbar {
+				display: none;
+			}
 
 			//左侧的菜单样式
 			.menu {
 				width: fit-content;
-				height: 100%;
+				height: 100;
 				background-color: rgba(232, 234, 235, 1.0);
+				overflow: auto; //滚动条
 
 				.activeMenuStyle {
 					//菜单被选中时的样式
@@ -706,7 +708,7 @@
 					flex-direction: column;
 					justify-content: flex-start;
 					align-items: center;
-					
+
 					// gap: 10px;//组件原因控不住gap
 					.dishItem {
 						width: calc(100% - 40rpx);
@@ -727,6 +729,7 @@
 							display: flex;
 							justify-content: center;
 							align-items: center;
+
 							image {
 								width: 150rpx;
 								height: 150rpx;

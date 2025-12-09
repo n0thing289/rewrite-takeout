@@ -1,0 +1,14 @@
+sky:
+  datasource:
+    username: root
+    password: YOUR_PASSWORD
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: YOUR_PASSWORD
+    database: 1
