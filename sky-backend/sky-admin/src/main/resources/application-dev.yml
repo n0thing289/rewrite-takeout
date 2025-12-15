@@ -12,3 +12,54 @@ sky:
     port: 6379
     password: YOUR_PASSWORD
     database: 1
+
+logging:
+  level:
+    root: info
+    com:
+      baomidou:
+        mybatisplus: debug
+      sky:
+        mapper: debug
+      github:
+        pagehelper: debug
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+
+
+
+knife4j: # knife4j的增强配置，不需要增强可以不配
+  enable: true    # 开启knife4j,无需添加@EnableKnife4j注解
+  setting:
+    language: zh_cn   #中文
+    swagger-model-name: 实体列表   #默认为: Swagger Models
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: '管理端'
+      paths-to-match:
+        - '/admin/**'
+      packages-to-scan:
+        - com.sky.controller.admin
+
+spring:
+  main:
+    lazy-initialization: true
+
+server:
+  port: 8080
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+#  support-methods-arguments: true
+#  params: count=countsql
+  banner-enabled: true

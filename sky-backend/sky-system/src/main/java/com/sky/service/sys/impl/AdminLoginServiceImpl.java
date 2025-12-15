@@ -1,6 +1,6 @@
 package com.sky.service.sys.impl;
 
-import com.sky.constant.JWTProperties;
+import com.sky.properties.JWTProperties;
 import com.sky.constant.MessageConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.domain.dto.AdminLoginUserDTO;
@@ -30,9 +30,7 @@ public class AdminLoginServiceImpl implements AdminLoginService {
      */
     @Override
     public String login(AdminLoginUserDTO adminLoginUserDTO) {
-
         Employee employee = employeeMapper.selectEmployeeByUserName(adminLoginUserDTO.username());
-        System.out.println(employee);
         if (employee == null){
             //没找到直接返回用户不存在要注册
             throw new AccountNotFoundException(MessageConstant.ACCOUNT_NOT_FOUND);

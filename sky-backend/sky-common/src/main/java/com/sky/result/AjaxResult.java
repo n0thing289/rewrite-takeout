@@ -1,12 +1,27 @@
 package com.sky.result;
 
 import com.sky.constant.HttpStatus;
+
 import java.util.HashMap;
 import java.util.Objects;
 
+/**
+ * 若以的统一返回数据格式
+ * @updateTime 2025-12-13
+ * @version 1.0
+ */
+//@Schema(description = "统一返回格式")
+//@SchemaProperties({
+//    @SchemaProperty(name = "code",schema = @Schema(description = "状态码", type = "Integer")),
+//    @SchemaProperty(name = "data", schema = @Schema(description = "数据", type = "Object")),
+//    @SchemaProperty(name = "msg", schema = @Schema(description = "消息", type = "String")),
+//})
 public class AjaxResult extends HashMap<String, Object> {
+
     private static final String CODE_TAG = "code";
+
     private static final String DATA_TAG = "data";
+
     private static final String MSG_TAG = "msg";
 
     /**

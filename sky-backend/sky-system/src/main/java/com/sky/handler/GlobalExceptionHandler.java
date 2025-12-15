@@ -1,13 +1,53 @@
 package com.sky.handler;
 
-import com.sky.result.AjaxResult;
+import com.sky.constant.MessageConstant;
+import com.sky.exception.BaseException;
+import com.sky.result.ApiResult;
+import io.swagger.v3.oas.annotations.Hidden;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@RestControllerAdvice
-public class GlobalExceptionHandler {
+import java.util.HashMap;
+import java.util.Map;
 
-    public AjaxResult hand;
+@Slf4j
+@RestControllerAdvice
+@Hidden
+public class GlobalExceptionHandler {
+    /**
+     * 捕获业务异常
+     * @param e
+     * @return
+     */
+    @ExceptionHandler(BaseException.class)
+    public ApiResult<?> handleBaseException(BaseException e){
+//        System.out.println(111);
+        return ApiResult.error(e.getMessage());
+    }
+
+    /**
+     * 捕获控制器层 方法参数校验不通过的异常
+     * @param e
+     * @return
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ApiResult<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException e, HttpServletRequest request){
+        Map<String, String> result = new HashMap<>();
+        BindingResult bindingResult = e.getBindingResult();//从异常对象中获取验证结果
+        log.error("请求[ {} ] {} 的参数校验发生错误", request.getMethod(), request.getRequestURL());
+        for (ObjectError objectError : bindingResult.getAllErrors()) {//获取所以的验证错误
+            FieldError fieldError = (FieldError) objectError;
+            log.error("参数 {} = {} 校验错误：{}", fieldError.getField(), fieldError.getRejectedValue(), fieldError.getDefaultMessage());
+            result.put(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+        return ApiResult.error(MessageConstant.PARAM_VALID_FAIL, result);
+    }
 
     /**
      * 未捕获的异常在这里捕获
@@ -15,7 +55,8 @@ public class GlobalExceptionHandler {
      * @return
      */
     @ExceptionHandler(Exception.class)
-    public AjaxResult handleException(Exception e){
-        return AjaxResult.error(e.getMessage(), e.toString());
+    public ApiResult<?> handleUnknownException(Exception e) {
+        log.warn(e.getMessage());
+        return ApiResult.error(MessageConstant.UNKNOWN_ERROR);
     }
 }

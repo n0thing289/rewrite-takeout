@@ -18,6 +18,7 @@ spring:
       password: ${sky.redis.password}
       database: ${sky.redis.database}
 
+
 mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
