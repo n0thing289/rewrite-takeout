@@ -1,0 +1,12 @@
+.idea
+*.class
+
+*.log
+
+*.tmp
+
+.idea/ *.iml
+
+target/
+
+build/

@@ -1,0 +1,288 @@
+## 初始化项目
+
+- 依赖
+- spring系列的，直接导入spring-boot-starter-parent 这个夫项目（依赖和插件版本都写好了继承就可以）
+- `mybatisplus` `mybatisplus-test` `java-jwt` `knife4j` `hutool`
+- mvc+数据库
+- 热部署
+- jwt
+
+
+
+遇到的新api
+
+- springboot
+  - 的ObjectUtils  isEmpty()挺好用的拿来判断字符串有没有内容
+  - 的DigestUtil
+  - BeanUtils.copyProperties （貌似record的也可以复制到class的bean对象）
+  - 
+- 
+
+MVC配置， 一般用WebMvcConfigurer
+
+>[WebMvcConfigurer和WebMvcConfigurationSupport（MVC配置）-CSDN博客](https://blog.csdn.net/o0way0o/article/details/135320565)
+
+## 登陆的流程
+
+1. 前端发起登陆请求，内有账号密码
+2. 后端接收账号密码，查询数据库
+   1. 检验有没有用户
+   2. 检验密码对不对
+   3. 检验状态是否可用
+3. 后端生成token，并返回给前端
+
+## 登陆后访问后端
+
+1. 前端每次请求都要携带token
+2. 后端拦截器拦截请求，检查token
+   1. 校验token的签名
+   2. 校验是否过期
+   3. 把token存入ThreadLocal中
+3. 后端控制器执行完毕后，用afterCompletion拦截器方法，清理ThreadLocal
+
+
+
+刷新token
+
+## 关于JWT的负载
+
+负载部分是一个json，具有数据类型，用java-jwt去解码的时候，claims会转换类型。数字小转成Integer 超过Integer范围用Long接收, `意味着我担心的Long变Integer精度变小是多虑了`
+
+```java
+Long maxValue = 2147483647 + 1L;//假如这里没有+1 虽然声明了Long，但是getClaims的时候是Integer类型，于是我去测试在Integer最大值加1会不会出错，实际上这个库的开发者想到了这一点，解析负载的数字类型时，超过Integer范围会用Long去接收
+//Integer.MAX_VALUE=2147483647
+//Long.MAX_VALUE=9223372036854775807
+String token = JWTUtil.generate(Map.of(JWTProperties.EMP_ID, maxValue));
+Map<String, Object> claims = JWTUtil.getClaimsByVerified(token);
+System.out.println(claims.get(JWTProperties.EMP_ID).getClass());//打印出来的时Long型 
+```
+
+
+
+## 日期处理
+
+前端后端交互之间的日期
+
+后端数据库交互之间的日期
+
+[MySQL 时间类型与 Java 日期时间类对应关系详解_mysql datetime类型对应java类型-CSDN博客](https://blog.csdn.net/qq_44805265/article/details/148423270)
+
+
+
+## 集成日志框架
+
+>[【Spring Boot】Spring Boot日志详情：基于lombok的日志输出_lombok 日志-CSDN博客](https://blog.csdn.net/m0_60353039/article/details/131532602)
+>
+>[在SpringBoot项目中优雅地记录日志（日志框架选型、SpringBoot默认的日志实现框架、如何使用日志框架、如何切换日志的具体实现框架、与日志相关的配置、记录日志的最佳实践）_springboot日志框架-CSDN博客](https://blog.csdn.net/m0_62128476/article/details/144361802)
+>
+>[springboot 下mybatis-plus 如何打印sql日志和参数到日志文件_jsqlparsercountoptimize sql=-CSDN博客](https://blog.csdn.net/qq_36407469/article/details/119003229)
+
+springboot自带的日志依赖：`spring-boot-starter-logging` 使用的是logback
+
+- **SLF4J：Simple Logging Facade for Java** 是一个日志门面（抽象层）
+
+- Logback 是 SLF4J 的原生实现、Log4j2 需要进行额外的配置
+
+
+
+内置logback的使用方法
+
+- 原始方式：使用private Logger log = LoggerFactory.getLogger(LogbackController.class)
+- 使用lombok，直接在类上@Slf4j，然后直接就有log对象可以打印了
+
+
+
+将mybatis的sql日志集成到logback中
+
+- mybatisplus的日志，一般用StdLogImpl
+
+- 集成到logback中，log-impl中就改为Slf4jImpl，并且spring配置logging项时配置`com.baomidou.mybatisplus=debug com.sky.mapper=debug` 
+
+  ```yaml
+  logging:
+    level:
+      root: info
+      com:
+        baomidou:
+          mybatisplus: debug
+        sky:
+          mapper: debug
+  
+  mybatis-plus:
+    configuration:
+      log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  ```
+
+
+
+
+## mybatisplus
+
+mybatisplus，设置实体类的主键字段为@TableId(type = IdType.AUTO)时，在mapper执行完插入操作后，会把`生成的主键id`插入的实体类对象的主键字段
+
+```
+@TableId(type = IdType.AUTO)
+private Long id;
+```
+
+### 字段填充
+
+像修改日期，添加日期，修改人，添加人，都可以通过aop的思想去自动填充这些字段
+
+使用mybatisplus的字段填充
+
+1. 给公共字段打上`TableField`注解
+
+   ```
+   @TableField(fill = FieldFill.UPDATE)
+   @TableField(fill = FieldFill.INSERT)
+   @TableField(fill = FieldFill.INSERT_UPDATE)
+   ```
+
+2. 新建一个类, 实现`MetaObjectHandler`这个接口, 并且将这个类作为bean注入到spring容器中
+
+   ```java
+   @Component
+   public class AutoFillPublicFiledHandler implements MetaObjectHandler {
+       @Override
+       public void insertFill(MetaObject metaObject) {
+           this.strictInsertFill(metaObject, AutoFillConstant.CREATE_TIME, LocalDateTime.class, LocalDateTime.now());
+           this.strictInsertFill(metaObject,AutoFillConstant.CREATE_USER, Long.class, BaseContext.getCurrentId());
+       }
+   
+       @Override
+       public void updateFill(MetaObject metaObject) {
+           this.strictUpdateFill(metaObject, AutoFillConstant.UPDATE_TIME, LocalDateTime.class, LocalDateTime.now());
+           this.strictUpdateFill(metaObject, AutoFillConstant.UPDATE_USER, Long.class, BaseContext.getCurrentId());
+       }
+   }
+   ```
+
+
+
+## Api文档
+
+>[Springboot 3项目整合Knife4j接口文档（接口分组详细教程）_springboot3 knife4j-CSDN博客](https://blog.csdn.net/zzm_0525/article/details/140256118)
+
+knife4j版本兼容性问题
+
+- springboot 2.x 版本：knife4j 使用的是swagger文档规范
+- springboot > 3.x 版本：knife4j 使用的是spring-doc openapi文档规范  注解不一样
+  - [Springboot 3项目整合Knife4j接口文档（接口分组详细教程）_springboot3 knife4j-CSDN博客](https://blog.csdn.net/zzm_0525/article/details/140256118)
+
+
+
+新版本有兼容性问题
+
+解决方案
+
+- 在全局异常处理器上添加`@Hidden`, 跳过一个bug产生的异常
+
+
+
+### 使用统一返回参数格式不显示
+
+>使用这个api文档，肯定时希望在开发接口的时候，同时生成内容完整的接口信息（请求参数，返回参数，每个字段的类型，每个字段是否必须等等），但是我用AjaxResult（统一返回参数格式）时，data属性是Object，knife4j不会把向下转型
+
+[knife4j中响应参数实现嵌套展示_knife4j 响应参数-CSDN博客](https://blog.csdn.net/weixin_43401380/article/details/126877301)
+
+解决方案：
+
+1. 统一返回数据格式 的data字段使用泛型
+
+2. 属性要有getter setter方法
+
+
+
+## 数据校验
+
+>[Java类属性字段校验（validation的使用）_java validation list-CSDN博客](https://blog.csdn.net/rao991207823/article/details/117001686) 
+>
+>参数校验返回提示美化：[更简洁的参数校验，使用 SpringBoot Validation 对参数进行校验-腾讯云开发者社区-腾讯云](https://cloud.tencent.com/developer/article/2207507)
+
+```xml
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter-validation</artifactId>
+</dependency>
+```
+
+### 基本使用
+
+1. 给domain类（dto，entity，vo）属性添加校验注解
+2. 在控制层去用`@Valid`或者`@Validated` 
+3. 在全局异常处理器中，捕获`MethodArgumentNotValidException`异常
+
+```java
+@ExceptionHandler(MethodArgumentNotValidException.class)
+public AjaxResult handleMethodArgumentNotValidException(MethodArgumentNotValidException e, HttpServletRequest request){
+        Map<String, String> result = new HashMap<>();
+        BindingResult bindingResult = e.getBindingResult();//从异常对象中获取验证结果
+        log.error("请求[ {} ] {} 的参数校验发生错误", request.getMethod(), request.getRequestURL());
+        for (ObjectError objectError : bindingResult.getAllErrors()) {//获取所以的验证错误
+            FieldError fieldError = (FieldError) objectError;
+            log.error("参数 {} = {} 校验错误：{}", fieldError.getField(), fieldError.getRejectedValue(), fieldError.getDefaultMessage());
+            result.put(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+        return AjaxResult.error("校验错误", result);
+    }
+```
+
+
+
+### Spring 中 @Valid 和 @Validated 注解的区别
+
+>[Spring 中 @Valid 和 @Validated 注解的区别 - spring 中文网](https://springdoc.cn/spring-valid-vs-validated/)
+
+一般用@Valid，分组验证用@Validated
+
+
+
+### 分组校验
+
+>[新来的一个同事，把SpringBoot参数校验玩的那叫一个优雅 - 码农Academy - 博客园](https://www.cnblogs.com/coderacademy/p/17994311)
+
+比如新增/编辑用户dto
+
+一个不需要主键，一个需要主键，我还在控制层手写校验，分组校验可以帮我解决不同场景下对同一套dto的校验！！
+
+### 嵌套校验
+
+@Valid和 @Validated
+
+@Valid 注解，是 Bean Validation 所定义，可以添加在普通方法、构造方法、方法参数、方法返回、成员变量上，表示它们需要进行约束校验。
+
+@Validated 注解，是 Spring Validation 锁定义，可以添加在类、方法参数、普通方法上，表示它们需要进行约束校验。同时，@Validated 有 value 属性，支持分组校验。
+
+对于初学者来说，很容易搞混 @Valid 和 @Validated 注解。
+
+① 声明式校验：Spring Validation 仅对 @Validated 注解，实现声明式校验。
+
+② 分组校验：Bean Validation 提供的 @Valid注解，因为没有分组校验的属性，所以无法提供分组校验。此时，我们只能使用 @Validated 注解。
+
+③ 嵌套校验：相比来说，@Valid注解的地方，多了【成员变量】。这就导致，如果有嵌套对象的时候，只能使用@Valid注解。
+
+
+## 分页插件
+
+pagehelper：好处是不需要给mapperDao添加参数，查询前调用PageHelper.startPage(1,2)就可以，对dao接口代码没有侵入
+
+使用方法
+
+[Mybatis-PageHelper/wikis/zh/HowToUse.md at master · ruiqianyi/Mybatis-PageHelper](https://github.com/ruiqianyi/Mybatis-PageHelper/blob/master/wikis/zh/HowToUse.md)
+
+1. 引入依赖
+
+   ```
+   com.github.pagehelper
+   pagehelper-spring-boot-starter
+   ```
+
+2. 引入就可以开始使用，少量配置即可
+
+
+
+
+
+## 查看依赖冲突
+
