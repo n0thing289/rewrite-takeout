@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/admin/employee")
-@Tag(name = "员工登陆",description = "员工登陆接口")
+@Tag(name = "员工登陆", description = "员工登陆接口")
 @Slf4j
 public class AdminLoginController {
 

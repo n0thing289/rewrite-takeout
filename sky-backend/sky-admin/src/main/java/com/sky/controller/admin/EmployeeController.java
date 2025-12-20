@@ -5,7 +5,7 @@ import com.sky.domain.dto.EditPasswordDTO;
 import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
 import com.sky.domain.entity.Employee;
-import com.sky.domain.vo.EmployeePageQueryVO;
+import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.result.ApiResult;
 import com.sky.service.EmployeeService;
 import com.sky.validation.groups.UpdateEmployeeGroup;
@@ -16,6 +16,9 @@ import jakarta.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * 已完成测试
+ */
 @RestController
 @RequestMapping("/admin/employee")
 @Tag(name = "员工管理")
@@ -118,12 +121,10 @@ public class EmployeeController {
      */
     @GetMapping("/page")
     @Operation(summary = "员工分页查询")
-    public ApiResult<EmployeePageQueryVO> page(@Validated EmployeePageQueryDTO employeePageQueryDTO){
+    public ApiResult<BasePageQueryVO<Employee>> page(@Validated EmployeePageQueryDTO employeePageQueryDTO){
         Page<Employee> employees = (Page<Employee>) employeeService.getByPage(employeePageQueryDTO);
-        EmployeePageQueryVO vo = new EmployeePageQueryVO(
-                employees.getTotal(),
-                employees
-        );
+        BasePageQueryVO<Employee> vo = new BasePageQueryVO<>(employees.getTotal(),
+                employees);
         return ApiResult.success(null, vo);
     }
 }

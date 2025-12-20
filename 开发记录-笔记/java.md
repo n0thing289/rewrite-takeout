@@ -113,10 +113,18 @@ springboot自带的日志依赖：`spring-boot-starter-logging` 使用的是logb
       log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
   ```
 
+## 声明时事务
+
+**当spring容器启动的时候，发现有@EnableTransactionManagement注解，此时会拦截所有bean的创建，扫描看一下bean上是否有@Transaction注解（类、或者父类、或者接口、或者方法中有这个注解都可以），如果有这个注解，spring会通过aop的方式给bean生成代理对象，代理对象中会增加一个拦截器，拦截器会拦截bean中public方法执行，会在方法执行之前启动事务，方法执行完毕之后提交或者回滚事务。稍后会专门有一篇文章带大家看这块的源码。**
+
 
 
 
 ## mybatisplus
+
+知识点
+
+- 基本的crud
 
 mybatisplus，设置实体类的主键字段为@TableId(type = IdType.AUTO)时，在mapper执行完插入操作后，会把`生成的主键id`插入的实体类对象的主键字段
 

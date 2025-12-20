@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.domain.dto.CategoryFormDTO;
 import com.sky.domain.entity.Category;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -10,4 +11,24 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface CategoryService extends IService<Category> {
 
+    /**
+     * 新增分类
+     * @param categoryFormDTO
+     * @return
+     */
+    Long addCategory(CategoryFormDTO categoryFormDTO);
+
+    /**
+     * 根据id删除分类
+     * @param id
+     * @return
+     */
+    boolean deleteById(Long id);
+
+    /**
+     * 修改分类
+     * @param categoryFormDTO
+     * @return
+     */
+    boolean updateCategory(CategoryFormDTO categoryFormDTO);
 }

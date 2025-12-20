@@ -16,7 +16,7 @@ public class AutoFillPublicFiledHandler implements MetaObjectHandler {
     @Override
     public void insertFill(MetaObject metaObject) {
         this.strictInsertFill(metaObject, AutoFillConstant.CREATE_TIME, LocalDateTime.class, LocalDateTime.now());
-        this.strictInsertFill(metaObject,AutoFillConstant.CREATE_USER, Long.class, BaseContext.getCurrentId());
+        this.strictInsertFill(metaObject, AutoFillConstant.CREATE_USER, Long.class, BaseContext.getCurrentId());
     }
 
     @Override

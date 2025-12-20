@@ -5,6 +5,9 @@ import jakarta.validation.constraints.Min;
 
 /**
  * 员工分页查询dto
+ * @param name
+ * @param page
+ * @param pageSize
  */
 @Schema(description = "员工分页查询dto")
 public record EmployeePageQueryDTO(

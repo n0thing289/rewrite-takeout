@@ -4,13 +4,24 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.SchemaProperties;
+import io.swagger.v3.oas.annotations.media.SchemaProperty;
+
 import java.io.Serializable;
 
 /**
  * 菜品口味关系表
+ *
  * @TableName dish_flavor
  */
-@TableName(value ="dish_flavor")
+@TableName(value = "dish_flavor")
+@SchemaProperties({
+        @SchemaProperty(name = "id", schema = @Schema(description = "口味id")),
+        @SchemaProperty(name = "dishId", schema = @Schema(description = "菜品id")),
+        @SchemaProperty(name = "name", schema = @Schema(description = "口味名称")),
+        @SchemaProperty(name = "value", schema = @Schema(description = "口味值"))
+})
 public class DishFlavor implements Serializable {
     /**
      * 主键
@@ -21,11 +32,13 @@ public class DishFlavor implements Serializable {
     /**
      * 菜品
      */
+
     private Long dishId;
 
     /**
      * 口味名称
      */
+
     private String name;
 
     /**
@@ -105,9 +118,9 @@ public class DishFlavor implements Serializable {
         }
         DishFlavor other = (DishFlavor) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getDishId() == null ? other.getDishId() == null : this.getDishId().equals(other.getDishId()))
-            && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()))
-            && (this.getValue() == null ? other.getValue() == null : this.getValue().equals(other.getValue()));
+                && (this.getDishId() == null ? other.getDishId() == null : this.getDishId().equals(other.getDishId()))
+                && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()))
+                && (this.getValue() == null ? other.getValue() == null : this.getValue().equals(other.getValue()));
     }
 
     @Override
