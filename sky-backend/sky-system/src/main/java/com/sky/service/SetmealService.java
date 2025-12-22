@@ -1,7 +1,12 @@
 package com.sky.service;
 
+import com.github.pagehelper.PageInfo;
+import com.sky.domain.dto.SetmealFormDTO;
+import com.sky.domain.dto.SetmealPageQueryDTO;
 import com.sky.domain.entity.Setmeal;
 import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.List;
 
 /**
 * @author 28927
@@ -10,4 +15,30 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface SetmealService extends IService<Setmeal> {
 
+    /**
+     * 新增套餐
+     * @param setmealFormDTO
+     * @return
+     */
+    Long addSetmeal(SetmealFormDTO setmealFormDTO);
+
+    /**
+     * 修改套餐
+     * @param setmealFormDTO
+     */
+    boolean updateSetmeal(SetmealFormDTO setmealFormDTO);
+
+    /**
+     * 批量删除套餐
+     * @param ids_long
+     * @return
+     */
+    boolean deleteSetmealByids(List<Long> ids_long);
+
+    /**
+     * 套餐分页查询
+     * @param dto
+     * @return
+     */
+    PageInfo<Setmeal> getByPageQuery(SetmealPageQueryDTO dto);
 }

@@ -61,10 +61,17 @@
                 <version>${pagehelper}</version>
             </dependency>
             <!-- mybatisplus -->
+<!--            <dependency>-->
+<!--                <groupId>com.baomidou</groupId>-->
+<!--                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>-->
+<!--                <version>${mybatis-plus}</version>-->
+<!--            </dependency>-->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <artifactId>mybatis-plus-bom</artifactId>
                 <version>${mybatis-plus}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
             <!--mysql驱动-->
             <dependency>

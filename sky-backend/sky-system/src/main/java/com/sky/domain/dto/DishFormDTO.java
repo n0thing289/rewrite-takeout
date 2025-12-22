@@ -9,6 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.Range;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -40,7 +41,7 @@ public record DishFormDTO(
         @Schema(description = "菜品价格")
         @NotNull(message = ValidMsg.NOT_NULL)
         @Min(value = 0, message = ValidMsg.NOT_NEGATIVE)
-        Double price,
+        BigDecimal price,
 
         @Schema(description = "菜品状态：1为起售，0为停售")
         @Range(min = 0, max = 1, message = ValidMsg.ONLY_ZERO_OR_ONE)

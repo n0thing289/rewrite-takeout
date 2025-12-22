@@ -1,20 +1,124 @@
 package com.sky.service.impl;
 
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.sky.constant.StatusConstant;
+import com.sky.domain.dto.SetmealFormDTO;
+import com.sky.domain.dto.SetmealPageQueryDTO;
 import com.sky.domain.entity.Setmeal;
-import com.sky.service.SetmealService;
+import com.sky.domain.entity.SetmealDish;
+import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
+import com.sky.service.SetmealService;
+import jakarta.annotation.Resource;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
+
+import java.util.List;
 
 /**
-* @author 28927
-* @description 针对表【setmeal(套餐)】的数据库操作Service实现
-* @createDate 2025-12-09 10:29:19
-*/
+ * @author 28927
+ * @description 针对表【setmeal(套餐)】的数据库操作Service实现
+ * @createDate 2025-12-09 10:29:19
+ */
 @Service
+@Transactional(rollbackFor = Exception.class)
 public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
-    implements SetmealService{
+        implements SetmealService {
 
+    @Resource
+    private SetmealMapper setmealMapper;
+
+    @Resource
+    private SetmealDishMapper setmealDishMapper;
+
+    /**
+     * 新增套餐
+     * @param setmealFormDTO
+     * @return
+     */
+    @Override
+    public Long addSetmeal(SetmealFormDTO setmealFormDTO) {
+        //setmeal
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealFormDTO, setmeal);
+        setmeal.setStatus(StatusConstant.ENABLE);
+        setmealMapper.insert(setmeal);
+        //setmeal_dish
+        List<SetmealDish> setmealDishes = setmealFormDTO.setmealDishes();
+        setmealDishes.forEach(setmealDish -> {
+            //建立关系
+            setmealDish.setSetmealId(setmeal.getId());
+            setmealDishMapper.insert(setmealDish);
+        });
+        return setmeal.getId();
+    }
+
+    /**
+     * 修改套餐
+     *
+     * @param setmealFormDTO
+     */
+    @Override
+    public boolean updateSetmeal(SetmealFormDTO setmealFormDTO) {
+        Setmeal setmeal = new Setmeal();
+        List<SetmealDish> setmealDishes = setmealFormDTO.setmealDishes();
+        //setmeal
+        BeanUtils.copyProperties(setmealFormDTO, setmeal);
+        setmealMapper.updateById(setmeal);
+        //setmeal_dish
+        //先从setmeal_dish中删除当前套餐id下的所有菜品
+        setmealDishMapper.delete(Wrappers.lambdaQuery(SetmealDish.class)
+                .eq(SetmealDish::getSetmealId, setmeal.getId()));
+        //然后重新去添加进去套餐含有的菜品
+        setmealDishes.forEach(setmealDish -> {
+            setmealDish.setSetmealId(setmeal.getId());
+            setmealDishMapper.insert(setmealDish);
+        });
+        return true;
+    }
+
+    /**
+     * 批量删除套餐
+     * @param ids_long
+     * @return
+     */
+    @Override
+    public boolean deleteSetmealByids(List<Long> ids_long) {
+        //setmeal
+        setmealMapper.deleteByIds(ids_long);
+        //setmeal_dish
+        setmealDishMapper.delete(Wrappers.lambdaQuery(SetmealDish.class)
+                .in(SetmealDish::getSetmealId, ids_long));
+        return true;
+    }
+
+    /**
+     * 套餐分页查询
+     *
+     * @param dto
+     * @return
+     */
+    @Override
+    public PageInfo<Setmeal> getByPageQuery(SetmealPageQueryDTO dto) {
+
+        boolean haveCategoryId = !ObjectUtils.isEmpty(dto.categoryId());
+        boolean haveName = !ObjectUtils.isEmpty(dto.name());
+        boolean haveStatus = !ObjectUtils.isEmpty(dto.status());
+
+        PageHelper.startPage(dto.page(), dto.pageSize());
+        List<Setmeal> setmeals =  setmealMapper
+                .selectList(Wrappers.lambdaQuery(Setmeal.class)
+                        .eq(haveCategoryId, Setmeal::getCategoryId, dto.categoryId())
+                        .eq(haveName, Setmeal::getName, dto.name())
+                        .eq(haveStatus, Setmeal::getStatus, dto.status()));
+
+        return new PageInfo<>(setmeals);
+    }
 }
 
 

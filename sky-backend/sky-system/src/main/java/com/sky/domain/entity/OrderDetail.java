@@ -4,6 +4,10 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.SchemaProperties;
+import io.swagger.v3.oas.annotations.media.SchemaProperty;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 
@@ -12,6 +16,17 @@ import java.math.BigDecimal;
  * @TableName order_detail
  */
 @TableName(value ="order_detail")
+@SchemaProperties({
+        @SchemaProperty(name = "id", schema = @Schema(description = "主键")),
+        @SchemaProperty(name = "name", schema = @Schema(description = "名字")),
+        @SchemaProperty(name = "image", schema = @Schema(description = "图片")),
+        @SchemaProperty(name = "orderId", schema = @Schema(description = "订单id")),
+        @SchemaProperty(name = "dishId", schema = @Schema(description = "菜品id")),
+        @SchemaProperty(name = "setmealId", schema = @Schema(description = "套餐id")),
+        @SchemaProperty(name = "dishFlavor", schema = @Schema(description = "口味")),
+        @SchemaProperty(name = "number", schema = @Schema(description = "数量")),
+        @SchemaProperty(name = "amount", schema = @Schema(description = "金额")),
+})
 public class OrderDetail implements Serializable {
     /**
      * 主键

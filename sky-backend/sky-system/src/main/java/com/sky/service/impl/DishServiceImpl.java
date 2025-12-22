@@ -94,6 +94,7 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
         dishFormDTO.flavors().forEach(dishFlavor -> {
             //update dish_flavor set id=?, dish_id=?,name=?, value=? where dish_id = ?
             dishFlavorMapper.update(Wrappers.lambdaUpdate(DishFlavor.class)
+                    //TODO 缺少修改字段
                     .eq(DishFlavor::getDishId, dish.getId()));
         });
         return true;

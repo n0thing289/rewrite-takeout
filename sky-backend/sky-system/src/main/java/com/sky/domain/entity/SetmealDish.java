@@ -4,14 +4,27 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.SchemaProperties;
+import io.swagger.v3.oas.annotations.media.SchemaProperty;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
  * 套餐菜品关系
+ *
  * @TableName setmeal_dish
  */
-@TableName(value ="setmeal_dish")
+@TableName(value = "setmeal_dish")
+@SchemaProperties({
+        @SchemaProperty(name = "id", schema = @Schema(description = "套餐和菜品关系id", requiredMode = Schema.RequiredMode.NOT_REQUIRED)),
+        @SchemaProperty(name = "name", schema = @Schema(description = "菜品名称", requiredMode = Schema.RequiredMode.REQUIRED)),
+        @SchemaProperty(name = "price", schema = @Schema(description = "菜品价格", requiredMode = Schema.RequiredMode.REQUIRED)),
+        @SchemaProperty(name = "setmealId", schema = @Schema(description = "套餐id", requiredMode = Schema.RequiredMode.REQUIRED)),
+        @SchemaProperty(name = "copies", schema = @Schema(description = "份数", requiredMode = Schema.RequiredMode.REQUIRED)),
+        @SchemaProperty(name = "dishId", schema = @Schema(description = "菜品id", requiredMode = Schema.RequiredMode.REQUIRED))
+})
 public class SetmealDish implements Serializable {
     /**
      * 主键
@@ -144,11 +157,11 @@ public class SetmealDish implements Serializable {
         }
         SetmealDish other = (SetmealDish) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getSetmealId() == null ? other.getSetmealId() == null : this.getSetmealId().equals(other.getSetmealId()))
-            && (this.getDishId() == null ? other.getDishId() == null : this.getDishId().equals(other.getDishId()))
-            && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()))
-            && (this.getPrice() == null ? other.getPrice() == null : this.getPrice().equals(other.getPrice()))
-            && (this.getCopies() == null ? other.getCopies() == null : this.getCopies().equals(other.getCopies()));
+                && (this.getSetmealId() == null ? other.getSetmealId() == null : this.getSetmealId().equals(other.getSetmealId()))
+                && (this.getDishId() == null ? other.getDishId() == null : this.getDishId().equals(other.getDishId()))
+                && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()))
+                && (this.getPrice() == null ? other.getPrice() == null : this.getPrice().equals(other.getPrice()))
+                && (this.getCopies() == null ? other.getCopies() == null : this.getCopies().equals(other.getCopies()));
     }
 
     @Override

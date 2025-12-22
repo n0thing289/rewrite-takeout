@@ -14,6 +14,37 @@ import java.util.Date;
  */
 @TableName(value ="orders")
 public class Orders implements Serializable {
+    //订单状态 1待付款 2待接单 3已接单 4派送中 5已完成 6已取消 7退款
+    public static final class Status {
+        /**
+         * 1待付款
+         */
+        public static final Integer PENDING_PAYMENT = 1;
+        /**
+         * 2待接单
+         */
+        public static final Integer TO_BE_CONFIRMED = 2;
+        /**
+         * 3已接单
+         */
+        public static final Integer CONFIRMED = 3;
+        /**
+         * 4派送中
+         */
+        public static final Integer DELIVERY_IN_PROGRESS = 4;
+        /**
+         * 5已完成
+         */
+        public static final Integer COMPLETED = 5;
+        /**
+         * 6已取消
+         */
+        public static final Integer CANCELLED = 6;
+        /**
+         * 7退款
+         */
+        public static final Integer Refund = 7;
+    }
     /**
      * 主键
      */
