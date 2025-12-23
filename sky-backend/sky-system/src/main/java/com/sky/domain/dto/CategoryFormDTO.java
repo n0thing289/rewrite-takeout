@@ -4,6 +4,7 @@ import com.sky.validation.ValidMsg;
 import com.sky.validation.groups.UpdateCategoryGroup;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import org.hibernate.validator.constraints.Range;
 
 @Schema(description = "新增/修改分类dto")
 public record CategoryFormDTO(
@@ -20,6 +21,7 @@ public record CategoryFormDTO(
         Integer sort,
 
         @Schema(description = "分类类型：1为菜品分类，2为套餐分类")
+        @Range(min = 1,max = 2, message = "type值只能是1或者2")
         @NotNull(message = ValidMsg.NOT_NULL)
         Integer type
 ) {

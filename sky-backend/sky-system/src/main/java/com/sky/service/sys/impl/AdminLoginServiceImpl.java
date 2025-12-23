@@ -41,7 +41,7 @@ public class AdminLoginServiceImpl implements AdminLoginService {
             throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
         }
         //校验状态
-        if(employee.getStatus().intValue() == StatusConstant.DISABLE.intValue()){
+        if(StatusConstant.DISABLE.equals(employee.getStatus())){
             throw new AccountLockedException(MessageConstant.ACCOUNT_LOCKED);
         }
         return JWTUtil.generate(Map.of(JWTProperties.EMP_ID, employee.getId()));

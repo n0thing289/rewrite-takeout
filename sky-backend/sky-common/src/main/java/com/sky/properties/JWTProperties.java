@@ -1,6 +1,8 @@
 package com.sky.properties;
 
-
+/**
+ * 存放jwt过期时间、密钥的配置
+ */
 public class JWTProperties {
     public static final String SECRET_KEY = "dnwndkjnwjbwkbfwjkbwj";
     public static final Long EXPIRES_TIME = System.currentTimeMillis() + time.mouth;//单位：分钟

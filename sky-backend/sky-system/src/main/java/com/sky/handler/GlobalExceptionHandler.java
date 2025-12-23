@@ -6,6 +6,7 @@ import com.sky.result.ApiResult;
 import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -58,5 +60,26 @@ public class GlobalExceptionHandler {
     public ApiResult<?> handleUnknownException(Exception e) {
         log.warn(e.getMessage());
         return ApiResult.error(MessageConstant.UNKNOWN_ERROR);
+    }
+
+    /**
+     * category表中name字段是索引，不允许重复！
+     * @return
+     */
+    @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
+    public ApiResult<?> handleCategoryNameDuplicateException(Exception e){
+        log.warn(e.getMessage());
+        return ApiResult.error(MessageConstant.CATEGORY_NAME_NOT_DUPLICATE);
+    }
+
+    /**
+     * 主键id不允许重复
+     * @param e
+     * @return
+     */
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ApiResult<?> handleDuplicateKeyException(Exception e){
+        log.warn(e.getMessage());
+        return ApiResult.error(MessageConstant.PRIMARY_KEY_ID_NOT_DUPLICATE);
     }
 }

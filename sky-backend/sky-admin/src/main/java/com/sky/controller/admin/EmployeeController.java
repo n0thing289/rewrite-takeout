@@ -13,15 +13,17 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * 已完成测试
+ * 员工管理
  */
 @RestController
 @RequestMapping("/admin/employee")
 @Tag(name = "员工管理")
+@Slf4j
 public class EmployeeController {
 
     @Resource
@@ -35,14 +37,12 @@ public class EmployeeController {
      */
     @PostMapping
     @Operation(summary = "新增员工")
-    public ApiResult<Long> addEmployee(
-            @RequestBody
-            @Validated
-                    EmployeeFormDTO employeeFormDTO
-    ) {
+    public ApiResult<Long> addEmployee(@RequestBody @Validated EmployeeFormDTO employeeFormDTO) {
+        log.info("新增员工: employeeFormDTO={}", employeeFormDTO);
         Long id = employeeService.save(employeeFormDTO);
         return ApiResult.success(null, id);
     }
+
 
     /**
      * 编辑员工信息
@@ -52,11 +52,13 @@ public class EmployeeController {
      */
     @PutMapping
     @Operation(summary = "编辑员工信息")
-    public ApiResult<?> updateEmployee(
+    public ApiResult<?> updateEmploye
+    (
             @RequestBody
             @Validated(value = UpdateEmployeeGroup.class)
                     EmployeeFormDTO employeeFormDTO
     ) {
+        log.info("编辑员工信息: {}", employeeFormDTO);
         employeeService.update(employeeFormDTO);
         return ApiResult.success();
     }
@@ -73,6 +75,7 @@ public class EmployeeController {
             parameters = @Parameter(name = "id", description = "员工id")
     )
     public ApiResult<Employee> getEmployeeById(@PathVariable Long id) {
+        log.info("根据id查询员工: id={}",id);
         Employee employee = employeeService.getEmployeeById(id);
 
         return ApiResult.success(null, employee);
@@ -87,6 +90,7 @@ public class EmployeeController {
     @PutMapping("/editPassword")
     @Operation(summary = "修改密码")
     public ApiResult<Integer> editPassword(@RequestBody @Validated EditPasswordDTO editPasswordDTO) {
+        log.info("修改密码: {}", editPasswordDTO);
         int updateRow = employeeService.editPassword(editPasswordDTO);
         return ApiResult.success(null, updateRow);
     }
@@ -94,6 +98,7 @@ public class EmployeeController {
 
     /**
      * 启用,禁用员工账号
+     *
      * @param status
      * @param id
      * @return
@@ -109,6 +114,7 @@ public class EmployeeController {
             @PathVariable Integer status,
             @RequestParam Long id
     ) {
+        log.info("启用,禁用员工账号: status={},id={}",status,id);
         int updateRow = employeeService.editStatus(status, id);
         return ApiResult.success(null, updateRow);
     }
@@ -116,12 +122,14 @@ public class EmployeeController {
 
     /**
      * 员工分页查询
+     *
      * @param employeePageQueryDTO
      * @return
      */
     @GetMapping("/page")
     @Operation(summary = "员工分页查询")
-    public ApiResult<BasePageQueryVO<Employee>> page(@Validated EmployeePageQueryDTO employeePageQueryDTO){
+    public ApiResult<BasePageQueryVO<Employee>> page(@Validated EmployeePageQueryDTO employeePageQueryDTO) {
+        log.info("员工分页查询: {}", employeePageQueryDTO);
         Page<Employee> employees = (Page<Employee>) employeeService.getByPage(employeePageQueryDTO);
         BasePageQueryVO<Employee> vo = new BasePageQueryVO<>(employees.getTotal(),
                 employees);

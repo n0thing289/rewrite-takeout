@@ -1,8 +1,7 @@
 package com.sky.controller.admin;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.github.pagehelper.Page;
-import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.sky.domain.dto.CategoryFormDTO;
 import com.sky.domain.dto.CategoryPageQueryDTO;
 import com.sky.domain.entity.Category;
@@ -14,6 +13,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,6 +22,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/admin/category")
 @Tag(name = "分类管理", description = "分类管理接口")
+@Slf4j
 public class CategoryController {
     @Resource
     private CategoryService categoryService;
@@ -36,6 +37,7 @@ public class CategoryController {
     @PostMapping
     @Operation(summary = "新增分类")
     public ApiResult<?> addCategory(@RequestBody @Validated CategoryFormDTO categoryFormDTO) {
+        log.info("新增分类: {}", categoryFormDTO);
         long id = categoryService.addCategory(categoryFormDTO);
         return ApiResult.success();
     }
@@ -49,6 +51,7 @@ public class CategoryController {
     @DeleteMapping
     @Operation(summary = "根据id删除分类")
     public ApiResult<?> deleteById(@RequestParam Long id) {
+        log.info("根据id删除分类: id={}",id);
         categoryService.deleteById(id);
         return ApiResult.success();
     }
@@ -62,6 +65,7 @@ public class CategoryController {
     @PutMapping
     @Operation(summary = "修改分类")
     public ApiResult<?> updateCategory(@RequestBody @Validated(UpdateCategoryGroup.class) CategoryFormDTO categoryFormDTO) {
+        log.info("修改分类: {}", categoryFormDTO);
         categoryService.updateCategory(categoryFormDTO);
         return ApiResult.success();
     }
@@ -90,13 +94,10 @@ public class CategoryController {
      */
     @GetMapping("/page")
     @Operation(summary = "分类分页查询")
-    public ApiResult<BasePageQueryVO<Category>> getByPageQuery(@RequestParam @Validated CategoryPageQueryDTO categoryPageQueryDTO) {
-        PageHelper.startPage(categoryPageQueryDTO.page(), categoryPageQueryDTO.pageSize());
-        Page<Category> categories = (Page<Category>) categoryService.getBaseMapper()
-                .selectList(Wrappers.lambdaQuery(Category.class)
-                .eq(Category::getName, categoryPageQueryDTO.name())
-                .eq(Category::getType, categoryPageQueryDTO.type()));
-        BasePageQueryVO<Category> vo = new BasePageQueryVO<>(categories.getTotal(), categories);
+    public ApiResult<BasePageQueryVO<Category>> getByPageQuery(@Validated CategoryPageQueryDTO categoryPageQueryDTO) {
+        log.info("分类分页查询: {}",categoryPageQueryDTO);
+        PageInfo<Category> categories = categoryService.getByPageQuery(categoryPageQueryDTO);
+        BasePageQueryVO<Category> vo = new BasePageQueryVO<>(categories.getTotal(), categories.getList());
         return ApiResult.success(null, vo);
     }
 
@@ -112,6 +113,7 @@ public class CategoryController {
             @Parameter(name = "status", description = "1为启用，0为禁用"),
             @Parameter(name = "id", description = "分类id")})
     public ApiResult<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
+        log.info("启用、禁用分类: status={},id={}",status, id);
         categoryService.getBaseMapper().update(Wrappers.lambdaUpdate(Category.class)
                 .set(Category::getStatus, status)
                 .eq(Category::getId, id));

@@ -1,6 +1,8 @@
 package com.sky.service;
 
+import com.github.pagehelper.PageInfo;
 import com.sky.domain.dto.CategoryFormDTO;
+import com.sky.domain.dto.CategoryPageQueryDTO;
 import com.sky.domain.entity.Category;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -31,4 +33,11 @@ public interface CategoryService extends IService<Category> {
      * @return
      */
     boolean updateCategory(CategoryFormDTO categoryFormDTO);
+
+    /**
+     * 分类分页查询
+     * @param categoryPageQueryDTO
+     * @return
+     */
+    PageInfo<Category> getByPageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
 }

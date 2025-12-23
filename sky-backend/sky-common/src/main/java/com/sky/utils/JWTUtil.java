@@ -13,7 +13,7 @@ import java.util.Map;
 public class JWTUtil {
 
     private static final String SECRET_KEY = JWTProperties.SECRET_KEY;
-    private static final Date ExpiresTime = new Date(JWTProperties.EXPIRES_TIME *(1000*60) + System.currentTimeMillis());
+    private static final Date ExpiresTime = new Date(JWTProperties.EXPIRES_TIME);
     private static final  Algorithm HMAC256 = Algorithm.HMAC256(SECRET_KEY);
 
     public static String  generate(){

@@ -53,6 +53,12 @@ springdoc:
 spring:
   main:
     lazy-initialization: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
 
 server:
   port: 8080
@@ -63,3 +69,8 @@ pagehelper:
 #  support-methods-arguments: true
 #  params: count=countsql
   banner-enabled: true
+
+# 自定义开关：控制SQL拦截回滚（true=开启，false=关闭）
+dev:
+  sql:
+    rollback: false

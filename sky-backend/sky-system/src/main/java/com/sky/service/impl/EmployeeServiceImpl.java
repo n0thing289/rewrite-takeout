@@ -9,6 +9,7 @@ import com.sky.domain.dto.EditPasswordDTO;
 import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
 import com.sky.domain.entity.Employee;
+import com.sky.exception.AccountNotFoundException;
 import com.sky.exception.CannotEditAdministerAccountException;
 import com.sky.exception.PasswordErrorException;
 import com.sky.mapper.EmployeeMapper;
@@ -74,6 +75,10 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
     public Employee getEmployeeById(Long id) {
         checkDtoIdPermission(id);
         Employee employee = employeeMapper.selectById(id);
+        //不存在就报账户未找到异常
+        if(ObjectUtils.isEmpty(employee)){
+            throw new AccountNotFoundException(MessageConstant.ACCOUNT_NOT_FOUND);
+        }
         return employee;
     }
 
@@ -87,10 +92,12 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
         //普通员工不允许去修改管理员账号的密码
         checkDtoIdPermission(editPasswordDTO.empId());
         //1. 判断用户是否输入正确的旧密码
-        String newPwd=null;
+        String newPwd = null;
         String oldPassword = editPasswordDTO.oldPassword();
         String oldPwdByDigest = DigestUtils.md5DigestAsHex(oldPassword.getBytes());
-        Employee employee = new Employee();
+        Employee employee = employeeMapper.selectOne(Wrappers.lambdaQuery(Employee.class)
+                .eq(Employee::getId, editPasswordDTO.empId())
+                .select(Employee::getId, Employee::getPassword));
         if (!oldPwdByDigest.equals(employee.getPassword())) {
             throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
         }

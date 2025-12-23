@@ -46,7 +46,7 @@ public class JWTInterceptor implements HandlerInterceptor {
         Map<String, Object> claims = JWTUtil.getClaims(token);
         Long empId = Long.parseLong(claims.get(JWTProperties.EMP_ID).toString());
         BaseContext.setCurrentId(empId);
-        //TODO 考虑刷新token有效期(token续期)
+        //考虑刷新token有效期(token续期)
         return true;
     }
 
