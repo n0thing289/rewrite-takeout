@@ -39,7 +39,7 @@ public class CategoryController {
     public ApiResult<?> addCategory(@RequestBody @Validated CategoryFormDTO categoryFormDTO) {
         log.info("新增分类: {}", categoryFormDTO);
         long id = categoryService.addCategory(categoryFormDTO);
-        return ApiResult.success();
+        return ApiResult.success(id);
     }
 
     /**
@@ -52,8 +52,8 @@ public class CategoryController {
     @Operation(summary = "根据id删除分类")
     public ApiResult<?> deleteById(@RequestParam Long id) {
         log.info("根据id删除分类: id={}",id);
-        categoryService.deleteById(id);
-        return ApiResult.success();
+        int i = categoryService.deleteById(id);
+        return ApiResult.success(i);
     }
 
     /**
@@ -66,8 +66,8 @@ public class CategoryController {
     @Operation(summary = "修改分类")
     public ApiResult<?> updateCategory(@RequestBody @Validated(UpdateCategoryGroup.class) CategoryFormDTO categoryFormDTO) {
         log.info("修改分类: {}", categoryFormDTO);
-        categoryService.updateCategory(categoryFormDTO);
-        return ApiResult.success();
+        int i = categoryService.updateCategory(categoryFormDTO);
+        return ApiResult.success(i);
     }
 
     /**
@@ -114,9 +114,10 @@ public class CategoryController {
             @Parameter(name = "id", description = "分类id")})
     public ApiResult<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
         log.info("启用、禁用分类: status={},id={}",status, id);
-        categoryService.getBaseMapper().update(Wrappers.lambdaUpdate(Category.class)
+        int update = categoryService.getBaseMapper()
+                .update(Wrappers.lambdaUpdate(Category.class)
                 .set(Category::getStatus, status)
                 .eq(Category::getId, id));
-        return ApiResult.success();
+        return ApiResult.success(update);
     }
 }

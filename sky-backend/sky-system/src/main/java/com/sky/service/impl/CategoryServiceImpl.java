@@ -65,7 +65,7 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category>
      * @return
      */
     @Override
-    public boolean deleteById(Long id) {
+    public int deleteById(Long id) {
         //dish表中含有category字段，删除前要先检查
         Long dishWithCurrentCategoryIdCount = dishMapper.selectCount(Wrappers.lambdaQuery(Dish.class)
                 .eq(Dish::getCategoryId, id));
@@ -79,8 +79,7 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category>
             throw new BaseException(MessageConstant.CATEGORY_BE_RELATED_BY_SETMEAL);
         }
         //删除
-        categoryMapper.deleteById(id);
-        return true;
+        return categoryMapper.deleteById(id);
     }
 
     /**
@@ -90,11 +89,10 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category>
      * @return
      */
     @Override
-    public boolean updateCategory(CategoryFormDTO categoryFormDTO) {
+    public int updateCategory(CategoryFormDTO categoryFormDTO) {
         Category category = new Category();
         BeanUtils.copyProperties(categoryFormDTO, category);
-        categoryMapper.updateById(category);
-        return true;
+        return categoryMapper.updateById(category);
     }
 
     /**

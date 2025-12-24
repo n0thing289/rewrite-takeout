@@ -25,14 +25,14 @@ public interface CategoryService extends IService<Category> {
      * @param id
      * @return
      */
-    boolean deleteById(Long id);
+    int deleteById(Long id);
 
     /**
      * 修改分类
      * @param categoryFormDTO
      * @return
      */
-    boolean updateCategory(CategoryFormDTO categoryFormDTO);
+    int updateCategory(CategoryFormDTO categoryFormDTO);
 
     /**
      * 分类分页查询

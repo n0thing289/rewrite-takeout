@@ -62,8 +62,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
         checkDtoIdPermission(employeeFormDTO.id());
         Employee employee = new Employee();
         BeanUtils.copyProperties(employeeFormDTO, employee);
-        int updateRow = employeeMapper.updateById(employee);
-        return updateRow;
+        return employeeMapper.updateById(employee);
     }
 
     /**
