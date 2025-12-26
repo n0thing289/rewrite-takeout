@@ -30,7 +30,7 @@ public class MessageConstant {
     public static final String PRIMARY_KEY_ID_NOT_FOUND = "缺少主键";
     public static final String CANNOT_EDIT_ADMIN_ACCOUNT = "普通员工不允许修改管理员账号信息";
     //Category
-    public static final String CATEGORY_NAME_NOT_DUPLICATE = "分类名称,不允许重复!";
+    public static final String CURRENT_FIELD_NOT_DUPLICATE = "当前字段不允许重复!";
     public static final String CATEGORY_BE_RELATED_BY_SETMEAL = "当前分类关联了套餐,不能删除";
     public static final String CATEGORY_BE_RELATED_BY_DISH = "当前分类关联了菜品,不能删除";
     public static final String PRIMARY_KEY_ID_NOT_DUPLICATE = "主键id不能重复";

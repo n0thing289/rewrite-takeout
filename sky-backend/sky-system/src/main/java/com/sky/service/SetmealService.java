@@ -1,10 +1,11 @@
 package com.sky.service;
 
-import com.github.pagehelper.PageInfo;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.sky.domain.dto.SetmealFormDTO;
 import com.sky.domain.dto.SetmealPageQueryDTO;
 import com.sky.domain.entity.Setmeal;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.sky.domain.vo.BasePageQueryVO;
+import com.sky.domain.vo.SetmealVO;
 
 import java.util.List;
 
@@ -40,5 +41,12 @@ public interface SetmealService extends IService<Setmeal> {
      * @param dto
      * @return
      */
-    PageInfo<Setmeal> getByPageQuery(SetmealPageQueryDTO dto);
+    BasePageQueryVO<Setmeal> getByPageQuery(SetmealPageQueryDTO dto);
+
+    /**
+     * 根据id获取套餐
+     * @param id
+     * @return
+     */
+    SetmealVO getById(Long id);
 }

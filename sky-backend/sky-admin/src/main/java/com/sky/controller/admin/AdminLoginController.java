@@ -2,7 +2,7 @@ package com.sky.controller.admin;
 
 import com.sky.context.BaseContext;
 import com.sky.domain.dto.AdminLoginUserDTO;
-import com.sky.result.ApiResult;
+import com.sky.result.Result;
 import com.sky.service.sys.AdminLoginService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -32,10 +32,10 @@ public class AdminLoginController {
      */
     @PostMapping("/login")
     @Operation(summary = "登录")
-    public ApiResult<String> login(@RequestBody AdminLoginUserDTO adminLoginUserDTO){
+    public Result<String> login(@RequestBody AdminLoginUserDTO adminLoginUserDTO){
         log.info("用户登陆: " + adminLoginUserDTO);
         String token = adminLoginService.login(adminLoginUserDTO);
-        return ApiResult.success(null,token);
+        return Result.success(null,token);
     }
 
     /**
@@ -44,8 +44,8 @@ public class AdminLoginController {
      */
     @PostMapping("/logout")
     @Operation(summary = "退出登录")
-    public ApiResult<?> logOut(){
+    public Result<?> logOut(){
         log.info("用户登出: " + BaseContext.getCurrentId());
-        return ApiResult.success();
+        return Result.success();
     }
 }

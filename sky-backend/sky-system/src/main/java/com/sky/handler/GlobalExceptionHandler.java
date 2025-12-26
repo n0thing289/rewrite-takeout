@@ -2,7 +2,7 @@ package com.sky.handler;
 
 import com.sky.constant.MessageConstant;
 import com.sky.exception.BaseException;
-import com.sky.result.ApiResult;
+import com.sky.result.Result;
 import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -22,33 +22,35 @@ import java.util.Map;
 @RestControllerAdvice
 @Hidden
 public class GlobalExceptionHandler {
+
     /**
      * 捕获业务异常
      * @param e
      * @return
      */
     @ExceptionHandler(BaseException.class)
-    public ApiResult<?> handleBaseException(BaseException e){
+    public Result<?> handleBaseException(BaseException e){
 //        System.out.println(111);
-        return ApiResult.error(e.getMessage());
+        return Result.error(e.getMessage());
     }
 
     /**
-     * 捕获控制器层 方法参数校验不通过的异常
+     * 捕获控制器层-方法参数校验不通过的异常
      * @param e
      * @return
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ApiResult<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException e, HttpServletRequest request){
+    public Result<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException e, HttpServletRequest request){
         Map<String, String> result = new HashMap<>();
         BindingResult bindingResult = e.getBindingResult();//从异常对象中获取验证结果
         log.error("请求[ {} ] {} 的参数校验发生错误", request.getMethod(), request.getRequestURL());
+        log.error("此错误入参: {}", e.getTarget());
         for (ObjectError objectError : bindingResult.getAllErrors()) {//获取所以的验证错误
             FieldError fieldError = (FieldError) objectError;
             log.error("参数 {} = {} 校验错误：{}", fieldError.getField(), fieldError.getRejectedValue(), fieldError.getDefaultMessage());
             result.put(fieldError.getField(), fieldError.getDefaultMessage());
         }
-        return ApiResult.error(MessageConstant.PARAM_VALID_FAIL, result);
+        return Result.error(MessageConstant.PARAM_VALID_FAIL, result);
     }
 
     /**
@@ -57,9 +59,9 @@ public class GlobalExceptionHandler {
      * @return
      */
     @ExceptionHandler(Exception.class)
-    public ApiResult<?> handleUnknownException(Exception e) {
+    public Result<?> handleUnknownException(Exception e) {
         log.warn(e.getMessage());
-        return ApiResult.error(MessageConstant.UNKNOWN_ERROR);
+        return Result.error(MessageConstant.UNKNOWN_ERROR, e.getMessage());
     }
 
     /**
@@ -67,9 +69,9 @@ public class GlobalExceptionHandler {
      * @return
      */
     @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
-    public ApiResult<?> handleCategoryNameDuplicateException(Exception e){
+    public Result<?> handleCategoryNameDuplicateException(Exception e){
         log.warn(e.getMessage());
-        return ApiResult.error(MessageConstant.CATEGORY_NAME_NOT_DUPLICATE);
+        return Result.error(MessageConstant.CURRENT_FIELD_NOT_DUPLICATE);
     }
 
     /**
@@ -78,8 +80,8 @@ public class GlobalExceptionHandler {
      * @return
      */
     @ExceptionHandler(DuplicateKeyException.class)
-    public ApiResult<?> handleDuplicateKeyException(Exception e){
+    public Result<?> handleDuplicateKeyException(Exception e){
         log.warn(e.getMessage());
-        return ApiResult.error(MessageConstant.PRIMARY_KEY_ID_NOT_DUPLICATE);
+        return Result.error(MessageConstant.PRIMARY_KEY_ID_NOT_DUPLICATE);
     }
 }

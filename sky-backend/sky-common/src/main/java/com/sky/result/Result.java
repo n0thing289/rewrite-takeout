@@ -16,7 +16,7 @@ import java.util.Objects;
  * @param <T>
  */
 @Schema(description = "统一数据返回格式")
-public class ApiResult<T> implements Serializable {
+public class Result<T> implements Serializable {
     @Schema(description = "状态码")
     private Integer code;
     @Schema(description = "消息")
@@ -24,15 +24,15 @@ public class ApiResult<T> implements Serializable {
     @Schema(description = "数据")
     private T data;
 
-    public ApiResult() {
+    public Result() {
     }
 
-    public ApiResult(Integer code, String msg) {
+    public Result(Integer code, String msg) {
         this.code = code;
         this.msg = msg;
     }
 
-    public ApiResult(Integer code, String msg, T data) {
+    public Result(Integer code, String msg, T data) {
         this.code = code;
         this.msg = msg;
         this.data = data;
@@ -43,9 +43,9 @@ public class ApiResult<T> implements Serializable {
      *
      * @return 成功消息
      */
-    public static ApiResult<Object> success()
+    public static Result<Object> success()
     {
-        return ApiResult.success("操作成功");
+        return Result.success("操作成功");
     }
 
     /**
@@ -53,9 +53,9 @@ public class ApiResult<T> implements Serializable {
      *
      * @return 成功消息
      */
-    public static <F> ApiResult<F> success(F data)
+    public static <F> Result<F> success(F data)
     {
-        return ApiResult.success("操作成功", data);
+        return Result.success("操作成功", data);
     }
 
     /**
@@ -64,9 +64,9 @@ public class ApiResult<T> implements Serializable {
      * @param msg 返回内容
      * @return 成功消息
      */
-    public static ApiResult<Object> success(String msg)
+    public static Result<Object> success(String msg)
     {
-        return ApiResult.success(msg, null);
+        return Result.success(msg, null);
     }
 
     /**
@@ -76,9 +76,9 @@ public class ApiResult<T> implements Serializable {
      * @param data 数据对象
      * @return 成功消息
      */
-    public static <F> ApiResult<F> success(String msg, F data)
+    public static <F> Result<F> success(String msg, F data)
     {
-        return new ApiResult<F>(HttpStatus.SUCCESS, msg, data);
+        return new Result<F>(HttpStatus.SUCCESS, msg, data);
     }
 
     /**
@@ -87,9 +87,9 @@ public class ApiResult<T> implements Serializable {
      * @param msg 返回内容
      * @return 警告消息
      */
-    public static ApiResult<Object> warn(String msg)
+    public static Result<Object> warn(String msg)
     {
-        return ApiResult.warn(msg, null);
+        return Result.warn(msg, null);
     }
 
     /**
@@ -99,9 +99,9 @@ public class ApiResult<T> implements Serializable {
      * @param data 数据对象
      * @return 警告消息
      */
-    public static <F> ApiResult<F> warn(String msg, F data)
+    public static <F> Result<F> warn(String msg, F data)
     {
-        return new ApiResult<F>(HttpStatus.WARN, msg, data);
+        return new Result<F>(HttpStatus.WARN, msg, data);
     }
 
     /**
@@ -109,9 +109,9 @@ public class ApiResult<T> implements Serializable {
      *
      * @return 错误消息
      */
-    public static ApiResult<Object> error()
+    public static Result<Object> error()
     {
-        return ApiResult.error("操作失败");
+        return Result.error("操作失败");
     }
 
     /**
@@ -120,9 +120,9 @@ public class ApiResult<T> implements Serializable {
      * @param msg 返回内容
      * @return 错误消息
      */
-    public static ApiResult<Object> error(String msg)
+    public static Result<Object> error(String msg)
     {
-        return ApiResult.error(msg, null);
+        return Result.error(msg, null);
     }
 
     /**
@@ -132,9 +132,9 @@ public class ApiResult<T> implements Serializable {
      * @param data 数据对象
      * @return 错误消息
      */
-    public static <F> ApiResult<F> error(String msg, F data)
+    public static <F> Result<F> error(String msg, F data)
     {
-        return new ApiResult<F>(HttpStatus.ERROR, msg, data);
+        return new Result<F>(HttpStatus.ERROR, msg, data);
     }
 
     /**
@@ -144,9 +144,9 @@ public class ApiResult<T> implements Serializable {
      * @param msg 返回内容
      * @return 错误消息
      */
-    public static ApiResult<Object> error(int code, String msg)
+    public static Result<Object> error(int code, String msg)
     {
-        return new ApiResult<>(code, msg, null);
+        return new Result<>(code, msg, null);
     }
 
     /**

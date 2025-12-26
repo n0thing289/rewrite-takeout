@@ -1,24 +1,20 @@
 package com.sky.controller.admin;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.github.pagehelper.PageInfo;
 import com.sky.domain.dto.SetmealFormDTO;
 import com.sky.domain.dto.SetmealPageQueryDTO;
 import com.sky.domain.entity.Setmeal;
-import com.sky.domain.entity.SetmealDish;
 import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.SetmealVO;
-import com.sky.result.ApiResult;
-import com.sky.service.SetmealDishService;
+import com.sky.result.Result;
 import com.sky.service.SetmealService;
 import com.sky.utils.MyArrayUtils;
 import com.sky.validation.groups.AddSetmealGroup;
 import com.sky.validation.groups.UpdateSetmealGroup;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
-import org.springframework.beans.BeanUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,13 +23,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/admin/setmeal")
 @Tag(name = "套餐管理", description = "套餐管理接口")
+@Slf4j
 public class SetmealController {
 
     @Resource
     private SetmealService setmealService;
-
-    @Resource
-    private SetmealDishService setmealDishService;
 
     /**
      * 新增套餐
@@ -43,9 +37,10 @@ public class SetmealController {
      */
     @PostMapping
     @Operation(summary = "新增套餐")
-    public ApiResult<?> addSetmeal(@RequestBody @Validated(AddSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
+    public Result<?> addSetmeal(@RequestBody @Validated(AddSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
+        log.info("新增套餐: {}", setmealFormDTO);
         setmealService.addSetmeal(setmealFormDTO);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -56,9 +51,10 @@ public class SetmealController {
      */
     @PutMapping
     @Operation(summary = "修改套餐")
-    public ApiResult<?> updateSetmeal(@RequestBody @Validated(UpdateSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
+    public Result<?> updateSetmeal(@RequestBody @Validated(UpdateSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
+        log.info("修改套餐: {}", setmealFormDTO);
         setmealService.updateSetmeal(setmealFormDTO);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -69,10 +65,11 @@ public class SetmealController {
      */
     @DeleteMapping
     @Operation(summary = "批量删除套餐")
-    public ApiResult<?> deleteSetmealByids(@RequestParam String ids) {
+    public Result<?> deleteSetmealByids(@RequestParam String ids) {
+        log.info("批量删除套餐: ids={}", ids);
         List<Long> ids_long = MyArrayUtils.strArrToLongList(ids, MyArrayUtils.SEQ);
         setmealService.deleteSetmealByids(ids_long);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -83,35 +80,44 @@ public class SetmealController {
      */
     @GetMapping("/{id}")
     @Operation(summary = "根据id查询套餐")
-    public ApiResult<SetmealVO> getById(@PathVariable Long id) {
-        //setmeal
-        Setmeal setmeal = setmealService.getById(id);
-        //setmeal_dish
-        List<SetmealDish> setmealDishes = setmealDishService.getBaseMapper()
-                .selectList(Wrappers.lambdaQuery(SetmealDish.class)
-                        .eq(SetmealDish::getSetmealId, id));
-        //vo
-        SetmealVO vo = new SetmealVO();
-        BeanUtils.copyProperties(setmeal, vo);
-        vo.setSetmealDishes(setmealDishes);
-        return ApiResult.success(null, vo);
+    public Result<SetmealVO> getById(@PathVariable Long id) {
+        log.info("根据id查询套餐: id={}", id);
+        SetmealVO vo = setmealService.getById(id);
+        //return
+        return Result.success(null, vo);
     }
 
     /**
      * 套餐分页查询
+     *
      * @param dto
      * @return
      */
     @GetMapping("/page")
     @Operation(summary = "套餐分页查询")
-    public ApiResult<BasePageQueryVO<Setmeal>> getByPageQuery(@RequestParam SetmealPageQueryDTO dto) {
+    public Result<BasePageQueryVO<Setmeal>> getByPageQuery(@Validated SetmealPageQueryDTO dto) {
+        log.info("套餐分页查询: {}", dto);
+        BasePageQueryVO<Setmeal> vo = setmealService.getByPageQuery(dto);
+        return Result.success(null, vo);
+    }
 
-        PageInfo<Setmeal> pageInfo = setmealService.getByPageQuery(dto);
-
-        BasePageQueryVO<Setmeal> vo = new BasePageQueryVO<>();
-        vo.setTotal(pageInfo.getTotal());
-        vo.setRecords(pageInfo.getList());
-
-        return ApiResult.success(null, vo);
+    /**
+     * 套餐起售、停售
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @Operation
+    public Result<?> updateStatus(
+            @PathVariable Integer status,
+            @RequestParam Long id
+    ) {
+        log.info("套餐起售、停售: status={},id={}",status,id);
+        //根据id修改status
+        boolean i = setmealService.update(Wrappers.lambdaUpdate(Setmeal.class)
+                .set(Setmeal::getStatus, status)
+                .eq(Setmeal::getId, id));
+        return Result.success(i);
     }
 }

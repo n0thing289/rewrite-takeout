@@ -42,5 +42,4 @@ public record SetmealFormDTO(
 
         @Schema(description = "套餐描述")
         String description
-) {
-}
+) { }

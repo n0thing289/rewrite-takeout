@@ -6,7 +6,7 @@ import com.sky.domain.dto.OrderRejectionDTO;
 import com.sky.domain.dto.OrderSearchDTO;
 import com.sky.domain.vo.OrderStatisticsVO;
 import com.sky.domain.vo.OrderVO;
-import com.sky.result.ApiResult;
+import com.sky.result.Result;
 import com.sky.service.OrdersService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -33,10 +33,10 @@ public class OrderController {
      */
     @PutMapping("/confirm")
     @Operation(summary = "接单")
-    public ApiResult<?> confirm(@RequestBody OrderConfirmDTO dto){
+    public Result<?> confirm(@RequestBody OrderConfirmDTO dto){
         log.info("接单: OrderConfirmDTO={}", dto);
         ordersService.confirm(dto);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -46,10 +46,10 @@ public class OrderController {
      */
     @PutMapping("/rejection")
     @Operation(summary = "拒单")
-    public ApiResult<?> rejection(@RequestBody OrderRejectionDTO dto){
+    public Result<?> rejection(@RequestBody OrderRejectionDTO dto){
         log.info("拒单: OrderRejectionDTO={}", dto);
         ordersService.rejection(dto);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -59,10 +59,10 @@ public class OrderController {
      */
     @PutMapping("/complete/{id}")
     @Operation(summary = "完成订单")
-    public ApiResult<?> complete(@PathVariable Long id){
+    public Result<?> complete(@PathVariable Long id){
         log.info("完成订单: id={}", id);
         ordersService.complete(id);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -72,10 +72,10 @@ public class OrderController {
      */
     @PutMapping("/cancel")
     @Operation(summary = "取消订单")
-    public ApiResult<?> cancel(@RequestBody OrderCancelDTO dto){
+    public Result<?> cancel(@RequestBody OrderCancelDTO dto){
         log.info("取消订单: OrderCancelDTO={}", dto);
         ordersService.cancel(dto);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -84,10 +84,10 @@ public class OrderController {
      */
     @PutMapping("/delivery/{id}")
     @Operation(summary = "派送订单")
-    public ApiResult<?> delivery(@PathVariable Long id){
+    public Result<?> delivery(@PathVariable Long id){
         log.info("取消订单: id={}", id);
         ordersService.delivery(id);
-        return ApiResult.success();
+        return Result.success();
     }
 
     /**
@@ -96,7 +96,7 @@ public class OrderController {
      */
     @GetMapping("/statistics")
     @Operation(summary = "各个状态的订单数量统计")
-    public ApiResult<OrderStatisticsVO> statistics(){
+    public Result<OrderStatisticsVO> statistics(){
 
         Map<String, Long> map = ordersService.statistics();
 
@@ -107,7 +107,7 @@ public class OrderController {
 
         log.info("各个状态的订单数量统计: OrderStatisticsVO={}", vo);
 
-        return ApiResult.success(null,vo);
+        return Result.success(null,vo);
     }
 
     /**
@@ -117,12 +117,12 @@ public class OrderController {
      */
     @GetMapping("/details/{id}")
     @Operation(summary = "查询订单详情")
-    public ApiResult<OrderVO> details(@PathVariable Long id){
+    public Result<OrderVO> details(@PathVariable Long id){
         log.info("查询订单详情计: id={}", id);
 
         OrderVO vo = ordersService.details(id);
 
-        return ApiResult.success(null, vo);
+        return Result.success(null, vo);
     }
 
     /**
@@ -132,9 +132,9 @@ public class OrderController {
      */
     @GetMapping("/conditionSearch")
     @Operation(summary = "订单搜索")
-    public ApiResult<List<OrderVO>> conditionSearch(@RequestBody OrderSearchDTO dto){
+    public Result<List<OrderVO>> conditionSearch(@RequestBody OrderSearchDTO dto){
         log.info("订单搜索: OrderSearchDTO={}", dto);
         List<OrderVO> vos = ordersService.conditionSearch(dto);
-        return ApiResult.success(null, vos);
+        return Result.success(null, vos);
     }
 }

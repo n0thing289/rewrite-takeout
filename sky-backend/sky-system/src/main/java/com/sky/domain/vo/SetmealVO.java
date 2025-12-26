@@ -20,7 +20,7 @@ public class SetmealVO {
     @Schema(description = "套餐图片")
     private String image;
     @Schema(description = "套餐名称")
-    private System name;
+    private String name;
     @Schema(description = "套餐价格")
     private BigDecimal price;
     @Schema(description = "套餐包含的菜品")

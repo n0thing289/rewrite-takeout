@@ -207,7 +207,7 @@ knife4j版本兼容性问题
 
 
 
-## 数据校验
+## spring validation
 
 >[Java类属性字段校验（validation的使用）_java validation list-CSDN博客](https://blog.csdn.net/rao991207823/article/details/117001686) 
 >
@@ -276,6 +276,53 @@ public AjaxResult handleMethodArgumentNotValidException(MethodArgumentNotValidEx
 ③ 嵌套校验：相比来说，@Valid注解的地方，多了【成员变量】。这就导致，如果有嵌套对象的时候，只能使用@Valid注解。
 
 
+
+### 自定义校验
+
+使用场景：比如检验多表的字段时，需要去判断外键是否真正可用，如果dto是一个对象，需要嵌套校验且嵌套的list比较多，自定义校验要执行多次查询数据库效率低下。对于嵌套的自定义批量校验，写一个业务方法专门进行比较好
+
+核心校验：用「通用校验工具类」（批量校验 + 复杂规则） + 「Spring Validation」（自动触发简单规则）；
+
+
+
+自定义校验（注解方式）
+
+1. 定义一个注解
+
+   ```java
+   @Target({ElementType.FIELD})
+   @Retention(RetentionPolicy.RUNTIME)
+   @Constraint(validatedBy = CategoryIdValidator.class)
+   public @interface ValidCategoryId {
+       String message() default "分类ID无效";
+       Class<?>[] groups() default {};
+       Class<? extends Payload>[] payload() default {};
+   }
+   ```
+
+2. 实现`ConstraintValidator`接口，实现`isValid`方法 编写具体校验规则
+
+   ```java
+   public class CategoryIdValidator implements ConstraintValidator<ValidCategoryId, Long> {
+   
+       @Resource
+       private CategoryMapper categoryMapper;
+   
+       @Override
+       public boolean isValid(Long aLong, ConstraintValidatorContext constraintValidatorContext) {
+           //校验category表是否含有当前id
+           Category category = categoryMapper.selectOne(Wrappers.lambdaQuery(Category.class)
+                   .select(Category::getId, Category::getStatus)
+                   .eq(Category::getId, aLong));
+           //校验当前id的status
+           return category!=null && category.getStatus().equals(StatusConstant.ENABLE);
+       }
+   }
+   ```
+
+   
+
+
 ## 分页插件
 
 pagehelper：好处是不需要给mapperDao添加参数，查询前调用PageHelper.startPage(1,2)就可以，对dao接口代码没有侵入
@@ -295,6 +342,8 @@ pagehelper：好处是不需要给mapperDao添加参数，查询前调用PageHel
 
 
 
+### 
+
 
 
 ## 查看依赖冲突
@@ -302,4 +351,41 @@ pagehelper：好处是不需要给mapperDao添加参数，查询前调用PageHel
 pagehelper，和mybatisplus 存在依赖冲突，将共同的但是版本不一致排除，具体排除思路：要看情况，我在这里把pagehelper的两个依赖排除，用上mybatisplus的两个高版本依赖，pagehelper也支持这两个高版本依赖。（反过来就不行除非降mp的版本）
 
 ## 测试时只输出sql语句，但不生成无用数据
+
+
+
+
+
+## 阿里云oss
+
+
+
+## 开发规范细节问题
+
+- service最好返回dao（增删改）操作的条数，controller返回这个条数，用于判断操作是否成功
+
+- 涉及其他表的字段，都需要检验。每个表的业务实现类，都去写一个检验自己字段方法，其他业务类导入就能用
+
+
+
+
+
+## ubuntu
+
+>[(79 封私信) Ubuntu 24.04上启用 root 用户通过 SSH 和图形界面进行登录 - 知乎](https://zhuanlan.zhihu.com/p/4425571055) 
+
+开启root用户
+
+安装openssh-server
+
+允许root用户登陆ssh
+
+```text
+sudo vi   /etc/ssh/sshd_config
+找到PermitRootLogin prohibit-password 
+改成PermitRootLogin yes
+保存并推出
+
+重启sudo systemctl restart ssh
+```
 

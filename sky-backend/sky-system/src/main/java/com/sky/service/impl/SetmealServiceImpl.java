@@ -7,11 +7,16 @@ import com.github.pagehelper.PageInfo;
 import com.sky.constant.StatusConstant;
 import com.sky.domain.dto.SetmealFormDTO;
 import com.sky.domain.dto.SetmealPageQueryDTO;
+import com.sky.domain.entity.Category;
 import com.sky.domain.entity.Setmeal;
 import com.sky.domain.entity.SetmealDish;
+import com.sky.domain.vo.BasePageQueryVO;
+import com.sky.domain.vo.SetmealVO;
+import com.sky.mapper.CategoryMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.service.SetmealService;
+import com.sky.validation.validator.ForeignKeyValidator;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -36,13 +41,23 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
     @Resource
     private SetmealDishMapper setmealDishMapper;
 
+    @Resource
+    private CategoryMapper categoryMapper;
+
+    @Resource
+    private ForeignKeyValidator foreignKeyValidator;
+
     /**
      * 新增套餐
+     *
      * @param setmealFormDTO
      * @return
      */
     @Override
     public Long addSetmeal(SetmealFormDTO setmealFormDTO) {
+        //valid
+        foreignKeyValidator.validCategoryId(setmealFormDTO.categoryId());
+        foreignKeyValidator.validSetmealDishes(setmealFormDTO.setmealDishes());
         //setmeal
         Setmeal setmeal = new Setmeal();
         BeanUtils.copyProperties(setmealFormDTO, setmeal);
@@ -68,22 +83,33 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
         Setmeal setmeal = new Setmeal();
         List<SetmealDish> setmealDishes = setmealFormDTO.setmealDishes();
         //setmeal
+        foreignKeyValidator.validCategoryId(setmealFormDTO.categoryId());
         BeanUtils.copyProperties(setmealFormDTO, setmeal);
         setmealMapper.updateById(setmeal);
         //setmeal_dish
-        //先从setmeal_dish中删除当前套餐id下的所有菜品
-        setmealDishMapper.delete(Wrappers.lambdaQuery(SetmealDish.class)
-                .eq(SetmealDish::getSetmealId, setmeal.getId()));
-        //然后重新去添加进去套餐含有的菜品
-        setmealDishes.forEach(setmealDish -> {
-            setmealDish.setSetmealId(setmeal.getId());
-            setmealDishMapper.insert(setmealDish);
-        });
+        if (ObjectUtils.isEmpty(setmealDishes)) {
+            //如果为空，只删除setmealdish数据
+            setmealDishMapper.delete(Wrappers.lambdaQuery(SetmealDish.class)
+                    .eq(SetmealDish::getSetmealId, setmeal.getId()));
+            return true;
+        } else {
+            //有东西就去校验和添加
+            foreignKeyValidator.validSetmealDishes(setmealDishes);
+            //从setmeal_dish中删除当前套餐id下的所有菜品
+            setmealDishMapper.delete(Wrappers.lambdaQuery(SetmealDish.class)
+                    .eq(SetmealDish::getSetmealId, setmeal.getId()));
+            //然后重新去添加进去套餐含有的菜品
+            setmealDishes.forEach(setmealDish -> {
+                setmealDish.setSetmealId(setmeal.getId());
+                setmealDishMapper.insert(setmealDish);
+            });
+        }
         return true;
     }
 
     /**
      * 批量删除套餐
+     *
      * @param ids_long
      * @return
      */
@@ -104,21 +130,54 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
      * @return
      */
     @Override
-    public PageInfo<Setmeal> getByPageQuery(SetmealPageQueryDTO dto) {
+    public BasePageQueryVO<Setmeal> getByPageQuery(SetmealPageQueryDTO dto) {
 
         boolean haveCategoryId = !ObjectUtils.isEmpty(dto.categoryId());
         boolean haveName = !ObjectUtils.isEmpty(dto.name());
         boolean haveStatus = !ObjectUtils.isEmpty(dto.status());
 
         PageHelper.startPage(dto.page(), dto.pageSize());
-        List<Setmeal> setmeals =  setmealMapper
+        List<Setmeal> setmeals = setmealMapper
                 .selectList(Wrappers.lambdaQuery(Setmeal.class)
                         .eq(haveCategoryId, Setmeal::getCategoryId, dto.categoryId())
                         .eq(haveName, Setmeal::getName, dto.name())
                         .eq(haveStatus, Setmeal::getStatus, dto.status()));
 
-        return new PageInfo<>(setmeals);
+        PageInfo<Setmeal> pageInfo = new PageInfo<>(setmeals);
+        BasePageQueryVO<Setmeal> vo = new BasePageQueryVO<>();
+        vo.setTotal(pageInfo.getTotal());
+        vo.setRecords(pageInfo.getList());
+
+        return vo;
     }
+
+    /**
+     * 根据id获取套餐
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public SetmealVO getById(Long id) {
+        //setmeal
+        Setmeal setmeal = setmealMapper.selectById(id);
+        //setmeal_dish
+        List<SetmealDish> setmealDishes = setmealDishMapper
+                .selectList(Wrappers.lambdaQuery(SetmealDish.class)
+                        .eq(SetmealDish::getSetmealId, id));
+        //category name
+        String categoryName = categoryMapper.selectOne(Wrappers.lambdaQuery(Category.class)
+                .select(Category::getId, Category::getName)
+                .eq(Category::getId, setmeal.getCategoryId())).getName();
+        //vo
+        SetmealVO vo = new SetmealVO();
+        BeanUtils.copyProperties(setmeal, vo);
+        vo.setSetmealDishes(setmealDishes);
+        vo.setCategoryName(categoryName);
+        return vo;
+    }
+
+
 }
 
 

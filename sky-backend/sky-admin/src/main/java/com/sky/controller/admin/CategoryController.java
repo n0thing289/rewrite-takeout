@@ -6,7 +6,7 @@ import com.sky.domain.dto.CategoryFormDTO;
 import com.sky.domain.dto.CategoryPageQueryDTO;
 import com.sky.domain.entity.Category;
 import com.sky.domain.vo.BasePageQueryVO;
-import com.sky.result.ApiResult;
+import com.sky.result.Result;
 import com.sky.service.CategoryService;
 import com.sky.validation.groups.UpdateCategoryGroup;
 import io.swagger.v3.oas.annotations.Operation;
@@ -36,10 +36,10 @@ public class CategoryController {
      */
     @PostMapping
     @Operation(summary = "新增分类")
-    public ApiResult<?> addCategory(@RequestBody @Validated CategoryFormDTO categoryFormDTO) {
+    public Result<?> addCategory(@RequestBody @Validated CategoryFormDTO categoryFormDTO) {
         log.info("新增分类: {}", categoryFormDTO);
         long id = categoryService.addCategory(categoryFormDTO);
-        return ApiResult.success(id);
+        return Result.success(id);
     }
 
     /**
@@ -50,10 +50,10 @@ public class CategoryController {
      */
     @DeleteMapping
     @Operation(summary = "根据id删除分类")
-    public ApiResult<?> deleteById(@RequestParam Long id) {
+    public Result<?> deleteById(@RequestParam Long id) {
         log.info("根据id删除分类: id={}",id);
         int i = categoryService.deleteById(id);
-        return ApiResult.success(i);
+        return Result.success(i);
     }
 
     /**
@@ -64,10 +64,10 @@ public class CategoryController {
      */
     @PutMapping
     @Operation(summary = "修改分类")
-    public ApiResult<?> updateCategory(@RequestBody @Validated(UpdateCategoryGroup.class) CategoryFormDTO categoryFormDTO) {
+    public Result<?> updateCategory(@RequestBody @Validated(UpdateCategoryGroup.class) CategoryFormDTO categoryFormDTO) {
         log.info("修改分类: {}", categoryFormDTO);
         int i = categoryService.updateCategory(categoryFormDTO);
-        return ApiResult.success(i);
+        return Result.success(i);
     }
 
     /**
@@ -79,11 +79,11 @@ public class CategoryController {
     @GetMapping("/list")
     @Operation(summary = "根据类型查询分类",
             parameters = @Parameter(name = "type", description = "分类类型：1为菜品分类，2为套餐分类"))
-    public ApiResult<List<Category>> getByType(@RequestParam Integer type) {
+    public Result<List<Category>> getByType(@RequestParam Integer type) {
         List<Category> categories = categoryService.getBaseMapper()
                 .selectList(Wrappers.lambdaQuery(Category.class)
                 .eq(Category::getType, type));
-        return ApiResult.success(null, categories);
+        return Result.success(null, categories);
     }
 
     /**
@@ -94,11 +94,11 @@ public class CategoryController {
      */
     @GetMapping("/page")
     @Operation(summary = "分类分页查询")
-    public ApiResult<BasePageQueryVO<Category>> getByPageQuery(@Validated CategoryPageQueryDTO categoryPageQueryDTO) {
+    public Result<BasePageQueryVO<Category>> getByPageQuery(@Validated CategoryPageQueryDTO categoryPageQueryDTO) {
         log.info("分类分页查询: {}",categoryPageQueryDTO);
         PageInfo<Category> categories = categoryService.getByPageQuery(categoryPageQueryDTO);
         BasePageQueryVO<Category> vo = new BasePageQueryVO<>(categories.getTotal(), categories.getList());
-        return ApiResult.success(null, vo);
+        return Result.success(null, vo);
     }
 
 
@@ -112,12 +112,12 @@ public class CategoryController {
     @Operation(summary = "启用、禁用分类", parameters = {
             @Parameter(name = "status", description = "1为启用，0为禁用"),
             @Parameter(name = "id", description = "分类id")})
-    public ApiResult<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
+    public Result<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
         log.info("启用、禁用分类: status={},id={}",status, id);
         int update = categoryService.getBaseMapper()
                 .update(Wrappers.lambdaUpdate(Category.class)
                 .set(Category::getStatus, status)
                 .eq(Category::getId, id));
-        return ApiResult.success(update);
+        return Result.success(update);
     }
 }

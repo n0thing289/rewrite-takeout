@@ -1,6 +1,6 @@
 package com.sky.controller.admin;
 
-import com.sky.result.ApiResult;
+import com.sky.result.Result;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,11 +13,11 @@ import org.springframework.web.multipart.MultipartFile;
 public class CommonController {
 
     @PostMapping("/upload")
-    public ApiResult<?> upload(@RequestParam MultipartFile file){
+    public Result<?> upload(@RequestParam MultipartFile file){
         //TODO 上传到阿里云 oos
         ClassPathResource classPathResource = new ClassPathResource("");
         String path = classPathResource.getPath();
 
-        return ApiResult.success();
+        return Result.success();
     }
 }
