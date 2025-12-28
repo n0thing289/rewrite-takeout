@@ -6,7 +6,7 @@ import com.sky.domain.entity.Category;
 import com.sky.domain.entity.Dish;
 import com.sky.domain.entity.Setmeal;
 import com.sky.domain.entity.SetmealDish;
-import com.sky.exception.BaseException;
+import com.sky.exception.ForeignKeyException;
 import com.sky.mapper.CategoryMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealMapper;
@@ -39,7 +39,7 @@ public class ForeignKeyValidator {
                 .select(Setmeal::getId, Setmeal::getStatus)
                 .eq(Setmeal::getId, setmealId));
         if (setmeal == null || setmeal.getStatus().equals(StatusConstant.DISABLE)) {
-            throw new BaseException("无效套餐id: " + setmealId);
+            throw new ForeignKeyException("无效套餐id: " + setmealId);
         }
     }
 
@@ -57,7 +57,7 @@ public class ForeignKeyValidator {
                 .eq(Category::getId, categoryId));
         //校验当前id的status
         if (category == null || category.getStatus().equals(StatusConstant.DISABLE)) {
-            throw new BaseException("无效分类id: " + categoryId);
+            throw new ForeignKeyException("无效分类id: " + categoryId);
         }
     }
 
@@ -88,7 +88,7 @@ public class ForeignKeyValidator {
                 .toList();
         //违法id列表不为空说明有非法菜品id！抛异常
         if (!ObjectUtils.isEmpty(invalidIds)) {
-            throw new BaseException("不存在的菜品id: " + invalidIds);
+            throw new ForeignKeyException("不存在的菜品id: " + invalidIds);
         }
         //未启用的菜品列表不为空，抛异常
         if (!ObjectUtils.isEmpty(unableDishes)) {
@@ -99,7 +99,7 @@ public class ForeignKeyValidator {
                         "status", dish.getStatus(),
                         "name", dish.getName()));
             });
-            throw new BaseException("未启用的菜品: " + unableDishes_simply);
+            throw new ForeignKeyException("未启用的菜品: " + unableDishes_simply);
         }
     }
 }
