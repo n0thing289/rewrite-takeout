@@ -82,6 +82,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateKeyException.class)
     public Result<?> handleDuplicateKeyException(Exception e){
         log.warn(e.getMessage());
-        return Result.error(MessageConstant.PRIMARY_KEY_ID_NOT_DUPLICATE);
+        return Result.error(e.getMessage());
     }
 }
