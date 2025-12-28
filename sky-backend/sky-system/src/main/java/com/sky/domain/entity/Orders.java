@@ -4,9 +4,11 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
+
 
 /**
  * 订单表
@@ -41,9 +43,14 @@ public class Orders implements Serializable {
          */
         public static final Integer CANCELLED = 6;
         /**
-         * 7退款
+         * 7拒绝 new
          */
-        public static final Integer Refund = 7;
+        public static final Integer REJECT = 7;
+        /**
+         * 8 退款
+         */
+        public static final Integer REFUND = 8;
+
     }
     /**
      * 主键
@@ -74,12 +81,12 @@ public class Orders implements Serializable {
     /**
      * 下单时间
      */
-    private Date orderTime;
+    private LocalDateTime orderTime;
 
     /**
      * 结账时间
      */
-    private Date checkoutTime;
+    private LocalDateTime checkoutTime;
 
     /**
      * 支付方式 1微信,2支付宝
@@ -134,12 +141,12 @@ public class Orders implements Serializable {
     /**
      * 订单取消时间
      */
-    private Date cancelTime;
+    private LocalDateTime cancelTime;
 
     /**
      * 预计送达时间
      */
-    private Date estimatedDeliveryTime;
+    private LocalDateTime estimatedDeliveryTime;
 
     /**
      * 配送状态  1立即送出  0选择具体时间
@@ -149,7 +156,7 @@ public class Orders implements Serializable {
     /**
      * 送达时间
      */
-    private Date deliveryTime;
+    private LocalDateTime deliveryTime;
 
     /**
      * 打包费
@@ -242,28 +249,28 @@ public class Orders implements Serializable {
     /**
      * 下单时间
      */
-    public Date getOrderTime() {
+    public LocalDateTime getOrderTime() {
         return orderTime;
     }
 
     /**
      * 下单时间
      */
-    public void setOrderTime(Date orderTime) {
+    public void setOrderTime(LocalDateTime orderTime) {
         this.orderTime = orderTime;
     }
 
     /**
      * 结账时间
      */
-    public Date getCheckoutTime() {
+    public LocalDateTime getCheckoutTime() {
         return checkoutTime;
     }
 
     /**
      * 结账时间
      */
-    public void setCheckoutTime(Date checkoutTime) {
+    public void setCheckoutTime(LocalDateTime checkoutTime) {
         this.checkoutTime = checkoutTime;
     }
 
@@ -410,28 +417,28 @@ public class Orders implements Serializable {
     /**
      * 订单取消时间
      */
-    public Date getCancelTime() {
+    public LocalDateTime getCancelTime() {
         return cancelTime;
     }
 
     /**
      * 订单取消时间
      */
-    public void setCancelTime(Date cancelTime) {
+    public void setCancelTime(LocalDateTime cancelTime) {
         this.cancelTime = cancelTime;
     }
 
     /**
      * 预计送达时间
      */
-    public Date getEstimatedDeliveryTime() {
+    public LocalDateTime getEstimatedDeliveryTime() {
         return estimatedDeliveryTime;
     }
 
     /**
      * 预计送达时间
      */
-    public void setEstimatedDeliveryTime(Date estimatedDeliveryTime) {
+    public void setEstimatedDeliveryTime(LocalDateTime estimatedDeliveryTime) {
         this.estimatedDeliveryTime = estimatedDeliveryTime;
     }
 
@@ -452,14 +459,14 @@ public class Orders implements Serializable {
     /**
      * 送达时间
      */
-    public Date getDeliveryTime() {
+    public LocalDateTime getDeliveryTime() {
         return deliveryTime;
     }
 
     /**
      * 送达时间
      */
-    public void setDeliveryTime(Date deliveryTime) {
+    public void setDeliveryTime(LocalDateTime deliveryTime) {
         this.deliveryTime = deliveryTime;
     }
 

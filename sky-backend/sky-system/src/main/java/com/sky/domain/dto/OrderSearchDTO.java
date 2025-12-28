@@ -8,13 +8,13 @@ import java.time.LocalDateTime;
 
 @Schema(description = "订单搜索dto")
 public record OrderSearchDTO(
-        @Schema(description = "")
+        @Schema(description = "起始时间")
         LocalDateTime beginTime,
 
-        @Schema(description = "")
+        @Schema(description = "结束时间")
         LocalDateTime endTime,
 
-        @Schema(description = "")
+        @Schema(description = "订单号")
         Long number,
 
         @Schema(description = "页码")
@@ -25,10 +25,10 @@ public record OrderSearchDTO(
         @Positive(message = ValidMsg.PAGE_SIZE_POSITIVE)
         Long pageSize,
 
-        @Schema(description = "")
+        @Schema(description = "手机号")
         String phone,
 
-        @Schema(description = "")
+        @Schema(description = "订单状态")
         Integer status
 ) {
 }

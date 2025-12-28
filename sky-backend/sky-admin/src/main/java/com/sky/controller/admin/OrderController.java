@@ -34,7 +34,7 @@ public class OrderController {
     @PutMapping("/confirm")
     @Operation(summary = "接单")
     public Result<?> confirm(@RequestBody OrderConfirmDTO dto){
-        log.info("接单: OrderConfirmDTO={}", dto);
+        log.info("接单: {}", dto);
         ordersService.confirm(dto);
         return Result.success();
     }
@@ -47,7 +47,7 @@ public class OrderController {
     @PutMapping("/rejection")
     @Operation(summary = "拒单")
     public Result<?> rejection(@RequestBody OrderRejectionDTO dto){
-        log.info("拒单: OrderRejectionDTO={}", dto);
+        log.info("拒单: {}", dto);
         ordersService.rejection(dto);
         return Result.success();
     }
@@ -73,7 +73,7 @@ public class OrderController {
     @PutMapping("/cancel")
     @Operation(summary = "取消订单")
     public Result<?> cancel(@RequestBody OrderCancelDTO dto){
-        log.info("取消订单: OrderCancelDTO={}", dto);
+        log.info("取消订单: {}", dto);
         ordersService.cancel(dto);
         return Result.success();
     }
@@ -85,7 +85,7 @@ public class OrderController {
     @PutMapping("/delivery/{id}")
     @Operation(summary = "派送订单")
     public Result<?> delivery(@PathVariable Long id){
-        log.info("取消订单: id={}", id);
+        log.info("派送订单: id={}", id);
         ordersService.delivery(id);
         return Result.success();
     }
@@ -132,8 +132,8 @@ public class OrderController {
      */
     @GetMapping("/conditionSearch")
     @Operation(summary = "订单搜索")
-    public Result<List<OrderVO>> conditionSearch(@RequestBody OrderSearchDTO dto){
-        log.info("订单搜索: OrderSearchDTO={}", dto);
+    public Result<List<OrderVO>> conditionSearch(OrderSearchDTO dto){
+        log.info("订单搜索: {}", dto);
         List<OrderVO> vos = ordersService.conditionSearch(dto);
         return Result.success(null, vos);
     }

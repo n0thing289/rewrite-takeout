@@ -17,6 +17,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -47,7 +48,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
 
         Orders orders = new Orders();
         orders.setId(dto.id());
-        orders.setStatus(dto.status());
+        orders.setStatus(Orders.Status.CONFIRMED);
         // update status
         ordersMapper.updateById(orders);
     }
@@ -62,6 +63,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
 
         Orders orders = new Orders();
         orders.setId(dto.id());
+        orders.setStatus(Orders.Status.REJECT);
         orders.setRejectionReason(dto.rejectionReason());
         // update rejection_reason
         ordersMapper.updateById(orders);
@@ -78,6 +80,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         Orders orders = new Orders();
         orders.setId(id);
         orders.setStatus(Orders.Status.COMPLETED);
+        orders.setDeliveryTime(LocalDateTime.now());
         //update status
         ordersMapper.updateById(orders);
     }
@@ -94,6 +97,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         orders.setId(dto.id());
         orders.setStatus(Orders.Status.CANCELLED);
         orders.setCancelReason(dto.cancelReason());
+        orders.setCancelTime(LocalDateTime.now());
         //update status
         ordersMapper.updateById(orders);
     }
@@ -190,7 +194,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         orders.forEach(order -> {
             OrderVO vo = new OrderVO();
             BeanUtils.copyProperties(order, vo, "orderDetailList");
-            vo.setOrderDishes(getOrderDishes(order.getId(), orderDetails));
+            vo.setOrderDishes(getOrderDishes(order.getId(), orderDetails));//从一堆orderDetail中找出当前订单的订单明细并生成字符串版
             vos.add(vo);
         });
         //返回
