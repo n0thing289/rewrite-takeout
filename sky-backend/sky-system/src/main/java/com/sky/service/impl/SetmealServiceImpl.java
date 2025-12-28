@@ -141,7 +141,7 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
         List<Setmeal> setmeals = setmealMapper
                 .selectList(Wrappers.lambdaQuery(Setmeal.class)
                         .eq(haveCategoryId, Setmeal::getCategoryId, dto.categoryId())
-                        .eq(haveName, Setmeal::getName, dto.name())
+                        .like(haveName, Setmeal::getName, dto.name())
                         .eq(haveStatus, Setmeal::getStatus, dto.status()));
 
         PageInfo<Setmeal> pageInfo = new PageInfo<>(setmeals);

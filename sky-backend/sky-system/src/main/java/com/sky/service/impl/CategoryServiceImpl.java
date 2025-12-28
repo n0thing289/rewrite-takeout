@@ -113,7 +113,7 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category>
         PageHelper.startPage(page, pageSize);
         List<Category> categories = categoryMapper
                 .selectList(Wrappers.lambdaQuery(Category.class)
-                        .eq(name!=null, Category::getName, name)
+                        .like(name!=null, Category::getName, name)
                         .eq(type!=null, Category::getType, type));
         return new PageInfo<>(categories);
     }
