@@ -125,6 +125,7 @@ springboot自带的日志依赖：`spring-boot-starter-logging` 使用的是logb
 知识点
 
 - 基本的crud
+- 主键生成策略-自动
 
 mybatisplus，设置实体类的主键字段为@TableId(type = IdType.AUTO)时，在mapper执行完插入操作后，会把`生成的主键id`插入的实体类对象的主键字段
 
@@ -132,6 +133,10 @@ mybatisplus，设置实体类的主键字段为@TableId(type = IdType.AUTO)时�
 @TableId(type = IdType.AUTO)
 private Long id;
 ```
+
+### 主键自增策略
+
+如果开启了主键自增（yml/给字段注解），当insert时主键字段为空，就会用主键自增，不为空用你给定的
 
 ### 字段填充
 
@@ -366,7 +371,7 @@ pagehelper，和mybatisplus 存在依赖冲突，将共同的但是版本不一�
 
 - 涉及其他表的字段，都需要检验。每个表的业务实现类，都去写一个检验自己字段方法，其他业务类导入就能用
 
-
+- 对于自动递增的字段，最好设置为空，让mp自己去设置值
 
 
 
