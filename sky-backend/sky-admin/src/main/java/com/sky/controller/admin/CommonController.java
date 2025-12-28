@@ -36,7 +36,7 @@ public class CommonController {
             String filename = file.getOriginalFilename();
             String extra = filename.substring(filename.lastIndexOf("."));
             String finalName = UUID.randomUUID() + extra;
-            //TODO 上传到阿里云 oos
+            //上传到阿里云 oos
             String upload = AliOSSUtils.upload(file.getBytes(), finalName);
             return Result.success(null, upload);
         } catch (Exception e) {
