@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.sky.constant.IgnoreFieldConstant;
 import com.sky.constant.MessageConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.domain.dto.CategoryFormDTO;
@@ -52,7 +53,7 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category>
     @Override
     public Long addCategory(CategoryFormDTO categoryFormDTO) {
         Category category = new Category();
-        BeanUtils.copyProperties(categoryFormDTO, category);
+        BeanUtils.copyProperties(categoryFormDTO, category, IgnoreFieldConstant.ID);
         category.setStatus(StatusConstant.ENABLE);
         categoryMapper.insert(category);
         return category.getId();

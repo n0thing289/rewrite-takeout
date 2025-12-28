@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.IgnoreFieldConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.domain.dto.DishFormDTO;
 import com.sky.domain.dto.DishPageQueryDTO;
@@ -13,8 +14,9 @@ import com.sky.domain.entity.DishFlavor;
 import com.sky.domain.vo.DishVO;
 import com.sky.mapper.CategoryMapper;
 import com.sky.mapper.DishFlavorMapper;
-import com.sky.service.DishService;
 import com.sky.mapper.DishMapper;
+import com.sky.service.DishService;
+import com.sky.validation.validator.ForeignKeyValidator;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -42,6 +44,9 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
     @Resource
     private CategoryMapper categoryMapper;
 
+    @Resource
+    private ForeignKeyValidator foreignKeyValidator;
+
     /**
      * 新增菜品
      * @param dishFormDTO
@@ -49,15 +54,19 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
      */
     @Override
     public boolean save(DishFormDTO dishFormDTO) {
+        //valid
+        foreignKeyValidator.validCategoryId(dishFormDTO.categoryId());
+        //构造好dish
         Dish dish = new Dish();
         List<DishFlavor> flavors = dishFormDTO.flavors();
         //dto的属性复制到dish中
-        BeanUtils.copyProperties(dishFormDTO, dish);
+        BeanUtils.copyProperties(dishFormDTO, dish, IgnoreFieldConstant.ID);
         //无论dto中的status有没有，默认是启用
         dish.setStatus(StatusConstant.ENABLE);
         //dish, dish_flavor添加进数据库中
         dishMapper.insert(dish);
         flavors.forEach(dishFlavor -> {
+            dishFlavor.setId(null);
             dishFlavor.setDishId(dish.getId());
             dishFlavorMapper.insert(dishFlavor);
         });

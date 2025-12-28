@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.sky.constant.IgnoreFieldConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.domain.dto.SetmealFormDTO;
 import com.sky.domain.dto.SetmealPageQueryDTO;
@@ -60,7 +61,7 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
         foreignKeyValidator.validSetmealDishes(setmealFormDTO.setmealDishes());
         //setmeal
         Setmeal setmeal = new Setmeal();
-        BeanUtils.copyProperties(setmealFormDTO, setmeal);
+        BeanUtils.copyProperties(setmealFormDTO, setmeal, IgnoreFieldConstant.ID);
         setmeal.setStatus(StatusConstant.ENABLE);
         setmealMapper.insert(setmeal);
         //setmeal_dish
