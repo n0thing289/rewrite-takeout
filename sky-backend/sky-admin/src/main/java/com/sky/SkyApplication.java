@@ -9,6 +9,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
+import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
@@ -20,14 +21,14 @@ import java.net.UnknownHostException;
 @SpringBootApplication
 @Slf4j
 public class SkyApplication {
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws InterruptedException, IOException {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(SkyApplication.class, args);
         //调用自动打印api文档函数
         autoConsoleAPIDoc(applicationContext.getEnvironment());
         temp();
     }
 
-    public static void temp() {
+    public static void temp() throws IOException {
 //        Long maxValue = 2147483647 + 1L;//2147483647
 //        //9223372036854775807
 //        String token = JWTUtil.generate(Map.of(JWTProperties.EMP_ID, maxValue));
@@ -35,6 +36,10 @@ public class SkyApplication {
 //        System.out.println(claims.get(JWTProperties.EMP_ID).getClass());
 
 //        System.out.println(JWTProperties.SECRET_KEY);
+//        BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream("D:\\28927\\Pictures\\OIP-C.jfif"));
+//        byte[] bytes = bufferedInputStream.readAllBytes();
+//        AliOSSUtils.upload(bytes, "OIP-C.jfif");
+
 
     }
 
