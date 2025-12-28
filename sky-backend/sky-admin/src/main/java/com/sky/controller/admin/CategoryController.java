@@ -80,6 +80,7 @@ public class CategoryController {
     @Operation(summary = "根据类型查询分类",
             parameters = @Parameter(name = "type", description = "分类类型：1为菜品分类，2为套餐分类"))
     public Result<List<Category>> getByType(@RequestParam Integer type) {
+        log.info("根据类型查询分类: {}", type);
         List<Category> categories = categoryService.getBaseMapper()
                 .selectList(Wrappers.lambdaQuery(Category.class)
                 .eq(Category::getType, type));
