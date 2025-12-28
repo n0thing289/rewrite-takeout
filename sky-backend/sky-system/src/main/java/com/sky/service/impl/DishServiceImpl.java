@@ -26,14 +26,14 @@ import org.springframework.util.ObjectUtils;
 import java.util.List;
 
 /**
-* @author 28927
-* @description 针对表【dish(菜品)】的数据库操作Service实现
-* @createDate 2025-12-09 10:29:19
-*/
+ * @author 28927
+ * @description 针对表【dish(菜品)】的数据库操作Service实现
+ * @createDate 2025-12-09 10:29:19
+ */
 @Service
 @Transactional(rollbackFor = Exception.class)
 public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
-    implements DishService{
+        implements DishService {
 
     @Resource
     private DishMapper dishMapper;
@@ -49,6 +49,7 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
 
     /**
      * 新增菜品
+     *
      * @param dishFormDTO
      * @return
      */
@@ -75,6 +76,7 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
 
     /**
      * 批量删除菜品
+     *
      * @param ids
      * @return
      */
@@ -90,27 +92,31 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
 
     /**
      * 修改菜品
+     *
      * @param dishFormDTO
      * @return
      */
     @Override
     public boolean updateDish(DishFormDTO dishFormDTO) {
+        List<DishFlavor> flavors = dishFormDTO.flavors();
         Dish dish = new Dish();
         BeanUtils.copyProperties(dishFormDTO, dish);
         //dish表
         dishMapper.updateById(dish);
         //dishflavor
-        dishFormDTO.flavors().forEach(dishFlavor -> {
-            //update dish_flavor set id=?, dish_id=?,name=?, value=? where dish_id = ?
-            dishFlavorMapper.update(Wrappers.lambdaUpdate(DishFlavor.class)
-                    //TODO 缺少修改字段
-                    .eq(DishFlavor::getDishId, dish.getId()));
+        dishFlavorMapper.delete(Wrappers.lambdaQuery(DishFlavor.class)
+                .eq(DishFlavor::getDishId, dish.getId()));
+        flavors.forEach(f->{
+            f.setId(null);
+            f.setDishId(dish.getId());
         });
+        dishFlavorMapper.insert(flavors);
         return true;
     }
 
     /**
      * 根据id查询菜品
+     *
      * @param id
      * @return
      */
@@ -136,6 +142,7 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
 
     /**
      * 菜品分页查询
+     *
      * @param dto
      * @return
      */
@@ -148,7 +155,7 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
         PageHelper.startPage(dto.page(), dto.pageSize());
         Page<Dish> dishes = (Page<Dish>) dishMapper.selectList(Wrappers.lambdaQuery(Dish.class)
                 .eq(haveCategoryId, Dish::getCategoryId, dto.categoryId())
-                .eq(haveName, Dish::getName, dto.name())
+                .like(haveName, Dish::getName, dto.name())
                 .eq(haveStatus, Dish::getStatus, dto.status()));
 
         return dishes;
@@ -156,6 +163,7 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
 
     /**
      * 菜品起售停售
+     *
      * @param status
      * @param id
      * @return

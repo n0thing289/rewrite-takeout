@@ -15,6 +15,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,6 +24,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/admin/dish")
 @Tag(name = "菜品管理", description = "菜品管理接口")
+@Slf4j
 public class DishController {
     @Resource
     private DishService dishService;
@@ -35,6 +37,7 @@ public class DishController {
     @PostMapping
     @Operation(summary = "新增菜品")
     public Result<?> addDish(@RequestBody @Validated DishFormDTO dishFormDTO) {
+        log.info("新增菜品: {}", dishFormDTO);
         dishService.save(dishFormDTO);
         return Result.success();
     }
@@ -48,6 +51,7 @@ public class DishController {
     @DeleteMapping
     @Operation(summary = "批量删除菜品", parameters = @Parameter(name = "ids", description = "多个id用,分割"))
     public Result<?> deleteDishByArray(@RequestParam String ids) {
+        log.info("批量删除菜品: ids={}", ids);
         dishService.deleteDishByArray(MyArrayUtils.strArrToLongList(ids, ","));
         return Result.success();
     }
@@ -60,6 +64,7 @@ public class DishController {
     @PutMapping
     @Operation(summary = "修改菜品")
     public Result<?> updateDish(@RequestBody @Validated(UpdateDishGroup.class) DishFormDTO dishFormDTO) {
+        log.info("修改菜品: {}", dishFormDTO);
         dishService.updateDish(dishFormDTO);
         return Result.success();
     }
@@ -73,6 +78,7 @@ public class DishController {
     @GetMapping("/{id}")
     @Operation(summary = "根据id查询菜品", parameters = @Parameter(name = "id", description = "菜品id"))
     public Result<DishVO> getById(@PathVariable Long id) {
+        log.info("根据id查询菜品: id={}", id);
         DishVO dishVO = dishService.getById(id);
         return Result.success(null, dishVO);
     }
@@ -86,6 +92,7 @@ public class DishController {
     @GetMapping("/list")
     @Operation(summary = "根据分类id查询菜品", parameters = @Parameter(name = "categoryId", description = "分类id"))
     public Result<List<Dish>> getByCategoryId(@RequestParam Long categoryId) {
+        log.info("根据分类id查询菜品: categoryId={}", categoryId);
         List<Dish> dishes = dishService.getBaseMapper().selectList(Wrappers.lambdaQuery(Dish.class)
                 .eq(Dish::getCategoryId, categoryId));
         return Result.success(null, dishes);
@@ -99,7 +106,8 @@ public class DishController {
      */
     @GetMapping("/page")
     @Operation(summary = "菜品分页查询")
-    public Result<BasePageQueryVO<Dish>> getByPageQuery(@RequestParam @Validated DishPageQueryDTO dto) {
+    public Result<BasePageQueryVO<Dish>> getByPageQuery(@Validated DishPageQueryDTO dto) {
+        log.info("菜品分页查询: {}", dto);
         Page<Dish> dishs = (Page<Dish>) dishService.getByPageQuery(dto);
         BasePageQueryVO<Dish> vo = new BasePageQueryVO<>(dishs.getTotal(), dishs);
         return Result.success(null, vo);
@@ -112,11 +120,12 @@ public class DishController {
      * @param id
      * @return
      */
-    @PutMapping("/status/{status}")
+    @PostMapping("/status/{status}")
     @Operation(summary = "菜品起售停售", parameters = {
             @Parameter(name = "status", description = "状态"),
             @Parameter(name = "id", description = "菜品id")})
     public Result<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
+        log.info("菜品起售停售: status={},id={}", status, id);
         dishService.updateStatus(status, id);
         return Result.success();
     }
