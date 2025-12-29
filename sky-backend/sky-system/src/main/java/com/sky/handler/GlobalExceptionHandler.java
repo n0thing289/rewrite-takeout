@@ -61,7 +61,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public Result<?> handleUnknownException(Exception e) {
         log.warn(e.getMessage());
-        return Result.error(MessageConstant.UNKNOWN_ERROR, e.getMessage());
+        return Result.error(MessageConstant.UNKNOWN_ERROR+": "+e.getMessage());
     }
 
     /**
