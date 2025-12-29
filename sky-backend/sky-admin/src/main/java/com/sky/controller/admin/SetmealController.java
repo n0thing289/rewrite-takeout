@@ -108,7 +108,7 @@ public class SetmealController {
      * @return
      */
     @PostMapping("/status/{status}")
-    @Operation
+    @Operation(summary = "套餐起售、停售")
     public Result<?> updateStatus(
             @PathVariable Integer status,
             @RequestParam Long id
