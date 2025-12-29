@@ -2,11 +2,15 @@ package com.sky.controller.admin;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.sky.constant.StatusConstant;
 import com.sky.domain.entity.Orders;
+import com.sky.domain.entity.Setmeal;
 import com.sky.domain.entity.User;
 import com.sky.domain.vo.BusinessVO;
+import com.sky.domain.vo.SetmealOverViewVO;
 import com.sky.result.Result;
 import com.sky.service.OrdersService;
+import com.sky.service.SetmealService;
 import com.sky.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -32,6 +36,8 @@ public class WorkSpaceController {
     private UserService userService;
     @Resource
     private OrdersService ordersService;
+    @Resource
+    private SetmealService setmealService;
 
     /**
      * 查询今日运营数据
@@ -109,5 +115,32 @@ public class WorkSpaceController {
         return Result.success(vo);
     }
 
-
+    /**
+     * 查询套餐总览
+     * @return
+     */
+    @GetMapping("/overviewSetmeals")
+    @Operation(summary = "查询套餐总览")
+    public Result<SetmealOverViewVO> overviewSetmeals(){
+        log.info("查询套餐总览");
+        //查询setmeal
+        BaseMapper<Setmeal> setmealMapper = setmealService.getBaseMapper();
+        List<Setmeal> setmeals = setmealMapper.selectList(Wrappers.lambdaQuery(Setmeal.class)
+                .select(Setmeal::getId, Setmeal::getStatus));
+        //已停售套餐数量
+        int discontinued = setmeals.stream()
+                .filter(setmeal -> setmeal.getStatus().equals(StatusConstant.DISABLE))
+                .toList()
+                .size();
+        //已启售套餐数量
+        int sold = setmeals.stream()
+                .filter(setmeal -> setmeal.getStatus().equals(StatusConstant.ENABLE))
+                .toList()
+                .size();
+        //构造vo
+        SetmealOverViewVO vo = new SetmealOverViewVO();
+        vo.setDiscontinued((long) discontinued);
+        vo.setSold((long) sold);
+        return Result.success(vo);
+    }
 }
