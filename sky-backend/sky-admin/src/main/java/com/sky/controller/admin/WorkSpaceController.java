@@ -9,6 +9,7 @@ import com.sky.domain.entity.Setmeal;
 import com.sky.domain.entity.User;
 import com.sky.domain.vo.BusinessVO;
 import com.sky.domain.vo.DishOverViewVO;
+import com.sky.domain.vo.OrderOverViewVO;
 import com.sky.domain.vo.SetmealOverViewVO;
 import com.sky.result.Result;
 import com.sky.service.DishService;
@@ -50,7 +51,7 @@ public class WorkSpaceController {
      * @return
      */
     @GetMapping("/businessData")
-    @Operation(description = "查询今日运营数据")
+    @Operation(summary = "查询今日运营数据")
     public Result<BusinessVO> businessData() {
         log.info("查询今日运营数据");
         //新增用户数
@@ -68,7 +69,7 @@ public class WorkSpaceController {
         List<Orders> completedOrdersList = ordersList.stream()
                 .filter(orders -> Orders.Status.COMPLETED.equals(orders.getStatus()))
                 .toList();
-        if(ObjectUtils.isEmpty(ordersList)){
+        if (ObjectUtils.isEmpty(ordersList)) {
             BusinessVO vo = new BusinessVO();
             //新增用户数
             vo.setNewUsers(newUsers);
@@ -122,11 +123,12 @@ public class WorkSpaceController {
 
     /**
      * 查询套餐总览
+     *
      * @return
      */
     @GetMapping("/overviewSetmeals")
     @Operation(summary = "查询套餐总览")
-    public Result<SetmealOverViewVO> overviewSetmeals(){
+    public Result<SetmealOverViewVO> overviewSetmeals() {
         log.info("查询套餐总览");
         //查询setmeal
         BaseMapper<Setmeal> setmealMapper = setmealService.getBaseMapper();
@@ -151,11 +153,12 @@ public class WorkSpaceController {
 
     /**
      * 查询菜品总览
+     *
      * @return
      */
     @GetMapping("/overviewDishes")
     @Operation(summary = "查询菜品总览")
-    public Result<DishOverViewVO> overviewDishes(){
+    public Result<DishOverViewVO> overviewDishes() {
         log.info("查询菜品总览");
         //查询dish
         BaseMapper<Dish> dishMapper = dishService.getBaseMapper();
@@ -173,8 +176,54 @@ public class WorkSpaceController {
                 .size();
         //vo
         DishOverViewVO vo = new DishOverViewVO();
-        vo.setDiscontinued((long)discontinued);
-        vo.setSold((long)sold);
+        vo.setDiscontinued((long) discontinued);
+        vo.setSold((long) sold);
+        return Result.success(vo);
+    }
+
+    /**
+     * 查询订单管理数据
+     * @return
+     */
+    @GetMapping("/overviewOrders")
+    @Operation(summary = "查询订单管理数据")
+    public Result<OrderOverViewVO> overviewOrders() {
+        log.info("查询订单管理数据");
+        //查询orders
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime start = now.withHour(0).withMinute(0).withSecond(0);
+        LocalDateTime end = now.withHour(23).withMinute(59).withSecond(59);
+        BaseMapper<Orders> orderMapper = ordersService.getBaseMapper();
+        List<Orders> ordersList = orderMapper.selectList(Wrappers.lambdaQuery(Orders.class)
+                .select(Orders::getId, Orders::getStatus)
+                .between(Orders::getOrderTime, start, end));
+        //已取消数量
+        int cancelledOrders = ordersList.stream()
+                .filter(orders -> orders.getStatus().equals(Orders.Status.CANCELLED))
+                .toList()
+                .size();
+        //已完成数量
+        int completedOrders = ordersList.stream()
+                .filter(orders -> orders.getStatus().equals(Orders.Status.COMPLETED))
+                .toList()
+                .size();
+        //待派送数量
+        int deliveredOrders = ordersList.stream()
+                .filter(orders -> orders.getStatus().equals(Orders.Status.CONFIRMED))
+                .toList()
+                .size();
+        //待接单数量
+        int waitingOrders = ordersList.stream()
+                .filter(orders -> orders.getStatus().equals(Orders.Status.TO_BE_CONFIRMED))
+                .toList()
+                .size();
+        //vo
+        OrderOverViewVO vo = new OrderOverViewVO();
+        vo.setAllOrders((long) ordersList.size());
+        vo.setCancelledOrders((long) cancelledOrders);
+        vo.setCompletedOrders((long) completedOrders);
+        vo.setDeliveredOrders((long) deliveredOrders);
+        vo.setWaitingOrders((long) waitingOrders);
         return Result.success(vo);
     }
 }
