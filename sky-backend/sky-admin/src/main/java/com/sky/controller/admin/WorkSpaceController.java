@@ -3,12 +3,15 @@ package com.sky.controller.admin;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.sky.constant.StatusConstant;
+import com.sky.domain.entity.Dish;
 import com.sky.domain.entity.Orders;
 import com.sky.domain.entity.Setmeal;
 import com.sky.domain.entity.User;
 import com.sky.domain.vo.BusinessVO;
+import com.sky.domain.vo.DishOverViewVO;
 import com.sky.domain.vo.SetmealOverViewVO;
 import com.sky.result.Result;
+import com.sky.service.DishService;
 import com.sky.service.OrdersService;
 import com.sky.service.SetmealService;
 import com.sky.service.UserService;
@@ -38,6 +41,8 @@ public class WorkSpaceController {
     private OrdersService ordersService;
     @Resource
     private SetmealService setmealService;
+    @Resource
+    private DishService dishService;
 
     /**
      * 查询今日运营数据
@@ -141,6 +146,35 @@ public class WorkSpaceController {
         SetmealOverViewVO vo = new SetmealOverViewVO();
         vo.setDiscontinued((long) discontinued);
         vo.setSold((long) sold);
+        return Result.success(vo);
+    }
+
+    /**
+     * 查询菜品总览
+     * @return
+     */
+    @GetMapping("/overviewDishes")
+    @Operation(summary = "查询菜品总览")
+    public Result<DishOverViewVO> overviewDishes(){
+        log.info("查询菜品总览");
+        //查询dish
+        BaseMapper<Dish> dishMapper = dishService.getBaseMapper();
+        List<Dish> dishList = dishMapper.selectList(Wrappers.lambdaQuery(Dish.class)
+                .select(Dish::getId, Dish::getStatus));
+        //已停售菜品数量
+        int discontinued = dishList.stream()
+                .filter(dish -> dish.getStatus().equals(StatusConstant.DISABLE))
+                .toList()
+                .size();
+        //已启售菜品数量
+        int sold = dishList.stream()
+                .filter(dish -> dish.getStatus().equals(StatusConstant.ENABLE))
+                .toList()
+                .size();
+        //vo
+        DishOverViewVO vo = new DishOverViewVO();
+        vo.setDiscontinued((long)discontinued);
+        vo.setSold((long)sold);
         return Result.success(vo);
     }
 }
