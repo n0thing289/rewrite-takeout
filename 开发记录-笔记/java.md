@@ -347,7 +347,11 @@ pagehelper：好处是不需要给mapperDao添加参数，查询前调用PageHel
 
 
 
-### 
+## Redis
+
+[Spring Boot 整合 Redis 全面教程：从配置到使用_springboot 配置redis-CSDN博客](https://blog.csdn.net/weixin_43749805/article/details/131399516)
+
+
 
 
 
@@ -393,4 +397,10 @@ sudo vi   /etc/ssh/sshd_config
 
 重启sudo systemctl restart ssh
 ```
+
+
+
+### ssh被频繁访问及应对策略
+
+[(79 封私信) 是谁在暴力攻击你的服务器？教你加强 ssh 端口的防护！ - 知乎](https://zhuanlan.zhihu.com/p/447383351)
 
