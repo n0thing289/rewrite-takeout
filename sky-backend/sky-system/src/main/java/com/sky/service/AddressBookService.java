@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.domain.dto.AddressBookFormDTO;
 import com.sky.domain.entity.AddressBook;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -10,4 +11,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface AddressBookService extends IService<AddressBook> {
 
+    void addOrPutAddressBook(AddressBookFormDTO dto);
 }

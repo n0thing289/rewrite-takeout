@@ -1,0 +1,27 @@
+package com.sky.controller.user;
+
+import com.sky.constant.RedisConstant;
+import com.sky.result.Result;
+import com.sky.utils.RedisUtil;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController("userShopController")
+@RequestMapping("/user/shop")
+@Slf4j
+@Tag(name = "C端-店铺操作接口")
+public class ShopController {
+
+    @Resource
+    private RedisUtil redisUtil;
+
+    @GetMapping("/status")
+    public Result<?> status(){
+        Integer status = (Integer) redisUtil.get(RedisConstant.SHOP_STATUS);
+        return Result.success(status);
+    }
+}

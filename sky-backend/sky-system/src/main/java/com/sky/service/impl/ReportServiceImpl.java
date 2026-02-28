@@ -250,10 +250,10 @@ public class ReportServiceImpl implements ReportService {
         //导出最近30天的报表数据
         //获取数据
         // 1.获取概览数据  日期	"	营业额"	"	有效订单"	订单完成率	平均客单价	新增用户数
-//        LocalDate startDate = LocalDateTime.now().minusDays(30).toLocalDate();
-//        LocalDate endDate = LocalDateTime.now().minusDays(1).toLocalDate();
-        LocalDate startDate = LocalDate.of(2024, 4, 27);
-        LocalDate endDate = LocalDate.of(2024, 5, 6);
+        LocalDate startDate = LocalDateTime.now().minusDays(30).toLocalDate();
+        LocalDate endDate = LocalDateTime.now().minusDays(1).toLocalDate();
+//        LocalDate startDate = LocalDate.of(2024, 4, 27);//测试用
+//        LocalDate endDate = LocalDate.of(2024, 5, 6);//测试用
 
         List<LocalDate> dateList = ReportServiceImpl.generateLocalDateList(startDate, endDate);
         List<BusinessVO> dataList = new ArrayList<>();//每一天的BusinessVO数据

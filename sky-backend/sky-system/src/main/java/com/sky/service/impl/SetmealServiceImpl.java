@@ -9,11 +9,14 @@ import com.sky.constant.StatusConstant;
 import com.sky.domain.dto.SetmealFormDTO;
 import com.sky.domain.dto.SetmealPageQueryDTO;
 import com.sky.domain.entity.Category;
+import com.sky.domain.entity.Dish;
 import com.sky.domain.entity.Setmeal;
 import com.sky.domain.entity.SetmealDish;
 import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.SetmealVO;
+import com.sky.domain.vo.UserDishVO;
 import com.sky.mapper.CategoryMapper;
+import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.service.SetmealService;
@@ -24,6 +27,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -47,6 +51,9 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
 
     @Resource
     private ForeignKeyValidator foreignKeyValidator;
+
+    @Resource
+    private DishMapper dishMapper;
 
     /**
      * 新增套餐
@@ -176,6 +183,40 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
         vo.setSetmealDishes(setmealDishes);
         vo.setCategoryName(categoryName);
         return vo;
+    }
+
+    /**
+     * c端根据套餐id查询包含的菜品
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public List<UserDishVO> getDishesBySetmealId(Long id) {
+        /**
+         * select sd.copies, d.description, d.image,d.name from setmeal_dish sd
+         * left join dish d on d.id = sd.dish_id
+         */
+        List<SetmealDish> setmealDishList = setmealDishMapper.selectList(Wrappers.lambdaQuery(SetmealDish.class)
+                .select(SetmealDish::getDishId, SetmealDish::getCopies)
+                .eq(SetmealDish::getSetmealId, id));
+        List<Long> dishIdList = setmealDishList.stream().map(setmealDish -> setmealDish.getDishId()).toList();
+        List<Dish> dishList = dishMapper.selectList(Wrappers.lambdaQuery(Dish.class)
+                .select(Dish::getDescription, Dish::getImage, Dish::getName, Dish::getId)
+                .in(Dish::getId, dishIdList));
+        //处理数据-合并到成vo的列表
+        List<UserDishVO> userDishVOList = new ArrayList<>();
+        for (Long dishId : dishIdList) {
+            UserDishVO vo = new UserDishVO();
+            Integer copies = setmealDishList.stream().filter(setmealDish -> setmealDish.getDishId().equals(dishId)).toList().get(0).getCopies();
+            Dish tempDish = dishList.stream().filter(dish -> dish.getId().equals(dishId)).toList().get(0);
+            vo.setCopies(copies);
+            vo.setDescription(tempDish.getDescription());
+            vo.setImage(tempDish.getImage());
+            vo.setName(tempDish.getName());
+            userDishVOList.add(vo);
+        }
+        return userDishVOList;
     }
 
 

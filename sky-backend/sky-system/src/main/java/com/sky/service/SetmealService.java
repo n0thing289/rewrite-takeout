@@ -6,6 +6,7 @@ import com.sky.domain.dto.SetmealPageQueryDTO;
 import com.sky.domain.entity.Setmeal;
 import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.SetmealVO;
+import com.sky.domain.vo.UserDishVO;
 
 import java.util.List;
 
@@ -49,4 +50,11 @@ public interface SetmealService extends IService<Setmeal> {
      * @return
      */
     SetmealVO getById(Long id);
+
+    /**
+     * 根据套餐id查询包含的菜品
+     * @param id
+     * @return
+     */
+    List<UserDishVO> getDishesBySetmealId(Long id);
 }

@@ -69,6 +69,7 @@ pagehelper:
 #  support-methods-arguments: true
 #  params: count=countsql
   banner-enabled: true
+  page-size-zero: true
 
 # 自定义开关：控制SQL拦截回滚（true=开启，false=关闭）
 dev:

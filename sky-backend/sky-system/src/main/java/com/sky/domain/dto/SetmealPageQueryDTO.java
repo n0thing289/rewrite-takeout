@@ -4,6 +4,14 @@ import com.sky.validation.ValidMsg;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Positive;
 
+/**
+ *
+ * @param categoryId
+ * @param name
+ * @param status
+ * @param page
+ * @param pageSize
+ */
 @Schema(description = "套餐分页查询dto")
 public record SetmealPageQueryDTO(
 
