@@ -1,4 +1,4 @@
-package com.sky.domain.vo;
+package com.sky.domain.vo.workspace;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

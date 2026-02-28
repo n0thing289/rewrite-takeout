@@ -13,10 +13,10 @@ import com.sky.domain.entity.Category;
 import com.sky.domain.entity.Dish;
 import com.sky.domain.entity.Setmeal;
 import com.sky.exception.BaseException;
+import com.sky.service.CategoryService;
 import com.sky.mapper.CategoryMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealMapper;
-import com.sky.service.CategoryService;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -32,7 +32,7 @@ import java.util.List;
 @Service
 @Transactional
 public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category>
-    implements CategoryService{
+    implements CategoryService {
 
     @Resource
     private CategoryMapper categoryMapper;

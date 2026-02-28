@@ -39,8 +39,6 @@ public class SkyApplication {
 //        BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream("D:\\28927\\Pictures\\OIP-C.jfif"));
 //        byte[] bytes = bufferedInputStream.readAllBytes();
 //        AliOSSUtils.upload(bytes, "OIP-C.jfif");
-
-
     }
 
     /**

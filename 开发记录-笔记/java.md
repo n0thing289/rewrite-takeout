@@ -9,14 +9,17 @@
 
 
 
-遇到的新api
+## 遇到的新api
 
 - springboot
   - 的ObjectUtils  isEmpty()挺好用的拿来判断字符串有没有内容
   - 的DigestUtil
   - BeanUtils.copyProperties （貌似record的也可以复制到class的bean对象）
   - 
-- 
+- apache 的common包
+  - StringUtils.join(dateList, ",");  将list转换为字符串，中间用分隔符分隔开
+  - 
+
 
 MVC配置， 一般用WebMvcConfigurer
 
@@ -67,7 +70,17 @@ System.out.println(claims.get(JWTProperties.EMP_ID).getClass());//打印出来�
 
 [MySQL 时间类型与 Java 日期时间类对应关系详解_mysql datetime类型对应java类型-CSDN博客](https://blog.csdn.net/qq_44805265/article/details/148423270)
 
+java和数据库交互使用 LocalDateTime 和 datetime 交互
 
+前者你需要学习记住LocalDateTime类有关的方法，后者只需要记住数据库使用datetime这种类型就行
+
+## 数字处理
+
+使用BigDecimal类进行处理
+
+## springboot资源处理
+
+从当前类文件所属的resources目录开始获取某个文件的输入流
 
 ## 集成日志框架
 

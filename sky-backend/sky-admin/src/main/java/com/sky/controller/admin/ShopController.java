@@ -6,6 +6,7 @@ import com.sky.exception.BaseException;
 import com.sky.result.Result;
 import com.sky.utils.RedisUtil;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
 
+@Tag(name = "店铺状态相关接口")
 @RestController
 @Slf4j
 @RequestMapping("/admin/shop")
