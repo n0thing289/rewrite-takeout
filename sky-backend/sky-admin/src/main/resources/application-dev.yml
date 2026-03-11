@@ -16,6 +16,7 @@ sky:
 logging:
   level:
     root: info
+#    打印具体的sql
     com:
       baomidou:
         mybatisplus: debug
@@ -23,6 +24,22 @@ logging:
         mapper: debug
       github:
         pagehelper: debug
+#        不展示hikari数据库初始化以及断开链接的日志行
+      zaxxer:
+        hikari: warn
+#        不展示 Tomcat 触发 DispatcherServlet 初始化（tomcat检测第一个请求初始化) 日志行
+    org:
+      apache:
+        catalina:
+          core:
+            ContainerBase: warn
+#   不展示 spring初始化 DispatcherServlet的日志行
+      springframework:
+        web:
+          servlet:
+            DispatcherServlet: warn
+
+
 
 mybatis-plus:
   configuration:
@@ -61,7 +78,7 @@ spring:
 
 
 server:
-  port: 8080
+  port: 8083
 
 pagehelper:
   helper-dialect: mysql
@@ -75,3 +92,10 @@ pagehelper:
 dev:
   sql:
     rollback: false
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

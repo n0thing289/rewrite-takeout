@@ -41,4 +41,81 @@
         estimated_delivery_time,delivery_status,delivery_time,
         pack_amount,tableware_number,tableware_status
     </sql>
+    <select id="historyOrders" resultMap="historyOrdersResultMap">
+        select
+            o.id as o_id,
+            o.number as o_number,
+            o.status as o_status,
+            o.user_id as o_user_id,
+            o.address_book_id as o_address_book_id,
+            o.order_time as o_order_time,
+            o.checkout_time as o_checkout_time,
+            o.pay_method as o_pay_method,
+            o.pay_status as o_pay_status,
+            o.amount as o_amount,
+            o.remark as o_remark,
+            o.phone as o_phone,
+            o.address as o_address,
+            o.user_name as o_user_name,
+            o.consignee as o_consignee,
+            o.cancel_reason as o_cancel_reason,
+            o.rejection_reason as o_rejection_reason,
+            o.cancel_time as o_cancel_time,
+            o.estimated_delivery_time as o_estimated_delivery_time,
+            o.delivery_status as o_delivery_status,
+            o.delivery_time as o_delivery_time,
+            o.pack_amount as o_pack_amount,
+            o.tableware_number as o_tableware_number,
+            o.tableware_status as o_tableware_status,
+
+            od.id as od_id,
+            od.name as od_name,
+            od.image as od_image,
+            od.order_id as od_order_id,
+            od.dish_id as od_dish_id,
+            od.setmeal_id as od_setmeal_id,
+            od.dish_flavor as od_dish_flavor,
+            od.number as od_number,
+            od.amount as od_amount
+        from orders o
+        left join order_detail od on od.order_id = o.id
+        where o.status = #{status}
+    </select>
+    <resultMap id="historyOrdersResultMap" type="com.sky.domain.vo.OrderVO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="number" column="o.number" jdbcType="VARCHAR"/>
+        <result property="status" column="o.status" jdbcType="INTEGER"/>
+        <result property="userId" column="o.user_id" jdbcType="BIGINT"/>
+        <result property="addressBookId" column="o.address_book_id" jdbcType="BIGINT"/>
+        <result property="orderTime" column="o.order_time" jdbcType="TIMESTAMP"/>
+        <result property="checkoutTime" column="o.checkout_time" jdbcType="TIMESTAMP"/>
+        <result property="payMethod" column="o.pay_method" jdbcType="INTEGER"/>
+        <result property="payStatus" column="o.pay_status" jdbcType="TINYINT"/>
+        <result property="amount" column="o.amount" jdbcType="DECIMAL"/>
+        <result property="remark" column="o.remark" jdbcType="VARCHAR"/>
+        <result property="phone" column="o.phone" jdbcType="VARCHAR"/>
+        <result property="address" column="o.address" jdbcType="VARCHAR"/>
+        <result property="userName" column="o.user_name" jdbcType="VARCHAR"/>
+        <result property="consignee" column="o.consignee" jdbcType="VARCHAR"/>
+        <result property="cancelReason" column="o.cancel_reason" jdbcType="VARCHAR"/>
+        <result property="rejectionReason" column="o.rejection_reason" jdbcType="VARCHAR"/>
+        <result property="cancelTime" column="o.cancel_time" jdbcType="TIMESTAMP"/>
+        <result property="estimatedDeliveryTime" column="o.estimated_delivery_time" jdbcType="TIMESTAMP"/>
+        <result property="deliveryStatus" column="o.delivery_status" jdbcType="TINYINT"/>
+        <result property="deliveryTime" column="o.delivery_time" jdbcType="TIMESTAMP"/>
+        <result property="packAmount" column="o.pack_amount" jdbcType="INTEGER"/>
+        <result property="tablewareNumber" column="o.tableware_number" jdbcType="INTEGER"/>
+        <result property="tablewareStatus" column="o.tableware_status" jdbcType="TINYINT"/>
+        <collection property="orderDetailList" ofType="com.sky.domain.entity.OrderDetail">
+            <id property="id" column="od.id" jdbcType="BIGINT"/>
+            <result property="name" column="od.name" jdbcType="VARCHAR"/>
+            <result property="image" column="od.image" jdbcType="VARCHAR"/>
+            <result property="orderId" column="od.order_id" jdbcType="BIGINT"/>
+            <result property="dishId" column="od.dish_id" jdbcType="BIGINT"/>
+            <result property="setmealId" column="od.setmeal_id" jdbcType="BIGINT"/>
+            <result property="dishFlavor" column="od.dish_flavor" jdbcType="VARCHAR"/>
+            <result property="number" column="od.number" jdbcType="INTEGER"/>
+            <result property="amount" column="od.amount" jdbcType="DECIMAL"/>
+        </collection>
+    </resultMap>
 </mapper>

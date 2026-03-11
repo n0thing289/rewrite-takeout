@@ -2,6 +2,9 @@ package com.sky.mapper;
 
 import com.sky.domain.entity.Orders;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.sky.domain.vo.OrderVO;
+
+import java.util.List;
 
 /**
 * @author 28927
@@ -11,6 +14,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 */
 public interface OrdersMapper extends BaseMapper<Orders> {
 
+    List<OrderVO> historyOrders(Integer status);
 }
 
 

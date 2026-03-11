@@ -1,11 +1,11 @@
 package com.sky.service;
 
-import com.sky.domain.dto.OrderCancelDTO;
-import com.sky.domain.dto.OrderConfirmDTO;
-import com.sky.domain.dto.OrderRejectionDTO;
-import com.sky.domain.dto.OrderSearchDTO;
+import com.github.pagehelper.PageInfo;
+import com.sky.domain.dto.*;
 import com.sky.domain.entity.Orders;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.sky.domain.vo.OrderPaymentVO;
+import com.sky.domain.vo.OrderSubmitVO;
 import com.sky.domain.vo.OrderVO;
 
 import java.util.List;
@@ -66,4 +66,26 @@ public interface OrdersService extends IService<Orders> {
      * @return
      */
     List<OrderVO> conditionSearch(OrderSearchDTO dto);
+
+    /**
+     * 历史订单查询
+     * @param dto
+     * @return
+     */
+    PageInfo<OrderVO> historyOrders(HistoryOrdersPageQueryDTO dto);
+
+    /**
+     * 用户下单
+     * @param dto
+     * @return
+     */
+    OrderSubmitVO submit(OrderSubmitDTO dto);
+
+    /**
+     * 订单支付
+     * @param orderNumber
+     * @param paymethod
+     * @return
+     */
+    OrderPaymentVO payment(String orderNumber, Integer paymethod);
 }

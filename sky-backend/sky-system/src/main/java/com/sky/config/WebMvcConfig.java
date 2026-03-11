@@ -28,14 +28,17 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(jwtInterceptor)
-                .addPathPatterns("/**")
-                .excludePathPatterns("/admin/employee/login")
-                .excludePathPatterns("/user/user/login")
-                .excludePathPatterns(Knife4jConstant.STATIC_WITHE_PATH_LIST)
-                //
-                .excludePathPatterns("/sky-admin-apidoc.html")
-                .excludePathPatterns("/sky-user-apidoc.html");
+//        registry.addInterceptor(jwtInterceptor)
+//                .addPathPatterns("/**")
+//                .excludePathPatterns("/admin/employee/login")
+//                .excludePathPatterns("/user/user/login")
+//                .excludePathPatterns(Knife4jConstant.STATIC_WITHE_PATH_LIST)
+//                //
+//                .excludePathPatterns("/sky-admin-apidoc.html")
+//                .excludePathPatterns("/sky-user-apidoc.html")
+//                .excludePathPatterns("/actuator/**")
+//                .excludePathPatterns("/monitor/**")
+//                .order(0);
     }
 
     @Override
@@ -44,11 +47,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .addResourceLocations(Knife4jConstant.STATIC_WITHE_LOCATION_LIST)
                 .setCachePeriod(0);
 
-//        registry.addResourceHandler(
-//                String.format("/%s.html", "sky-admin-apidoc"),
-//                String.format("/%s.html", "sky-user-apidoc")
-//        ).addResourceLocations(
-//                "classpath:/public/"
-//        );
+        registry.addResourceHandler("/monitor/**")
+                .addResourceLocations("classpath:/META-INF/resources/monitor/")
+                .addResourceLocations("classpath:/monitor/")
+                .setCachePeriod(0);
     }
 }

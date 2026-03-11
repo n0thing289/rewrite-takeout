@@ -45,6 +45,8 @@
         <!--common-->
         <commons-lang.version>2.6</commons-lang.version>
         <poi>3.16</poi>
+        <!--monitor-->
+        <monitor>0.0.4</monitor>
         <!-- my code end-->
     </properties>
 
@@ -61,6 +63,12 @@
 <!--                <artifactId>commons-lang</artifactId>-->
 <!--                <version>${commons-lang.version}</version>-->
 <!--            </dependency>-->
+            <!--monitor-->
+            <dependency>
+                <groupId>cn.pomit</groupId>
+                <artifactId>spring-boot-monitor</artifactId>
+                <version>${monitor}</version>
+            </dependency>
             <!-- poi -->
             <dependency>
                 <groupId>org.apache.poi</groupId>

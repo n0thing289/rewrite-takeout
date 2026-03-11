@@ -86,7 +86,7 @@ public class OrderVO {
     private String userName;
     //用户id
     @Schema(description = "用户id")
-    private Long userid;
+    private Long userId;//2026/3/1从userid修改为了userId
     //订单菜品信息
     @Schema(description = "订单菜品信息")
     private String orderDishes;

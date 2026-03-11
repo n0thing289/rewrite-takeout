@@ -34,4 +34,9 @@ public class MessageConstant {
     public static final String CATEGORY_BE_RELATED_BY_SETMEAL = "当前分类关联了套餐,不能删除";
     public static final String CATEGORY_BE_RELATED_BY_DISH = "当前分类关联了菜品,不能删除";
     public static final String PRIMARY_KEY_ID_NOT_DUPLICATE = "主键id不能重复";
+
+    //cancel order
+    public static final String CUSTOM_CANCEL_ORDER = "用户取消订单";
+    public static final String ORDER_OVERTIME_AUTO_CANCEL = "订单超时,自动取消";
+
 }

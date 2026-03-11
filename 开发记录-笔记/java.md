@@ -18,7 +18,26 @@
   - 
 - apache 的common包
   - StringUtils.join(dateList, ",");  将list转换为字符串，中间用分隔符分隔开
-  - 
+  
+- java stream
+
+  - 组装数据时的几个新用法
+
+    - ```java
+      Map<Long, Orders> ordersMap = ordersList.stream().collect(Collectors.toMap(Orders::getId, orders -> orders));
+      ```
+
+    - ```java
+      Map<Long, List<OrderDetail>> orderDetailListByGrouping = orderDetailList.stream().collect(Collectors.groupingBy(OrderDetail::getOrderId));
+      ```
+
+    - ```java
+      Collections.emptyList()
+      CollectionUtils.isEmpty(ordersList)
+      ```
+
+    - 
+
 
 
 MVC配置， 一般用WebMvcConfigurer
@@ -64,15 +83,127 @@ System.out.println(claims.get(JWTProperties.EMP_ID).getClass());//打印出来�
 
 ## 日期处理
 
-前端后端交互之间的日期
+>1 前端后端交互之间的日期
+>
+>2 后端数据库交互之间的日期
 
-后端数据库交互之间的日期
+### 前端后端交互之间的日期(jackson)
+
+默认情况下，Jackson 会将 `java.util.Date` 序列化为时间戳（毫秒数）
+
+`StdDateFormat` 是 Jackson 2.9+ 的 ISO-8601(`1970-01-01T02:30:00.000+00:00`) 实现
+
+
+
+jackson配置
+
+```java
+@Configuration
+public class JacksonConfig {
+
+    @Bean
+    public Jackson2ObjectMapperBuilderCustomizer jackson2ObjectMapperBuilderCustomizer(){
+        return builder -> {
+            // 1. 创建自定义模块，注册LocalDateTime的多格式反序列化器
+            SimpleModule module = new SimpleModule();
+            module.addDeserializer(LocalDateTime.class, new MultiFormatLocalDateTimeDeserializer());
+
+            module.addSerializer(LocalDateTime.class, new LocalDateTimeSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+            // （可选）如果需要适配LocalDate/LocalTime，可补充对应的多格式反序列化器
+            // module.addDeserializer(LocalDate.class, new MultiFormatLocalDateDeserializer());
+            // module.addDeserializer(LocalTime.class, new MultiFormatLocalTimeDeserializer());
+
+            // 2. 注册模块到Jackson
+            builder.modules(module);
+
+            // 3. 可选：配置序列化格式（接口返回时的统一格式）// 3. 注释掉的simpleDateFormat：只对java.util.Date生效，对LocalDateTime无用
+//            builder.simpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        };
+    }
+}
+
+```
+
+MultiFormatLocalDateTimeDeserializer.class
+
+```java
+/**
+ * 自定义的多格式LocalDateTime反序列化器
+ */
+public class MultiFormatLocalDateTimeDeserializer extends StdDeserializer<LocalDateTime> {
+
+    // 定义需要兼容的所有日期时间格式（按优先级排序，先匹配的先解析）
+    private static final List<DateTimeFormatter> FORMATTERS = Arrays.asList(
+            // 1. ISO 8601标准格式（优先解析，比如2026-03-07T15:30:00、2026-03-07T15:30:00+08:00）
+            DateTimeFormatter.ISO_LOCAL_DATE_TIME,
+            DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+            // 2. 自定义格式1：带前导零（yyyy-MM-dd HH:mm:ss），比如2026-03-07 15:30:00
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"),
+            // 3. 自定义格式2：不带前导零（yyyy-M-d H:m:s），比如2026-3-7 15:3:0
+            DateTimeFormatter.ofPattern("yyyy-M-d H:m:s"),
+            // 4. 仅日期格式（自动补00:00:00），比如2026-03-07 → 2026-03-07 00:00:00
+            DateTimeFormatter.ofPattern("yyyy-MM-dd"),
+            DateTimeFormatter.ofPattern("yyyy-M-d")
+    );
+    // 时区固定为东八区（GMT+8）
+    private static final ZoneId DEFAULT_ZONE = ZoneId.of("GMT+8");
+
+    public MultiFormatLocalDateTimeDeserializer(){
+        super(LocalDateTime.class);
+    }
+
+    @Override
+    public LocalDateTime deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JacksonException {
+        String value = jsonParser.getText().trim(); // 去除首尾空格，避免格式干扰
+
+        // 场景1：尝试解析为时间戳（毫秒/秒级数字字符串）
+        try {
+            long timestamp = Long.parseLong(value);
+            // 区分秒级（10位）和毫秒级（13位）时间戳
+            if (value.length() == 10) {
+                timestamp *= 1000; // 秒转毫秒
+            }
+            return LocalDateTime.ofInstant(Instant.ofEpochMilli(timestamp), DEFAULT_ZONE);
+        } catch (NumberFormatException e) {
+            // 不是时间戳，继续尝试日期字符串格式
+        }
+
+        // 场景2：依次尝试解析多种日期字符串格式
+        for (DateTimeFormatter formatter : FORMATTERS) {
+            try {
+                // 先尝试直接解析
+                return LocalDateTime.parse(value, formatter);
+            } catch (DateTimeParseException e) {
+                // 该格式解析失败，尝试下一个
+                continue;
+            }
+        }
+
+        // 所有格式都解析失败，抛出异常（会被全局异常处理器捕获）
+        throw new DateTimeParseException(
+                "无法解析日期时间格式：" + value + "，支持的格式包括：ISO 8601、yyyy-MM-dd HH:mm:ss、yyyy-M-d H:m:s、时间戳",
+                value, 0
+        );
+    }
+}
+
+```
+
+
+
+
+
+### 后端数据库交互之间的日期
 
 [MySQL 时间类型与 Java 日期时间类对应关系详解_mysql datetime类型对应java类型-CSDN博客](https://blog.csdn.net/qq_44805265/article/details/148423270)
 
 java和数据库交互使用 LocalDateTime 和 datetime 交互
 
 前者你需要学习记住LocalDateTime类有关的方法，后者只需要记住数据库使用datetime这种类型就行
+
+
+
+前端传给后端的日期时间格式，后端可以写一个多格式LocalDateTime反序列化器来处理
 
 ## 数字处理
 
@@ -358,6 +489,17 @@ pagehelper：好处是不需要给mapperDao添加参数，查询前调用PageHel
 
 2. 引入就可以开始使用，少量配置即可
 
+3. ```java
+   PageHelper.startPage(page, pageSize);//拦截第一个sql查询，查询返回一个特殊Page类型的List实现
+   ```
+
+4. ```java
+   new PageInfo<>(page); Page可以用于构造PageInfo
+   Page和PageInfo都有total，list属性
+   ```
+
+5. 
+
 
 
 ## Redis
@@ -388,7 +530,7 @@ pagehelper，和mybatisplus 存在依赖冲突，将共同的但是版本不一�
 
 - 涉及其他表的字段，都需要检验。每个表的业务实现类，都去写一个检验自己字段方法，其他业务类导入就能用
 
-- 对于自动递增的字段，最好设置为空，让mp自己去设置值
+- 对于自动递增的字段，在插入前最好设置为空，让mp自己去设置值
 
 
 
@@ -416,4 +558,6 @@ sudo vi   /etc/ssh/sshd_config
 ### ssh被频繁访问及应对策略
 
 [(79 封私信) 是谁在暴力攻击你的服务器？教你加强 ssh 端口的防护！ - 知乎](https://zhuanlan.zhihu.com/p/447383351)
+
+
 
