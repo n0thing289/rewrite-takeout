@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.domain.dto.AdminLoginUserDTO;
 import com.sky.domain.dto.EditPasswordDTO;
 import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
@@ -26,4 +27,11 @@ public interface EmployeeService extends IService<Employee> {
     int editStatus(Integer status, Long id);
 
     List<Employee> getByPage(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 员工登陆
+     * @param adminLoginUserDTO
+     * @return
+     */
+    String login(AdminLoginUserDTO adminLoginUserDTO);
 }

@@ -5,15 +5,19 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.*;
 import com.sky.context.BaseContext;
+import com.sky.domain.dto.AdminLoginUserDTO;
 import com.sky.domain.dto.EditPasswordDTO;
 import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
 import com.sky.domain.entity.Employee;
+import com.sky.exception.AccountLockedException;
 import com.sky.exception.AccountNotFoundException;
 import com.sky.exception.CannotEditAdministerAccountException;
 import com.sky.exception.PasswordErrorException;
 import com.sky.mapper.EmployeeMapper;
+import com.sky.properties.JWTProperties;
 import com.sky.service.EmployeeService;
+import com.sky.utils.JWTUtil;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -23,6 +27,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 /**
 * @author 28927
@@ -141,6 +146,30 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
         List<Employee> employees = employeeMapper.selectList(Wrappers.lambdaQuery(Employee.class)
                 .like(haveNameParam, Employee::getName, employeePageQueryDTO.name()));
         return employees;
+    }
+
+    /**
+     * 管理端登陆
+     * @param adminLoginUserDTO
+     * @return token
+     */
+    @Override
+    public String login(AdminLoginUserDTO adminLoginUserDTO) {
+        Employee employee = employeeMapper.selectEmployeeByUserName(adminLoginUserDTO.username());
+        if (employee == null){
+            //没找到直接返回用户不存在要注册
+            throw new AccountNotFoundException(MessageConstant.ACCOUNT_NOT_FOUND);
+        }
+        //校验密码
+        String unVerifiedPwd = DigestUtils.md5DigestAsHex(adminLoginUserDTO.password().getBytes());
+        if(!unVerifiedPwd.equals(employee.getPassword())){
+            throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
+        }
+        //校验状态
+        if(StatusConstant.DISABLE.equals(employee.getStatus())){
+            throw new AccountLockedException(MessageConstant.ACCOUNT_LOCKED);
+        }
+        return JWTUtil.generate(Map.of(JWTProperties.EMP_ID, employee.getId()));
     }
 
     /**

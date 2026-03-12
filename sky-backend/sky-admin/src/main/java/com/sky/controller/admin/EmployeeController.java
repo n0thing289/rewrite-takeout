@@ -1,6 +1,8 @@
 package com.sky.controller.admin;
 
 import com.github.pagehelper.Page;
+import com.sky.context.BaseContext;
+import com.sky.domain.dto.AdminLoginUserDTO;
 import com.sky.domain.dto.EditPasswordDTO;
 import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
@@ -28,6 +30,30 @@ public class EmployeeController {
 
     @Resource
     private EmployeeService employeeService;
+
+    /**
+     * 登录
+     * @param adminLoginUserDTO
+     * @return
+     */
+    @PostMapping("/login")
+    @Operation(summary = "登录")
+    public Result<String> login(@RequestBody AdminLoginUserDTO adminLoginUserDTO){
+        log.info("用户登陆: " + adminLoginUserDTO);
+        String token = employeeService.login(adminLoginUserDTO);
+        return new Result<>(1,null, token);
+    }
+
+    /**
+     * 退出登录
+     * @return
+     */
+    @PostMapping("/logout")
+    @Operation(summary = "退出登录")
+    public Result<?> logOut(){
+        log.info("用户登出: " + BaseContext.getCurrentId());
+        return Result.success();
+    }
 
     /**
      * 新增员工
