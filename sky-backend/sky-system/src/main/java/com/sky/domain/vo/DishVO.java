@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -24,7 +25,7 @@ public class DishVO {
     private String name;
 
     @Schema(description = "菜品价格")
-    private Double price;
+    private BigDecimal price;
 
     @Schema(description = "菜品状态：1为起售，0为停售")
     private Integer status;

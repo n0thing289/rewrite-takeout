@@ -16,6 +16,7 @@ import com.sky.mapper.CategoryMapper;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.service.DishService;
+import com.sky.utils.AliOSSUtils;
 import com.sky.validation.validator.ForeignKeyValidator;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
@@ -24,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author 28927
@@ -82,11 +84,20 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
      */
     @Override
     public boolean deleteDishByArray(List<Long> ids) {
+        //oss的图片也要删除
+        List<Dish> dishes = dishMapper.selectList(Wrappers.lambdaQuery(Dish.class)
+                .select(Dish::getImage)
+                .in(Dish::getId, ids));
+        List<String> imgs = dishes.stream().map(dish -> dish.getImage()).collect(Collectors.toList());
+        for (String img : imgs) {
+            AliOSSUtils.removeByImgUrl(img);
+        }
         //dish表做删除处理
         int i = dishMapper.deleteByIds(ids);
         //dish_flavor也要做删除处理: 根据菜品id去删除
         dishFlavorMapper.delete(Wrappers.lambdaQuery(DishFlavor.class)
                 .in(DishFlavor::getDishId, ids));
+
         return true;
     }
 

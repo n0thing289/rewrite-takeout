@@ -22,7 +22,6 @@ public record CategoryFormDTO(
 
         @Schema(description = "分类类型：1为菜品分类，2为套餐分类")
         @Range(min = 1,max = 2, message = "type值只能是1或者2")
-        @NotNull(message = ValidMsg.NOT_NULL)
         Integer type
 ) {
 }

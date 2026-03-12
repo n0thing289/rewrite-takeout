@@ -1,7 +1,6 @@
 package com.sky.aspect;
 
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +15,7 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.lang.reflect.Method;
+import java.util.Arrays;
 
 @Aspect
 @Component
@@ -39,9 +39,8 @@ public class LogAspect {
         String summary = getSummaryOfOperation(pjp);
         //使用数组来获取参数
         Object[] array = pjp.getArgs();
-        ObjectMapper mapper = new ObjectMapper();
         //执行函数前打印日志
-        log.info("调用<{}>前: {}: {}, 传递的参数为: {}", summary, className, methodName,  mapper.writeValueAsString(array));
+        log.info("调用<{}>前: {}: {}, 传递的参数为: {}", summary, className, methodName,  Arrays.toString(array));
         log.info("URL: {}", request.getRequestURL().toString());
         //log.info("IP地址: {}", request.getRemoteAddr());
         //调用整个目标函数执行
@@ -61,5 +60,16 @@ public class LogAspect {
                 return operation.summary();
         }
         return "";
+    }
+
+    /**
+     * Arrays.toString(arr)会遍历里面的元素，并且调用的是元素的.toString, 这样比较方便，但是会额外多一对[]
+     * @param args
+     * @return
+     */
+    public static String getArgsByArray(Object[] args){
+        String s = Arrays.toString(args);
+
+        return s.substring(1, s.length()-1);
     }
 }

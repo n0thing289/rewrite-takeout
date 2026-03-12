@@ -23,10 +23,9 @@ public class AliOSSUtils {
     private static final String region = OSSProperties.REGION;
 
     static {
-        OSS ossClient = null;
         try {
             //启动 检测oss服务
-            ossClient = start(accessKeyId, accessKeySecret, region, endpoint);
+            OSS ossClient = start(accessKeyId, accessKeySecret, region, endpoint);
             // 列出当前用户的所有Bucket
             List<Bucket> buckets = ossClient.listBuckets();
             log.info("成功连接到OSS服务，当前账号下的Bucket列表：");
@@ -38,13 +37,19 @@ public class AliOSSUtils {
                 }
             }
         } catch (Exception e) {
-            throw new BaseException("ALIOSS自检异常: "+ e.getMessage());
+            throw new BaseException("ALIOSS客户端构建异常: " + e.getMessage());
         }
-        // 释放资源
-        ossClient.shutdown();
-        log.info("自检OSS客户端已关闭,对后续oss无影响");
     }
 
+    /**
+     * 根据配置创建oss客户端
+     *
+     * @param accessKeyId
+     * @param accessKeySecret
+     * @param region
+     * @param endpoint
+     * @return oss客户端
+     */
     public static OSS start(String accessKeyId, String accessKeySecret, String region, String endpoint) {
         DefaultCredentialProvider provider = new DefaultCredentialProvider(
                 accessKeyId, accessKeySecret
@@ -60,19 +65,6 @@ public class AliOSSUtils {
                 .region(region)
                 .endpoint(endpoint)
                 .build();
-//        // 列出当前用户的所有Bucket
-//        List<Bucket> buckets = ossClient.listBuckets();
-//        System.out.println("成功连接到OSS服务，当前账号下的Bucket列表：");
-//        if (buckets.isEmpty()) {
-//            System.out.println("当前账号下暂无Bucket");
-//        } else {
-//            for (Bucket bucket : buckets) {
-//                System.out.println("- " + bucket.getName());
-//            }
-//        }
-//        // 释放资源
-//        ossClient.shutdown();
-//        System.out.println("OSS客户端已关闭");
     }
 
     /**
@@ -84,7 +76,7 @@ public class AliOSSUtils {
     public static String upload(byte[] bytes, String objectName) {
         OSS oss = null;
         try {
-            log.info("oss: 即将上传{}",objectName);
+            log.info("oss: 即将上传{}", objectName);
             oss = start(accessKeyId, accessKeySecret, region, endpoint);
             PutObjectRequest objectRequest = new PutObjectRequest(
                     bucketName, objectName, new ByteArrayInputStream(bytes));
@@ -121,5 +113,40 @@ public class AliOSSUtils {
         log.info("文件上传到:{}", stringBuilder.toString());
 
         return stringBuilder.toString();
+    }
+
+    /**
+     * 根据OSS的访问链接删除
+     *
+     * @param imgUrl
+     */
+    public static void removeByImgUrl(String imgUrl) {
+        String objectName = imgUrl.substring(imgUrl.lastIndexOf("/") + 1);
+        OSS ossClient = null;
+        try {
+            //构建客户端
+            ossClient = start(accessKeyId, accessKeySecret, region, endpoint);
+            // 删除文件或目录。如果要删除目录，目录必须为空。
+            ossClient.deleteObject(bucketName, objectName);
+            if (!ossClient.doesObjectExist(bucketName, objectName)) {
+                System.out.println(objectName + "删除成功");
+            }
+        } catch (OSSException oe) {
+            System.out.println("Caught an OSSException, which means your request made it to OSS, "
+                    + "but was rejected with an error response for some reason.");
+            System.out.println("Error Message:" + oe.getErrorMessage());
+            System.out.println("Error Code:" + oe.getErrorCode());
+            System.out.println("Request ID:" + oe.getRequestId());
+            System.out.println("Host ID:" + oe.getHostId());
+        } catch (ClientException ce) {
+            System.out.println("Caught an ClientException, which means the client encountered "
+                    + "a serious internal problem while trying to communicate with OSS, "
+                    + "such as not being able to access the network.");
+            System.out.println("Error Message:" + ce.getMessage());
+        } finally {
+            if (ossClient != null) {
+                ossClient.shutdown();
+            }
+        }
     }
 }

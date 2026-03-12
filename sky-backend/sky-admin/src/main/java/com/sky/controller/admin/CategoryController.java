@@ -37,7 +37,6 @@ public class CategoryController {
     @PostMapping
     @Operation(summary = "新增分类")
     public Result<?> addCategory(@RequestBody @Validated CategoryFormDTO categoryFormDTO) {
-        log.info("新增分类: {}", categoryFormDTO);
         long id = categoryService.addCategory(categoryFormDTO);
         return Result.success(id);
     }
@@ -51,7 +50,6 @@ public class CategoryController {
     @DeleteMapping
     @Operation(summary = "根据id删除分类")
     public Result<?> deleteById(@RequestParam Long id) {
-        log.info("根据id删除分类: id={}",id);
         int i = categoryService.deleteById(id);
         return Result.success(i);
     }
@@ -65,7 +63,6 @@ public class CategoryController {
     @PutMapping
     @Operation(summary = "修改分类")
     public Result<?> updateCategory(@RequestBody @Validated(UpdateCategoryGroup.class) CategoryFormDTO categoryFormDTO) {
-        log.info("修改分类: {}", categoryFormDTO);
         int i = categoryService.updateCategory(categoryFormDTO);
         return Result.success(i);
     }
@@ -80,7 +77,6 @@ public class CategoryController {
     @Operation(summary = "根据类型查询分类",
             parameters = @Parameter(name = "type", description = "分类类型：1为菜品分类，2为套餐分类"))
     public Result<List<Category>> getByType(@RequestParam Integer type) {
-        log.info("根据类型查询分类: {}", type);
         List<Category> categories = categoryService.getBaseMapper()
                 .selectList(Wrappers.lambdaQuery(Category.class)
                 .eq(Category::getType, type));
@@ -96,7 +92,6 @@ public class CategoryController {
     @GetMapping("/page")
     @Operation(summary = "分类分页查询")
     public Result<BasePageQueryVO<Category>> getByPageQuery(@Validated CategoryPageQueryDTO categoryPageQueryDTO) {
-        log.info("分类分页查询: {}",categoryPageQueryDTO);
         PageInfo<Category> categories = categoryService.getByPageQuery(categoryPageQueryDTO);
         BasePageQueryVO<Category> vo = new BasePageQueryVO<>(categories.getTotal(), categories.getList());
         return Result.success(null, vo);
@@ -114,11 +109,11 @@ public class CategoryController {
             @Parameter(name = "status", description = "1为启用，0为禁用"),
             @Parameter(name = "id", description = "分类id")})
     public Result<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
-        log.info("启用、禁用分类: status={},id={}",status, id);
+        Category category = new Category();
+        category.setId(id);
+        category.setStatus(status);
         int update = categoryService.getBaseMapper()
-                .update(Wrappers.lambdaUpdate(Category.class)
-                .set(Category::getStatus, status)
-                .eq(Category::getId, id));
+                .updateById(category);
         return Result.success(update);
     }
 }

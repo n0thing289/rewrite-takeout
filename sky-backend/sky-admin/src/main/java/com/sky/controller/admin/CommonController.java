@@ -30,7 +30,6 @@ public class CommonController {
     @PostMapping("/upload")
     @Operation(summary = "文件上传", responses = @ApiResponse(description = "返回文件上传路径"))
     public Result<String> upload(@RequestParam MultipartFile file) {
-        log.info("文件上传: " + file.getOriginalFilename());
         try {
             //read file
             String filename = file.getOriginalFilename();
