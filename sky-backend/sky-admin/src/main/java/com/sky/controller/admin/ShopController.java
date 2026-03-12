@@ -34,14 +34,12 @@ public class ShopController {
     @GetMapping("/status")
     @Operation(summary = "获取营业状态")
     public Result<?> getShopStatus(){
-
         Integer status = (Integer)redisTemplate.opsForValue().get(RedisConstant.SHOP_STATUS);
         if (ObjectUtils.isEmpty(status)) {
             throw new BaseException("店铺状态获取失败");
         }
         String statusStr  = Objects.equals(status, StatusConstant.ENABLE) ? "营业中" : "打烊了";
-        log.info("获取营业状态: {}",statusStr);
-        return Result.success(null, statusStr);
+        return Result.success(null, status);
     }
 
     /**
@@ -53,7 +51,6 @@ public class ShopController {
     @Operation(summary = "设置营业状态")
     public Result<?> setShopStatus(@PathVariable Integer status){
         redisUtil.set(RedisConstant.SHOP_STATUS, status);
-        log.info("设置营业状态为: {}", Objects.equals(status, StatusConstant.ENABLE) ? "营业中" : "打烊了");
-        return Result.success();
+        return Result.success(status);
     }
 }

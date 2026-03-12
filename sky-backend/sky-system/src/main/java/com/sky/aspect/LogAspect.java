@@ -41,14 +41,13 @@ public class LogAspect {
         Object[] array = pjp.getArgs();
         ObjectMapper mapper = new ObjectMapper();
         //执行函数前打印日志
-        log.info("调用前: {}: {}<{}>, 传递的参数为: {}", className, methodName, summary, mapper.writeValueAsString(array));
+        log.info("调用<{}>前: {}: {}, 传递的参数为: {}", summary, className, methodName,  mapper.writeValueAsString(array));
         log.info("URL: {}", request.getRequestURL().toString());
         //log.info("IP地址: {}", request.getRemoteAddr());
         //调用整个目标函数执行
         Object obj = pjp.proceed();
         //执行函数后打印日志
-        log.info("调用后: {}: {}<{}>, 返回值为: {}", className, methodName, summary, obj);
-        log.info("耗时: {}ms", System.currentTimeMillis() - startTime);
+        log.info("调用<{}>后: {}: {}, 返回值为: {} 耗时: {}ms ", summary,className, methodName,  obj,System.currentTimeMillis() - startTime);
         return obj;
     }
 

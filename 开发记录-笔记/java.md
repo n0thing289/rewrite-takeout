@@ -514,14 +514,6 @@ pagehelper：好处是不需要给mapperDao添加参数，查询前调用PageHel
 
 pagehelper，和mybatisplus 存在依赖冲突，将共同的但是版本不一致排除，具体排除思路：要看情况，我在这里把pagehelper的两个依赖排除，用上mybatisplus的两个高版本依赖，pagehelper也支持这两个高版本依赖。（反过来就不行除非降mp的版本）
 
-## 测试时只输出sql语句，但不生成无用数据
-
-
-
-
-
-## 阿里云oss
-
 
 
 ## 开发规范细节问题

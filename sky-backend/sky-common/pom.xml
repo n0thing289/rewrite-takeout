@@ -95,6 +95,11 @@
             <groupId>cn.pomit</groupId>
             <artifactId>spring-boot-monitor</artifactId>
         </dependency>
+        <!--websocket-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
 
 
         <!--sky-common专用依赖-->
