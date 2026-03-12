@@ -19,7 +19,7 @@ import java.util.Map;
 public class JWTInterceptor implements HandlerInterceptor {
 
     private static final String SECRET_KEY = JWTProperties.SECRET_KEY;
-    private static final String HeaderField = "Authorization";
+    private static final String HeaderField = "token";
 
     /**
      * 拦截请求，校验token

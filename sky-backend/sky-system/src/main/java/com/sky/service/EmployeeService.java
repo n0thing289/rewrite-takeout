@@ -6,6 +6,7 @@ import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
 import com.sky.domain.entity.Employee;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.sky.domain.vo.EmployeeLoginVO;
 
 import java.util.List;
 
@@ -33,5 +34,5 @@ public interface EmployeeService extends IService<Employee> {
      * @param adminLoginUserDTO
      * @return
      */
-    String login(AdminLoginUserDTO adminLoginUserDTO);
+    EmployeeLoginVO login(AdminLoginUserDTO adminLoginUserDTO);
 }

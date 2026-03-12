@@ -10,6 +10,7 @@ import com.sky.domain.dto.EditPasswordDTO;
 import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
 import com.sky.domain.entity.Employee;
+import com.sky.domain.vo.EmployeeLoginVO;
 import com.sky.exception.AccountLockedException;
 import com.sky.exception.AccountNotFoundException;
 import com.sky.exception.CannotEditAdministerAccountException;
@@ -154,7 +155,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
      * @return token
      */
     @Override
-    public String login(AdminLoginUserDTO adminLoginUserDTO) {
+    public EmployeeLoginVO login(AdminLoginUserDTO adminLoginUserDTO) {
         Employee employee = employeeMapper.selectEmployeeByUserName(adminLoginUserDTO.username());
         if (employee == null){
             //没找到直接返回用户不存在要注册
@@ -169,7 +170,14 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
         if(StatusConstant.DISABLE.equals(employee.getStatus())){
             throw new AccountLockedException(MessageConstant.ACCOUNT_LOCKED);
         }
-        return JWTUtil.generate(Map.of(JWTProperties.EMP_ID, employee.getId()));
+        String token = JWTUtil.generate(Map.of(JWTProperties.EMP_ID, employee.getId()));
+        //vo
+        EmployeeLoginVO vo = new EmployeeLoginVO();
+        vo.setId(employee.getId());
+        vo.setName(employee.getName());
+        vo.setToken(token);
+        vo.setUserName(employee.getUsername());
+        return vo;
     }
 
     /**

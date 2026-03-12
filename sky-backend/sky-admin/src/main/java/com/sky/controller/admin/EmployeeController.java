@@ -1,13 +1,13 @@
 package com.sky.controller.admin;
 
 import com.github.pagehelper.Page;
-import com.sky.context.BaseContext;
 import com.sky.domain.dto.AdminLoginUserDTO;
 import com.sky.domain.dto.EditPasswordDTO;
 import com.sky.domain.dto.EmployeeFormDTO;
 import com.sky.domain.dto.EmployeePageQueryDTO;
 import com.sky.domain.entity.Employee;
 import com.sky.domain.vo.BasePageQueryVO;
+import com.sky.domain.vo.EmployeeLoginVO;
 import com.sky.result.Result;
 import com.sky.service.EmployeeService;
 import com.sky.validation.groups.UpdateEmployeeGroup;
@@ -38,10 +38,9 @@ public class EmployeeController {
      */
     @PostMapping("/login")
     @Operation(summary = "登录")
-    public Result<String> login(@RequestBody AdminLoginUserDTO adminLoginUserDTO){
-        log.info("用户登陆: " + adminLoginUserDTO);
-        String token = employeeService.login(adminLoginUserDTO);
-        return new Result<>(1,null, token);
+    public Result<EmployeeLoginVO> login(@RequestBody AdminLoginUserDTO adminLoginUserDTO){
+        EmployeeLoginVO vo = employeeService.login(adminLoginUserDTO);
+        return Result.success(vo);
     }
 
     /**
@@ -51,7 +50,6 @@ public class EmployeeController {
     @PostMapping("/logout")
     @Operation(summary = "退出登录")
     public Result<?> logOut(){
-        log.info("用户登出: " + BaseContext.getCurrentId());
         return Result.success();
     }
 
@@ -64,7 +62,6 @@ public class EmployeeController {
     @PostMapping
     @Operation(summary = "新增员工")
     public Result<Long> addEmployee(@RequestBody @Validated EmployeeFormDTO employeeFormDTO) {
-        log.info("新增员工: employeeFormDTO={}", employeeFormDTO);
         Long id = employeeService.save(employeeFormDTO);
         return Result.success(null, id);
     }
@@ -101,7 +98,6 @@ public class EmployeeController {
             parameters = @Parameter(name = "id", description = "员工id")
     )
     public Result<Employee> getEmployeeById(@PathVariable Long id) {
-        log.info("根据id查询员工: id={}",id);
         Employee employee = employeeService.getEmployeeById(id);
 
         return Result.success(null, employee);
@@ -116,7 +112,6 @@ public class EmployeeController {
     @PutMapping("/editPassword")
     @Operation(summary = "修改密码")
     public Result<Integer> editPassword(@RequestBody @Validated EditPasswordDTO editPasswordDTO) {
-        log.info("修改密码: {}", editPasswordDTO);
         int updateRow = employeeService.editPassword(editPasswordDTO);
         return Result.success(null, updateRow);
     }
@@ -140,7 +135,6 @@ public class EmployeeController {
             @PathVariable Integer status,
             @RequestParam Long id
     ) {
-        log.info("启用,禁用员工账号: status={},id={}",status,id);
         int updateRow = employeeService.editStatus(status, id);
         return Result.success(null, updateRow);
     }
@@ -155,7 +149,6 @@ public class EmployeeController {
     @GetMapping("/page")
     @Operation(summary = "员工分页查询")
     public Result<BasePageQueryVO<Employee>> page(@Validated EmployeePageQueryDTO employeePageQueryDTO) {
-        log.info("员工分页查询: {}", employeePageQueryDTO);
         Page<Employee> employees = (Page<Employee>) employeeService.getByPage(employeePageQueryDTO);
         BasePageQueryVO<Employee> vo = new BasePageQueryVO<>(employees.getTotal(),
                 employees);

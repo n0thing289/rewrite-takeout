@@ -28,17 +28,18 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-//        registry.addInterceptor(jwtInterceptor)
-//                .addPathPatterns("/**")
-//                .excludePathPatterns("/admin/employee/login")
-//                .excludePathPatterns("/user/user/login")
-//                .excludePathPatterns(Knife4jConstant.STATIC_WITHE_PATH_LIST)
-//                //
-//                .excludePathPatterns("/sky-admin-apidoc.html")
-//                .excludePathPatterns("/sky-user-apidoc.html")
-//                .excludePathPatterns("/actuator/**")
-//                .excludePathPatterns("/monitor/**")
-//                .order(0);
+        registry.addInterceptor(jwtInterceptor)
+                .addPathPatterns("/**")
+                .excludePathPatterns("/admin/employee/login")
+                .excludePathPatterns("/user/user/login")
+                .excludePathPatterns(Knife4jConstant.STATIC_WITHE_PATH_LIST)
+                //
+                .excludePathPatterns("/sky-admin-apidoc.html")
+                .excludePathPatterns("/sky-user-apidoc.html")
+                .excludePathPatterns("/actuator/**")
+                .excludePathPatterns("/monitor/**")
+                .excludePathPatterns("/ws/**")
+                .order(0);
     }
 
     @Override
