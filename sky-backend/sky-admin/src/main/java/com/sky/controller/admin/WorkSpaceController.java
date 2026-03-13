@@ -34,7 +34,6 @@ public class WorkSpaceController {
     @GetMapping("/businessData")
     @Operation(summary = "查询今日运营数据")
     public Result<BusinessVO> businessData() {
-        log.info("查询今日运营数据");
         LocalDate nowDay = LocalDateTime.now().toLocalDate();
         BusinessVO vo = workSpaceServiceImpl.businessData(nowDay);
         return Result.success(vo);
@@ -48,7 +47,6 @@ public class WorkSpaceController {
     @GetMapping("/overviewSetmeals")
     @Operation(summary = "查询套餐总览")
     public Result<SetmealOverViewVO> overviewSetmeals() {
-        log.info("查询套餐总览");
         SetmealOverViewVO vo = workSpaceServiceImpl.overviewSetmeals();
         return Result.success(vo);
     }
@@ -61,7 +59,6 @@ public class WorkSpaceController {
     @GetMapping("/overviewDishes")
     @Operation(summary = "查询菜品总览")
     public Result<DishOverViewVO> overviewDishes() {
-        log.info("查询菜品总览");
         DishOverViewVO vo = workSpaceServiceImpl.overviewDishes();
         return Result.success(vo);
     }
@@ -73,7 +70,6 @@ public class WorkSpaceController {
     @GetMapping("/overviewOrders")
     @Operation(summary = "查询订单管理数据")
     public Result<OrderOverViewVO> overviewOrders() {
-        log.info("查询订单管理数据");
         OrderOverViewVO vo = workSpaceServiceImpl.overviewOrders();
         return Result.success(vo);
     }
