@@ -45,7 +45,7 @@ public class ForeignKeyValidator {
 
 
     /**
-     * 校验category表是否含有当前id
+     * 校验categoryId
      * 校验当前id的status
      *
      * @param categoryId

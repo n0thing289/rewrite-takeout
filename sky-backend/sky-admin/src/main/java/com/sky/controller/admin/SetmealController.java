@@ -38,7 +38,6 @@ public class SetmealController {
     @PostMapping
     @Operation(summary = "新增套餐")
     public Result<?> addSetmeal(@RequestBody @Validated(AddSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
-        log.info("新增套餐: {}", setmealFormDTO);
         setmealService.addSetmeal(setmealFormDTO);
         return Result.success();
     }
@@ -52,7 +51,6 @@ public class SetmealController {
     @PutMapping
     @Operation(summary = "修改套餐")
     public Result<?> updateSetmeal(@RequestBody @Validated(UpdateSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
-        log.info("修改套餐: {}", setmealFormDTO);
         setmealService.updateSetmeal(setmealFormDTO);
         return Result.success();
     }
@@ -66,7 +64,6 @@ public class SetmealController {
     @DeleteMapping
     @Operation(summary = "批量删除套餐")
     public Result<?> deleteSetmealByids(@RequestParam String ids) {
-        log.info("批量删除套餐: ids={}", ids);
         List<Long> ids_long = MyArrayUtils.strArrToLongList(ids, MyArrayUtils.SEQ);
         setmealService.deleteSetmealByids(ids_long);
         return Result.success();
@@ -81,7 +78,6 @@ public class SetmealController {
     @GetMapping("/{id}")
     @Operation(summary = "根据id查询套餐")
     public Result<SetmealVO> getById(@PathVariable Long id) {
-        log.info("根据id查询套餐: id={}", id);
         SetmealVO vo = setmealService.getById(id);
         //return
         return Result.success(null, vo);
@@ -96,7 +92,6 @@ public class SetmealController {
     @GetMapping("/page")
     @Operation(summary = "套餐分页查询")
     public Result<BasePageQueryVO<Setmeal>> getByPageQuery(@Validated SetmealPageQueryDTO dto) {
-        log.info("套餐分页查询: {}", dto);
         BasePageQueryVO<Setmeal> vo = setmealService.getByPageQuery(dto);
         return Result.success(null, vo);
     }
@@ -113,7 +108,6 @@ public class SetmealController {
             @PathVariable Integer status,
             @RequestParam Long id
     ) {
-        log.info("套餐起售、停售: status={},id={}",status,id);
         //根据id修改status
         boolean i = setmealService.update(Wrappers.lambdaUpdate(Setmeal.class)
                 .set(Setmeal::getStatus, status)

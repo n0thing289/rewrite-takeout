@@ -20,6 +20,7 @@ import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.service.SetmealService;
+import com.sky.utils.AliOSSUtils;
 import com.sky.validation.validator.ForeignKeyValidator;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
@@ -123,6 +124,16 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
      */
     @Override
     public boolean deleteSetmealByids(List<Long> ids_long) {
+        //套餐图片要删除
+        List<String> imgs = setmealMapper.selectList(Wrappers.lambdaQuery(Setmeal.class)
+                        .select(Setmeal::getImage)
+                        .in(Setmeal::getId, ids_long))
+                .stream()
+                .map(Setmeal::getImage)
+                .toList();
+        imgs.forEach(img -> {
+            AliOSSUtils.removeByImgUrl(img);
+        });
         //setmeal
         setmealMapper.deleteByIds(ids_long);
         //setmeal_dish

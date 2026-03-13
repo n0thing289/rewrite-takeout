@@ -13,6 +13,9 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.ByteArrayInputStream;
 import java.util.List;
 
+/**
+ * 封装好的阿里云oss工具类
+ */
 @Slf4j
 public class AliOSSUtils {
 
