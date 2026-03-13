@@ -12,6 +12,7 @@ import com.sky.domain.entity.AddressBook;
 import com.sky.domain.entity.OrderDetail;
 import com.sky.domain.entity.Orders;
 import com.sky.domain.entity.User;
+import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.OrderPaymentVO;
 import com.sky.domain.vo.OrderSubmitVO;
 import com.sky.domain.vo.OrderVO;
@@ -184,7 +185,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
      * @return
      */
     @Override
-    public List<OrderVO> conditionSearch(OrderSearchDTO dto) {
+    public BasePageQueryVO<OrderVO> conditionSearch(OrderSearchDTO dto) {
         //判断
         boolean haveBeginTime = !ObjectUtils.isEmpty(dto.beginTime());
         boolean haveEndTime = !ObjectUtils.isEmpty(dto.endTime());
@@ -192,11 +193,15 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         boolean havePhone = !ObjectUtils.isEmpty(dto.phone());
         boolean haveStatus = !ObjectUtils.isEmpty(dto.status());
         //orders
+        PageHelper.startPage(dto.page(),dto.pageSize());
         List<Orders> orders = ordersMapper.selectList(Wrappers.lambdaQuery(Orders.class)
                 .eq(haveNumber, Orders::getNumber, dto.number())
                 .eq(havePhone, Orders::getPhone, dto.phone())
                 .eq(haveStatus, Orders::getStatus, dto.status())
                 .between(haveBeginTime && haveEndTime, Orders::getOrderTime, dto.beginTime(), dto.endTime()));
+        if(ObjectUtils.isEmpty(orders)){
+            return new BasePageQueryVO<>(0L, Collections.emptyList());
+        }
         //把orderIds的订单明细查询出来
         List<Long> orderIds = orders.stream().map(Orders::getId).toList();
         List<OrderDetail> orderDetails = orderDetailMapper.selectList(Wrappers.lambdaQuery(OrderDetail.class)
@@ -211,7 +216,8 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
             vos.add(vo);
         });
         //返回
-        return vos;
+        long total = ((Page<Orders>) orders).getTotal();
+        return new BasePageQueryVO<>(total, vos);
     }
 
     /**

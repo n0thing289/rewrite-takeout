@@ -41,13 +41,13 @@ public class LogAspect {
         //使用数组来获取参数
         Object[] array = pjp.getArgs();
         //执行函数前打印日志
-        log.info("调用<{}>前: {} {}: {}, 传递的参数为: {}", summary, uri, className, methodName, Arrays.toString(array));
+        log.info("调用<{}>前: uri={}, className={}:{}, 传递的参数为: {}", summary, uri, className, methodName, Arrays.toString(array));
         //log.info("URL: {}", request.getRequestURL().toString());
         //log.info("IP地址: {}", request.getRemoteAddr());
         //调用整个目标函数执行
         Object obj = pjp.proceed();
         //执行函数后打印日志
-        log.info("调用<{}>后: {} {}: {}, 返回值为: {} 耗时: {}ms ", summary, uri, className, methodName, obj, System.currentTimeMillis() - startTime);
+        log.info("调用<{}>后: uri={}, className={}:{}, 返回值为: {} 耗时: {}ms ", summary, uri, className, methodName, obj, System.currentTimeMillis() - startTime);
         return obj;
     }
 

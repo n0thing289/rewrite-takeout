@@ -4,6 +4,7 @@ import com.sky.domain.dto.OrderCancelDTO;
 import com.sky.domain.dto.OrderConfirmDTO;
 import com.sky.domain.dto.OrderRejectionDTO;
 import com.sky.domain.dto.OrderSearchDTO;
+import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.OrderStatisticsVO;
 import com.sky.domain.vo.OrderVO;
 import com.sky.result.Result;
@@ -14,7 +15,6 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -34,7 +34,6 @@ public class OrderController {
     @PutMapping("/confirm")
     @Operation(summary = "接单")
     public Result<?> confirm(@RequestBody OrderConfirmDTO dto){
-        log.info("接单: {}", dto);
         ordersService.confirm(dto);
         return Result.success();
     }
@@ -47,7 +46,6 @@ public class OrderController {
     @PutMapping("/rejection")
     @Operation(summary = "拒单")
     public Result<?> rejection(@RequestBody OrderRejectionDTO dto){
-        log.info("拒单: {}", dto);
         ordersService.rejection(dto);
         return Result.success();
     }
@@ -60,7 +58,6 @@ public class OrderController {
     @PutMapping("/complete/{id}")
     @Operation(summary = "完成订单")
     public Result<?> complete(@PathVariable Long id){
-        log.info("完成订单: id={}", id);
         ordersService.complete(id);
         return Result.success();
     }
@@ -73,7 +70,6 @@ public class OrderController {
     @PutMapping("/cancel")
     @Operation(summary = "取消订单")
     public Result<?> cancel(@RequestBody OrderCancelDTO dto){
-        log.info("取消订单: {}", dto);
         ordersService.cancel(dto);
         return Result.success();
     }
@@ -85,7 +81,6 @@ public class OrderController {
     @PutMapping("/delivery/{id}")
     @Operation(summary = "派送订单")
     public Result<?> delivery(@PathVariable Long id){
-        log.info("派送订单: id={}", id);
         ordersService.delivery(id);
         return Result.success();
     }
@@ -118,7 +113,6 @@ public class OrderController {
     @GetMapping("/details/{id}")
     @Operation(summary = "查询订单详情")
     public Result<OrderVO> details(@PathVariable Long id){
-        log.info("查询订单详情计: id={}", id);
 
         OrderVO vo = ordersService.details(id);
 
@@ -132,9 +126,8 @@ public class OrderController {
      */
     @GetMapping("/conditionSearch")
     @Operation(summary = "订单搜索")
-    public Result<List<OrderVO>> conditionSearch(OrderSearchDTO dto){
-        log.info("订单搜索: {}", dto);
-        List<OrderVO> vos = ordersService.conditionSearch(dto);
-        return Result.success(null, vos);
+    public Result<?> conditionSearch(OrderSearchDTO dto){
+        BasePageQueryVO<OrderVO> vo = ordersService.conditionSearch(dto);
+        return Result.success(null, vo);
     }
 }

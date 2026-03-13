@@ -1,14 +1,14 @@
 package com.sky.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.github.pagehelper.PageInfo;
 import com.sky.domain.dto.*;
 import com.sky.domain.entity.Orders;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.OrderPaymentVO;
 import com.sky.domain.vo.OrderSubmitVO;
 import com.sky.domain.vo.OrderVO;
 
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -65,7 +65,7 @@ public interface OrdersService extends IService<Orders> {
      * @param dto
      * @return
      */
-    List<OrderVO> conditionSearch(OrderSearchDTO dto);
+    BasePageQueryVO<OrderVO> conditionSearch(OrderSearchDTO dto);
 
     /**
      * 历史订单查询
