@@ -20,6 +20,9 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
+/**
+ *
+ */
 @Tag(name = "数据统计相关接口")
 @RestController
 @RequestMapping("/admin/report")
@@ -28,8 +31,6 @@ public class ReportController {
 
     @Resource
     private ReportService reportServiceImpl;
-
-
 
     /**
      * 查询销量排名top10接口
@@ -41,7 +42,6 @@ public class ReportController {
     @Operation(summary = "查询销量排名top10接口")
     @GetMapping("/top10")
     public Result<Top10StatisticVO> top10(DataOverViewQueryDTO dto) {
-        log.info("查询销量排名top10: {}", dto);
         Top10StatisticVO vo = reportServiceImpl.top10(dto);
         return Result.success(vo);
     }
@@ -52,10 +52,9 @@ public class ReportController {
      * @param dto
      * @return
      */
-    @Operation(description = "用户统计接口")
+    @Operation(summary = "用户统计接口")
     @GetMapping("/userStatistics")
     public Result<UserStatisticVO> userStatistics(DataOverViewQueryDTO dto) {
-        log.info("用户统计接口: {}", dto);
         UserStatisticVO vo = reportServiceImpl.userStatistics(dto);
         return Result.success(null, vo);
     }
@@ -66,10 +65,9 @@ public class ReportController {
      * @param dto
      * @return
      */
-    @Operation(description = "营业额统计接口")
+    @Operation(summary = "营业额统计接口")
     @GetMapping("/turnoverStatistics")
     public Result<?> turnoverStatistics(DataOverViewQueryDTO dto) {
-        log.info("营业额统计接口: {}", dto);
         TurnoverStatisticVO vo = reportServiceImpl.turnoverStatistics(dto);
         return Result.success(vo);
     }
@@ -79,10 +77,9 @@ public class ReportController {
      * @param dto
      * @return
      */
-    @Operation(description = "订单统计接口")
+    @Operation(summary = "订单统计接口")
     @GetMapping("/ordersStatistics")
     public Result<?> ordersStatistics(DataOverViewQueryDTO dto){
-        log.info("订单统计接口: {}", dto);
         OrdersStatisticsVO vo = reportServiceImpl.ordersStatistics(dto);
         return Result.success(vo);
     }
@@ -91,10 +88,9 @@ public class ReportController {
      * 导出Excel报表接口
      * @return
      */
-    @Operation(description = "导出Excel报表接口")
+    @Operation(summary = "导出Excel报表接口")
     @GetMapping("/export")
     public void export(HttpServletResponse response) throws UnsupportedEncodingException {
-        log.info("导出Excel报表接口: ");
         // 1. 定义原始文件名（中文）
         String originalFileName = "运营数据报表_" + System.currentTimeMillis() + ".xlsx";
         // 2. URL编码：将中文转为ASCII字符（符合ISO-8859-1规则）

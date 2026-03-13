@@ -67,7 +67,12 @@ public class ReportServiceImpl implements ReportService {
                 .stream()
                 .map(Orders::getId)
                 .collect(Collectors.toList());
-
+        if (ObjectUtils.isEmpty(ordersIdList)) {//如果日期内没有订单，返回全零列表
+            List<LocalDate> dateList = generateLocalDateList(dto.begin(), dto.end());
+            List<Integer> zeroList = dateList.stream().map(date -> 0).toList();
+            String str = StringUtils.join(zeroList, ",");
+            return new Top10StatisticVO(str, str);
+        }
         List<OrderDetail> orderDetailList = orderDetailMapper.selectList(Wrappers.lambdaQuery(OrderDetail.class)
                 .select(OrderDetail::getId, OrderDetail::getName)
                 .in(OrderDetail::getOrderId, ordersIdList));//用in查询日期内已结算的订单明细
