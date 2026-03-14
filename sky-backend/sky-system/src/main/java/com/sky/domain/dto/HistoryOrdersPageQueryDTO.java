@@ -7,5 +7,4 @@ public record HistoryOrdersPageQueryDTO(
         Integer page,
         Integer pageSize,
         Integer status
-) {
-}
+) { }

@@ -35,7 +35,7 @@
         <pagehelper>2.1.1</pagehelper>
         <!--mybatisplus-->
         <mybatis-plus>3.5.9</mybatis-plus>
-<!--        <mybatis-plus>3.5.3.2</mybatis-plus>-->
+        <!--        <mybatis-plus>3.5.3.2</mybatis-plus>-->
         <!--java-jwt-->
         <java-jwt>4.3.0</java-jwt>
         <!--knife4j-->
@@ -45,8 +45,6 @@
         <!--common-->
         <commons-lang.version>2.6</commons-lang.version>
         <poi>3.16</poi>
-        <!--monitor-->
-        <monitor>0.0.4</monitor>
         <!-- my code end-->
     </properties>
 
@@ -58,16 +56,16 @@
             <!-- redis -->
             <!--测试-->
             <!--apache common-->
-<!--            <dependency>-->
-<!--                <groupId>commons-lang</groupId>-->
-<!--                <artifactId>commons-lang</artifactId>-->
-<!--                <version>${commons-lang.version}</version>-->
-<!--            </dependency>-->
-            <!--monitor-->
+            <!--            <dependency>-->
+            <!--                <groupId>commons-lang</groupId>-->
+            <!--                <artifactId>commons-lang</artifactId>-->
+            <!--                <version>${commons-lang.version}</version>-->
+            <!--            </dependency>-->
+            <!--httpclient-->
             <dependency>
-                <groupId>cn.pomit</groupId>
-                <artifactId>spring-boot-monitor</artifactId>
-                <version>${monitor}</version>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>4.5.14</version>
             </dependency>
             <!-- poi -->
             <dependency>
@@ -102,18 +100,13 @@
                 <artifactId>jaxb-runtime</artifactId>
                 <version>2.3.3</version>
             </dependency>
-
+            <!--pagehelper-->
             <dependency>
                 <groupId>com.github.pagehelper</groupId>
                 <artifactId>pagehelper-spring-boot-starter</artifactId>
                 <version>${pagehelper}</version>
             </dependency>
-            <!-- mybatisplus -->
-<!--            <dependency>-->
-<!--                <groupId>com.baomidou</groupId>-->
-<!--                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>-->
-<!--                <version>${mybatis-plus}</version>-->
-<!--            </dependency>-->
+            <!--mybatis plus-->
             <dependency>
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-bom</artifactId>
@@ -133,7 +126,6 @@
                 <artifactId>java-jwt</artifactId>
                 <version>${java-jwt}</version>
             </dependency>
-
             <!--api文档-->
             <dependency>
                 <groupId>com.github.xiaoymin</groupId>

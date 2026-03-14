@@ -1,4 +1,5 @@
 sky:
+  # mysql配置
   datasource:
     username: root
     password: YOUR_PASSWORD
@@ -6,12 +7,21 @@ sky:
     port: 3306
     database: sky_take_out
     driver-class-name: com.mysql.cj.jdbc.Driver
-
+  # redis配置
   redis:
     host: 127.0.0.1
     port: 6379
     password: YOUR_PASSWORD
     database: 1
+  # jwt配置
+  jwt:
+    adminSecretKey: YOUR_JWT_SECRET
+    adminTtl: 2592000000
+    adminTokenName: token
+
+    userSecretKey: YOUR_JWT_SECRET
+    userTtl: 2592000000
+    userTokenName: authentication
 
 logging:
   level:

@@ -90,11 +90,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
-        <!--monitor-->
-        <dependency>
-            <groupId>cn.pomit</groupId>
-            <artifactId>spring-boot-monitor</artifactId>
-        </dependency>
         <!--websocket-->
         <dependency>
             <groupId>org.springframework.boot</groupId>

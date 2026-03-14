@@ -193,13 +193,13 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         boolean havePhone = !ObjectUtils.isEmpty(dto.phone());
         boolean haveStatus = !ObjectUtils.isEmpty(dto.status());
         //orders
-        PageHelper.startPage(dto.page(),dto.pageSize());
+        PageHelper.startPage(dto.page(), dto.pageSize());
         List<Orders> orders = ordersMapper.selectList(Wrappers.lambdaQuery(Orders.class)
                 .eq(haveNumber, Orders::getNumber, dto.number())
                 .eq(havePhone, Orders::getPhone, dto.phone())
                 .eq(haveStatus, Orders::getStatus, dto.status())
                 .between(haveBeginTime && haveEndTime, Orders::getOrderTime, dto.beginTime(), dto.endTime()));
-        if(ObjectUtils.isEmpty(orders)){
+        if (ObjectUtils.isEmpty(orders)) {
             return new BasePageQueryVO<>(0L, Collections.emptyList());
         }
         //把orderIds的订单明细查询出来
@@ -229,9 +229,12 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
     @Override
     public PageInfo<OrderVO> historyOrders(HistoryOrdersPageQueryDTO dto) {
         PageHelper.startPage(dto.page(), dto.pageSize());
+        Integer status = dto.status();
         //查主表
         List<Orders> ordersList = ordersMapper.selectList(Wrappers.lambdaQuery(Orders.class)
-                .eq(Orders::getStatus, dto.status()));
+                .eq(!ObjectUtils.isEmpty(status), Orders::getStatus, status)
+                .eq(Orders::getUserId, BaseContext.getCurrentId())
+                .orderByDesc(Orders::getOrderTime));
         if (CollectionUtils.isEmpty(ordersList)) {
             // 无数据时直接返回空分页结果，避免后续空指针
             return new PageInfo<>(Collections.emptyList());
@@ -275,7 +278,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         BeanUtils.copyProperties(dto, orders);
         //根据地址蒲id 查询地址
         AddressBook addressBook = addressBookMapper.selectById(dto.addressBookId());
-        if(ObjectUtils.isEmpty(addressBook)){
+        if (ObjectUtils.isEmpty(addressBook)) {
             throw new RuntimeException(MessageConstant.ADDRESS_BOOK_IS_NULL);
         }
         String address = addressBook.getProvinceName() + addressBook.getCityName() + addressBook.getDistrictName() + addressBook.getDetail();
@@ -304,6 +307,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
 
     /**
      * 订单支付
+     *
      * @param orderNumber
      * @param paymethod
      * @return

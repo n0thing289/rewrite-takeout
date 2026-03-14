@@ -2,6 +2,7 @@ package com.sky.service;
 
 import com.sky.domain.entity.User;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.sky.domain.vo.UserLoginVO;
 
 /**
 * @author 28927
@@ -10,4 +11,10 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface UserService extends IService<User> {
 
+    /**
+     * 登陆
+     * @param code 微信授权码
+     * @return
+     */
+    UserLoginVO login(String code);
 }

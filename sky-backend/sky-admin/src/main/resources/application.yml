@@ -25,3 +25,15 @@ mybatis-plus:
     map-underscore-to-camel-case: true
   mapper-locations: classpath*:/com/sky/mapper/*.xml
   type-aliases-package: com.sky.domain.entity
+
+
+sky:
+#  jwt配置
+  jwt:
+    adminSecretKey: ${sky.jwt.adminSecretKey}
+    adminTtl: ${sky.jwt.adminTtl}
+    adminTokenName: ${sky.jwt.adminTokenName}
+
+    userSecretKey: ${sky.jwt.userSecretKey}
+    userTtl: ${sky.jwt.userTtl}
+    userTokenName: ${sky.jwt.userTokenName}

@@ -3,6 +3,9 @@ package com.sky.properties;
 /**
  * 阿里云OSS的密钥文件
  */
+//@Component
+//@ConfigurationProperties(prefix = "sky.aliyunOSS")
+//@Data
 public class OSSProperties {
 
     /**

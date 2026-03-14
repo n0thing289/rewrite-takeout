@@ -16,7 +16,7 @@ import com.sky.exception.AccountNotFoundException;
 import com.sky.exception.CannotEditAdministerAccountException;
 import com.sky.exception.PasswordErrorException;
 import com.sky.mapper.EmployeeMapper;
-import com.sky.properties.JWTProperties;
+import com.sky.properties.JwtProperties;
 import com.sky.service.EmployeeService;
 import com.sky.utils.JWTUtil;
 import jakarta.annotation.Resource;
@@ -41,6 +41,8 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
 
     @Resource
     private EmployeeMapper employeeMapper;
+    @Resource
+    private JwtProperties jwtProperties;
     /**
      * 新增一个员工
      * @param employeeFormDTO
@@ -170,7 +172,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee>
         if(StatusConstant.DISABLE.equals(employee.getStatus())){
             throw new AccountLockedException(MessageConstant.ACCOUNT_LOCKED);
         }
-        String token = JWTUtil.generate(Map.of(JWTProperties.EMP_ID, employee.getId()));
+        String token = JWTUtil.generate(Map.of(JwtClaimsConstant.EMP_ID, employee.getId()), jwtProperties.getAdminTtl(), jwtProperties.getAdminSecretKey());
         //vo
         EmployeeLoginVO vo = new EmployeeLoginVO();
         vo.setId(employee.getId());
