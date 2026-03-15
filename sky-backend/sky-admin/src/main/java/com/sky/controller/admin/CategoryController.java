@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,6 +37,7 @@ public class CategoryController {
      */
     @PostMapping
     @Operation(summary = "新增分类")
+    @CacheEvict(cacheNames = "userCategoryList")
     public Result<?> addCategory(@RequestBody @Validated CategoryFormDTO categoryFormDTO) {
         long id = categoryService.addCategory(categoryFormDTO);
         return Result.success(id);
@@ -49,6 +51,7 @@ public class CategoryController {
      */
     @DeleteMapping
     @Operation(summary = "根据id删除分类")
+    @CacheEvict(cacheNames = "userCategoryList")
     public Result<?> deleteById(@RequestParam Long id) {
         int i = categoryService.deleteById(id);
         return Result.success(i);
@@ -62,6 +65,7 @@ public class CategoryController {
      */
     @PutMapping
     @Operation(summary = "修改分类")
+    @CacheEvict(cacheNames = "userCategoryList")
     public Result<?> updateCategory(@RequestBody @Validated(UpdateCategoryGroup.class) CategoryFormDTO categoryFormDTO) {
         int i = categoryService.updateCategory(categoryFormDTO);
         return Result.success(i);
@@ -108,6 +112,7 @@ public class CategoryController {
     @Operation(summary = "启用、禁用分类", parameters = {
             @Parameter(name = "status", description = "1为启用，0为禁用"),
             @Parameter(name = "id", description = "分类id")})
+    @CacheEvict(cacheNames = "userCategoryList")
     public Result<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
         Category category = new Category();
         category.setId(id);
