@@ -19,6 +19,7 @@ import java.util.Objects;
 @Schema(description = "统一数据返回格式")
 public class Result<T> implements Serializable {
     @Serial
+    @JsonIgnore
     private static final long serialVersionUID = 1L;
 
     @Schema(description = "状态码")

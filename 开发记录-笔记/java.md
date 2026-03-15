@@ -18,7 +18,7 @@
   - 
 - apache 的common包
   - StringUtils.join(dateList, ",");  将list转换为字符串，中间用分隔符分隔开
-  
+
 - java stream
 
   - 组装数据时的几个新用法
@@ -36,7 +36,12 @@
       CollectionUtils.isEmpty(ordersList)
       ```
 
-    - 
+
+- Duration
+
+  - Duration.ofHours(12) 表示现在的时间加上12小时的时间，结合duration对象.toMillis()可以很方便得到12小时后的毫秒
+
+    等价于`System.currentMillis() + 12h的毫秒` 
 
 
 

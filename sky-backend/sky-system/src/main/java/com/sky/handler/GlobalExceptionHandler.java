@@ -60,6 +60,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     public Result<?> handleUnknownException(Exception e) {
+        e.printStackTrace();
         log.warn(e.getMessage());
         return Result.error(MessageConstant.UNKNOWN_ERROR+": "+e.getMessage());
     }

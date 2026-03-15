@@ -1,5 +1,8 @@
 package com.sky.config;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +18,10 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @Configuration
 @Slf4j
 public class RedisConfig {
+
+    // 注入全局定制后的 ObjectMapper（由 Jackson2ObjectMapperBuilderCustomizer 定制）
+    @Resource
+    private ObjectMapper objectMapper;
 
     /**
      * 你提供的这份RedisTemplate配置整体**非常规范、符合Spring Boot+Redis的最佳实践**，我先拆解其核心设计、优点，再指出需要注意的细节和可优化的点。
@@ -141,8 +148,16 @@ public class RedisConfig {
     public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory factory){
         log.info("RedisTemplate模板创建中");
         RedisTemplate<String, Object> redisTemplate = new RedisTemplate<>();
+        // 关键：复制全局 ObjectMapper，避免影响前后端 JSON 序列化
+        ObjectMapper redisObjectMapper = objectMapper.copy();
+        // 给 RedisTemplate 的 ObjectMapper 开启类型保留
+        redisObjectMapper.activateDefaultTyping(
+                redisObjectMapper.getPolymorphicTypeValidator(),
+                ObjectMapper.DefaultTyping.NON_FINAL, // 非final类保留类型（覆盖你的业务类）
+                JsonTypeInfo.As.PROPERTY // 类型信息作为 JSON 属性（@class 字段）
+        );
         StringRedisSerializer stringRedisSerializer = new StringRedisSerializer();
-        GenericJackson2JsonRedisSerializer genericJackson2JsonRedisSerializer = new GenericJackson2JsonRedisSerializer();
+        GenericJackson2JsonRedisSerializer genericJackson2JsonRedisSerializer = new GenericJackson2JsonRedisSerializer(redisObjectMapper);// 复用全局定制的 ObjectMapper（无需重复配置时间序列化）
         // 定义序列化器
         redisTemplate.setConnectionFactory(factory);
         // 配置普通 Key/Value 序列化
@@ -155,6 +170,4 @@ public class RedisConfig {
         redisTemplate.afterPropertiesSet();
         return redisTemplate;
     }
-
-
 }

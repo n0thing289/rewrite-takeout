@@ -1,11 +1,13 @@
 package com.sky.controller.user;
 
 import com.sky.constant.RedisConstant;
+import com.sky.constant.ShopStatusConstant;
 import com.sky.result.Result;
 import com.sky.utils.RedisUtil;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,6 +24,9 @@ public class ShopController {
     @GetMapping("/status")
     public Result<?> status(){
         Integer status = (Integer) redisUtil.get(RedisConstant.SHOP_STATUS);
+        if (ObjectUtils.isEmpty(status)){
+            status = ShopStatusConstant.CLOSE;
+        }
         return Result.success(status);
     }
 }

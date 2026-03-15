@@ -12,6 +12,8 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
+
 @Tag(name = "店铺状态相关接口")
 @RestController
 @Slf4j
@@ -46,7 +48,8 @@ public class ShopController {
     @PutMapping("/{status}")
     @Operation(summary = "设置营业状态")
     public Result<?> setShopStatus(@PathVariable Integer status){
-        redisUtil.set(RedisConstant.SHOP_STATUS, status);
+        Duration duration = Duration.ofHours(12);
+        redisUtil.setex(RedisConstant.SHOP_STATUS, status, duration.toMillis());
         return Result.success(status);
     }
 }
