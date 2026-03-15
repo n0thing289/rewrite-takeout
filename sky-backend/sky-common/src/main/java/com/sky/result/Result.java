@@ -5,6 +5,7 @@ import com.sky.constant.HttpStatus;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.media.Schema;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -17,6 +18,9 @@ import java.util.Objects;
  */
 @Schema(description = "统一数据返回格式")
 public class Result<T> implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     @Schema(description = "状态码")
     private Integer code;
     @Schema(description = "消息")

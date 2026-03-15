@@ -211,7 +211,7 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
         List<SetmealDish> setmealDishList = setmealDishMapper.selectList(Wrappers.lambdaQuery(SetmealDish.class)
                 .select(SetmealDish::getDishId, SetmealDish::getCopies)
                 .eq(SetmealDish::getSetmealId, id));
-        List<Long> dishIdList = setmealDishList.stream().map(setmealDish -> setmealDish.getDishId()).toList();
+        List<Long> dishIdList = setmealDishList.stream().map(SetmealDish::getDishId).toList();
         List<Dish> dishList = dishMapper.selectList(Wrappers.lambdaQuery(Dish.class)
                 .select(Dish::getDescription, Dish::getImage, Dish::getName, Dish::getId)
                 .in(Dish::getId, dishIdList));

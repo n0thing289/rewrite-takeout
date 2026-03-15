@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.SchemaProperties;
 import io.swagger.v3.oas.annotations.media.SchemaProperty;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
@@ -58,6 +59,7 @@ public class SetmealDish implements Serializable {
     private Integer copies;
 
     @TableField(exist = false)
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

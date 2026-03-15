@@ -2,6 +2,7 @@ package com.sky.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -65,6 +66,7 @@ public class ShoppingCart implements Serializable {
     private Date createTime;
 
     @TableField(exist = false)
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

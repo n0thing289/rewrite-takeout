@@ -2,6 +2,7 @@ package com.sky.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -54,6 +55,7 @@ public class User implements Serializable {
     private LocalDateTime createTime;
 
     @TableField(exist = false)
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

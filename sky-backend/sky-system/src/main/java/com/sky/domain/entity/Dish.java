@@ -2,6 +2,7 @@ package com.sky.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -73,6 +74,7 @@ public class Dish implements Serializable {
     private Long updateUser;
 
     @TableField(exist = false)
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

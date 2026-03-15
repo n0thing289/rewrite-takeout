@@ -1,8 +1,7 @@
 package com.sky.controller.admin;
 
 import com.sky.constant.RedisConstant;
-import com.sky.constant.StatusConstant;
-import com.sky.exception.BaseException;
+import com.sky.constant.ShopStatusConstant;
 import com.sky.result.Result;
 import com.sky.utils.RedisUtil;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,8 +11,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Objects;
 
 @Tag(name = "店铺状态相关接口")
 @RestController
@@ -36,9 +33,8 @@ public class ShopController {
     public Result<?> getShopStatus(){
         Integer status = (Integer)redisTemplate.opsForValue().get(RedisConstant.SHOP_STATUS);
         if (ObjectUtils.isEmpty(status)) {
-            throw new BaseException("店铺状态获取失败");
+            status = ShopStatusConstant.CLOSE;//如果redis中没有拿到默认休息中
         }
-        String statusStr  = Objects.equals(status, StatusConstant.ENABLE) ? "营业中" : "打烊了";
         return Result.success(null, status);
     }
 

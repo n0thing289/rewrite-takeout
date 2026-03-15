@@ -5,6 +5,7 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.mybatis.spring.annotation.MapperScans;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -16,10 +17,11 @@ import java.net.UnknownHostException;
 /**
  * Hello world!
  */
+@Slf4j
+@EnableCaching
 @EnableTransactionManagement
 @MapperScans(@MapperScan({"com.sky.mapper"}))
 @SpringBootApplication
-@Slf4j
 public class SkyApplication {
     public static void main(String[] args) throws InterruptedException, IOException {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(SkyApplication.class, args);

@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,6 +37,7 @@ public class DishController {
      */
     @PostMapping
     @Operation(summary = "新增菜品")
+    @CacheEvict(cacheNames = "dishes", key = "'category:'+ #dishFormDTO.categoryId() + ':dish'")
     public Result<?> addDish(@RequestBody @Validated DishFormDTO dishFormDTO) {
         dishService.save(dishFormDTO);
         return Result.success();
@@ -49,6 +51,7 @@ public class DishController {
      */
     @DeleteMapping
     @Operation(summary = "批量删除菜品", parameters = @Parameter(name = "ids", description = "多个id用,分割"))
+    @CacheEvict(cacheNames = "dishes", allEntries = true)
     public Result<?> deleteDishByArray(@RequestParam String ids) {
         dishService.deleteDishByArray(MyArrayUtils.strArrToLongList(ids, ","));
         return Result.success();
@@ -61,6 +64,7 @@ public class DishController {
      */
     @PutMapping
     @Operation(summary = "修改菜品")
+    @CacheEvict(cacheNames = "dishes", allEntries = true)
     public Result<?> updateDish(@RequestBody @Validated(UpdateDishGroup.class) DishFormDTO dishFormDTO) {
         dishService.updateDish(dishFormDTO);
         return Result.success();
@@ -118,6 +122,7 @@ public class DishController {
     @Operation(summary = "菜品起售停售", parameters = {
             @Parameter(name = "status", description = "状态"),
             @Parameter(name = "id", description = "菜品id")})
+    @CacheEvict(cacheNames = "dishes", allEntries = true)
     public Result<?> updateStatus(@PathVariable Integer status, @RequestParam Long id) {
         dishService.updateStatus(status, id);
         return Result.success();

@@ -15,6 +15,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,6 +38,7 @@ public class SetmealController {
      */
     @PostMapping
     @Operation(summary = "新增套餐")
+    @CacheEvict(cacheNames = "setmeals", key = "'category:'+#setmealFormDTO.categoryId()+':setmeal'")
     public Result<?> addSetmeal(@RequestBody @Validated(AddSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
         setmealService.addSetmeal(setmealFormDTO);
         return Result.success();
@@ -50,6 +52,7 @@ public class SetmealController {
      */
     @PutMapping
     @Operation(summary = "修改套餐")
+    @CacheEvict(cacheNames = "setmeals", allEntries = true)
     public Result<?> updateSetmeal(@RequestBody @Validated(UpdateSetmealGroup.class) SetmealFormDTO setmealFormDTO) {
         setmealService.updateSetmeal(setmealFormDTO);
         return Result.success();
@@ -63,6 +66,7 @@ public class SetmealController {
      */
     @DeleteMapping
     @Operation(summary = "批量删除套餐")
+    @CacheEvict(cacheNames = "setmeals", allEntries = true)
     public Result<?> deleteSetmealByids(@RequestParam String ids) {
         List<Long> ids_long = MyArrayUtils.strArrToLongList(ids, MyArrayUtils.SEQ);
         setmealService.deleteSetmealByids(ids_long);
@@ -98,12 +102,14 @@ public class SetmealController {
 
     /**
      * 套餐起售、停售
+     *
      * @param status
      * @param id
      * @return
      */
     @PostMapping("/status/{status}")
     @Operation(summary = "套餐起售、停售")
+    @CacheEvict(cacheNames = "setmeals", allEntries = true)
     public Result<?> updateStatus(
             @PathVariable Integer status,
             @RequestParam Long id

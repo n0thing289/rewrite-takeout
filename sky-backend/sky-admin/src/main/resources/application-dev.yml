@@ -76,6 +76,11 @@ springdoc:
         - '/admin/**'
       packages-to-scan:
         - com.sky.controller.admin
+    - group: '用户端'
+      paths-to-match:
+        - '/user/**'
+      packages-to-scan:
+        - com.sky.controller.user
 
 spring:
   main:

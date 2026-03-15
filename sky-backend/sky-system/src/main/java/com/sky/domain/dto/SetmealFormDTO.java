@@ -10,6 +10,17 @@ import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * 新增/修改套餐dto
+ * @param id
+ * @param image
+ * @param name
+ * @param price
+ * @param setmealDishes
+ * @param status
+ * @param categoryId
+ * @param description
+ */
 @Schema(description = "新增/修改套餐dto")
 public record SetmealFormDTO(
         @Schema(description = "套餐id")

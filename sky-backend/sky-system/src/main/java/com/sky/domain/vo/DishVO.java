@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -14,7 +16,11 @@ import java.util.List;
 @Data //@Data注解可以自动生成Getter、Setter、equals、hashCode和toString方法，相当于同时使用了@Getter、@Setter、@EqualsAndHashCode和@ToString注解。
 @AllArgsConstructor
 @NoArgsConstructor
-public class DishVO {
+public class DishVO implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     @Schema(description = "菜品id")
     private Long id;
 
