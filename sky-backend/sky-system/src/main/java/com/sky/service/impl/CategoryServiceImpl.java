@@ -111,10 +111,10 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category>
         Integer type = categoryPageQueryDTO.type();
         //
         PageHelper.startPage(page, pageSize);
-        List<Category> categories = categoryMapper
-                .selectList(Wrappers.lambdaQuery(Category.class)
-                        .like(name!=null, Category::getName, name)
-                        .eq(type!=null, Category::getType, type));
+        List<Category> categories = categoryMapper.selectList(Wrappers.lambdaQuery(Category.class)
+                .like(name!=null, Category::getName, name)
+                .eq(type!=null, Category::getType, type)
+                .orderByAsc(Category::getSort));
         return new PageInfo<>(categories);
     }
 }

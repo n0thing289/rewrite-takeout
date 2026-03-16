@@ -34,4 +34,14 @@ public class UserController {
         UserLoginVO vo = userServiceImpl.login(map.get("code"));
         return Result.success(vo);
     }
+
+    /**
+     * 退出
+     * @return
+     */
+    @PostMapping("/logout")
+    @Operation(summary = "退出")
+    public Result<?> logout(){
+        return Result.success();
+    }
 }

@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.domain.dto.ShoppingCartFormDTO;
 import com.sky.domain.entity.ShoppingCart;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -10,4 +11,15 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface ShoppingCartService extends IService<ShoppingCart> {
 
+    /**
+     * 添加购物车
+     * @param dto
+     */
+    void add(ShoppingCartFormDTO dto);
+
+    /**
+     * 删除购物车中一个商品
+     * @param dto
+     */
+    void deleteOne(ShoppingCartFormDTO dto);
 }

@@ -34,7 +34,6 @@ public class SetmealController {
     @Operation(summary = "根据分类id查询套餐")
     @Cacheable(cacheNames = "setmeals", key = "'category:'+#categoryId+':setmeal'")
     public Result<?> list(@RequestParam Long categoryId) {
-        log.info("根据分类id查询套餐: categoryId={}", categoryId);
         List<Setmeal> setmealList = setmealServiceImpl.list(Wrappers.lambdaQuery(Setmeal.class)
                 .eq(Setmeal::getCategoryId, categoryId));
         return Result.success(setmealList);
@@ -50,7 +49,6 @@ public class SetmealController {
     @Operation(summary = "根据套餐id查询包含的菜品")
     @Cacheable(cacheNames = "dishes", key = "'setmeal:'+#id+':dish'")
     public Result<?> getDishesBySetmealId(@PathVariable Long id) {
-        log.info("根据套餐id查询包含的菜品: id={}", id);
         List<UserDishVO> dishList = setmealServiceImpl.getDishesBySetmealId(id);
         return Result.success(dishList);
     }

@@ -64,7 +64,7 @@ public class CacheConfig {
      * @param redisConnectionFactory
      * @return
      */
-//    @Bean()
+//    @Bean("redisCacheManager")
     public RedisCacheManager redisCacheManager2(RedisConnectionFactory redisConnectionFactory){
         StringRedisSerializer keySerializer = new StringRedisSerializer();
         JdkSerializationRedisSerializer valueSerializer = new JdkSerializationRedisSerializer(this.getClass().getClassLoader());

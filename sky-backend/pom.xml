@@ -45,6 +45,8 @@
         <!--common-->
         <commons-lang.version>2.6</commons-lang.version>
         <poi>3.16</poi>
+        <!-- GraalVM 原生插件版本（适配 25 版本） -->
+        <graalvm.native-buildtools.version>0.10.2</graalvm.native-buildtools.version>
         <!-- my code end-->
     </properties>
 
@@ -145,6 +147,6 @@
     </dependencyManagement>
 
     <dependencies>
-
     </dependencies>
+
 </project>
