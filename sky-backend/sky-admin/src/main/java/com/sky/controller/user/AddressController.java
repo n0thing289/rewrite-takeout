@@ -37,7 +37,6 @@ public class AddressController {
     @PostMapping
     @Operation(summary = "新增地址")
     public Result<?> addAddressBook(@RequestBody AddressBookFormDTO dto) {
-        log.info("新增地址: {}", dto);
         addressBookServiceImpl.addOrPutAddressBook(dto);
         return Result.success();
     }
@@ -50,7 +49,6 @@ public class AddressController {
     @GetMapping("/list")
     @Operation(summary = "查询当前登录用户的所有地址信息")
     public Result<?> getAllAddressByCurrUser() {
-        log.info("查询当前登录用户的所有地址信息: current user={}", BaseContext.getCurrentId());
         List<AddressBook> addressBookList = addressBookServiceImpl.list(Wrappers.lambdaQuery(AddressBook.class)
                 .eq(AddressBook::getUserId, BaseContext.getCurrentId()));
         return Result.success(addressBookList);
@@ -64,7 +62,6 @@ public class AddressController {
     @GetMapping("/default")
     @Operation(description = "查询默认地址")
     public Result<?> getDefaultAddress() {
-        log.info("查询默认地址: current user={}", BaseContext.getCurrentId());
         AddressBook defaultAddressBook = addressBookServiceImpl.getOne(Wrappers.lambdaQuery(AddressBook.class)
                 .eq(AddressBook::getUserId, BaseContext.getCurrentId())
                 .eq(AddressBook::getIsDefault, 1));//默认地址
@@ -80,7 +77,6 @@ public class AddressController {
     @PutMapping
     @Operation(summary = "根据id修改地址")
     public Result<?> updateAddress(@RequestBody @Validated(UpdateAddressGroup.class) AddressBookFormDTO dto) {
-        log.info("根据id修改地址: {}", dto);
         AddressBook addressBook = new AddressBook();
         BeanUtils.copyProperties(dto, addressBook);
         addressBook.setUserId(BaseContext.getCurrentId());
@@ -94,10 +90,9 @@ public class AddressController {
      * @param id
      * @return
      */
-    @DeleteMapping
+    @DeleteMapping("/")
     @Operation(summary = "根据id删除地址")
     public Result<?> deleteAddress(@RequestParam Long id) {
-        log.info("根据id删除地址: id={}", id);
         addressBookServiceImpl.removeById(id);
         return Result.success();
     }
@@ -111,7 +106,6 @@ public class AddressController {
     @GetMapping("/{id}")
     @Operation(summary = "根据id查询地址")
     public Result<?> getAddressById(@PathVariable Long id) {
-        log.info("根据id查询地址: id={}", id);
         AddressBook addressBook = addressBookServiceImpl.getById(id);
         return Result.success(addressBook);
     }
@@ -125,7 +119,6 @@ public class AddressController {
     @PutMapping("/default")
     @Operation(summary = "设置默认地址")
     public Result<?> setDefaultAddress(@RequestBody DefaultAddressDTO dto) {
-        log.info("设置默认地址: id={}", dto.id());
         addressBookServiceImpl.update(Wrappers.lambdaUpdate(AddressBook.class)
                 .set(AddressBook::getIsDefault,0)
                 .eq(AddressBook::getUserId, BaseContext.getCurrentId()));
