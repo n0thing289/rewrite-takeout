@@ -4,6 +4,7 @@ import com.github.pagehelper.PageInfo;
 import com.sky.constant.MessageConstant;
 import com.sky.domain.dto.HistoryOrdersPageQueryDTO;
 import com.sky.domain.dto.OrderCancelDTO;
+import com.sky.domain.dto.OrderPaymentDTO;
 import com.sky.domain.dto.OrderSubmitDTO;
 import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.OrderPaymentVO;
@@ -38,7 +39,7 @@ public class OrderController {
     @GetMapping("/reminder/{id}")
     @Operation(summary = "催单")
     public Result<?> reminder(@PathVariable Long id) {
-        log.info("催单: 订单id={}", id);
+        ordersServiceImpl.reminder(id);
         //TODO 催单这里，我code要特殊，data应该也是传一个订单id这样前端才知道催哪个单，而且这是从用户端发过来的请求，要返回给工作台！！ws技术！
         return new Result<>(100, null, id);
     }
@@ -101,7 +102,7 @@ public class OrderController {
      * @return
      */
     @PostMapping("/submit")
-    @Operation(description = "用户下单")
+    @Operation(summary = "用户下单")
     public Result<?> submit(@RequestBody OrderSubmitDTO dto) {
         OrderSubmitVO orderSubmitVO = ordersServiceImpl.submit(dto);
         return Result.success(orderSubmitVO);
@@ -112,9 +113,9 @@ public class OrderController {
      * @return
      */
     @PutMapping("/payment")
-    @Operation(description = "订单支付")
-    public Result<?> payment(@RequestBody String orderNumber, @RequestBody Integer paymethod){
-        OrderPaymentVO vo = ordersServiceImpl.payment(orderNumber, paymethod);
+    @Operation(summary = "订单支付")
+    public Result<?> payment(@RequestBody OrderPaymentDTO dto){//TODO 支付
+        OrderPaymentVO vo = ordersServiceImpl.payment(dto);
         return Result.success(vo);
     }
 }

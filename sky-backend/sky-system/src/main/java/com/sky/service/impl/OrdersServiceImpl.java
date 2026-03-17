@@ -1,5 +1,6 @@
 package com.sky.service.impl;
 
+import com.alibaba.fastjson2.JSON;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
@@ -22,6 +23,7 @@ import com.sky.service.AddressBookService;
 import com.sky.service.OrdersService;
 import com.sky.service.ShoppingCartService;
 import com.sky.service.UserService;
+import com.sky.websocket.WebSocketServer;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -63,6 +65,8 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
     @Resource
     private UserMapper userMapper;
 
+    @Resource
+    private WebSocketServer webSocketServer;
     /**
      * 接单
      *
@@ -321,14 +325,39 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
     /**
      * 订单支付
      *
-     * @param orderNumber
-     * @param paymethod
      * @return
      */
     @Override
-    public OrderPaymentVO payment(String orderNumber, Integer paymethod) {
+    public OrderPaymentVO payment(OrderPaymentDTO dto) {
 
         return null;
+    }
+
+    /**
+     * 客户催单
+     *
+     * @param id
+     */
+    @Override
+    public void reminder(Long id) {
+        Orders orders = ordersMapper.selectById(id);
+        if(orders== null){
+            throw new BaseException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        Map<String, Object> map = Map.of("type", 2,
+                "orderId", id,
+                "content", "订单号: " + orders.getNumber());
+        //向浏览器推送消息
+        webSocketServer.sendToAllClient(JSON.toJSONString(map));
+    }
+
+    public void paySuccess(Orders orders, String outTradeNo){
+        ////TODO 来单提醒
+        Map<String, Object> map = new HashMap<>();
+        map.put("type",1);//1表示来单提醒， 2表示客户催单
+        map.put("orderId",orders.getId());
+        map.put("content", "订单号: "+ outTradeNo);
+
     }
 
     /**

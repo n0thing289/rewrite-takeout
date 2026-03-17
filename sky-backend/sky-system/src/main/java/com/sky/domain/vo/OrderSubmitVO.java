@@ -9,6 +9,9 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * 用户下单vo
+ */
 @Schema(description = "用户下单vo")
 @Data
 @AllArgsConstructor

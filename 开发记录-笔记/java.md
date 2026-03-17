@@ -529,7 +529,7 @@ pagehelper，和mybatisplus 存在依赖冲突，将共同的但是版本不一�
 
 - 对于自动递增的字段，在插入前最好设置为空，让mp自己去设置值
 
-
+- Service 调 Service，Mapper 只给本模块 Service 调
 
 ## ubuntu
 

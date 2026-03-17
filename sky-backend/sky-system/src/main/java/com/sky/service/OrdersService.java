@@ -87,5 +87,11 @@ public interface OrdersService extends IService<Orders> {
      * @param paymethod
      * @return
      */
-    OrderPaymentVO payment(String orderNumber, Integer paymethod);
+    OrderPaymentVO payment(OrderPaymentDTO dto);
+
+    /**
+     * 客户催单
+     * @param id
+     */
+    void reminder(Long id);
 }
