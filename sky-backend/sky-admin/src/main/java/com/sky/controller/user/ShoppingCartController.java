@@ -1,7 +1,5 @@
 package com.sky.controller.user;
 
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.sky.context.BaseContext;
 import com.sky.domain.dto.ShoppingCartFormDTO;
 import com.sky.domain.entity.ShoppingCart;
 import com.sky.result.Result;
@@ -42,8 +40,7 @@ public class ShoppingCartController {
     @GetMapping("/list")
     @Operation(summary = "查看购物车")
     public Result<?> list(){
-        List<ShoppingCart> shoppingCartList = shoppingCartServiceImpl.list(Wrappers.lambdaQuery(ShoppingCart.class)
-                .eq(ShoppingCart::getUserId, BaseContext.getCurrentId()));
+        List<ShoppingCart> shoppingCartList = shoppingCartServiceImpl.listByCurrentUserId();
         return Result.success(shoppingCartList);
     }
 
@@ -63,10 +60,7 @@ public class ShoppingCartController {
     @DeleteMapping("/clean")
     @Operation(summary = "清空购物车")
     public Result<?> cleanAll(){
-        Long userId = BaseContext.getCurrentId();
-        //删除当前用户的所有购物车记录
-        shoppingCartServiceImpl.remove(Wrappers.lambdaQuery(ShoppingCart.class)
-                .eq(ShoppingCart::getUserId, userId));
+        shoppingCartServiceImpl.cleanByCurrentUserId();
         return Result.success();
     }
 }

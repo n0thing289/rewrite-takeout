@@ -8,22 +8,24 @@ import com.github.pagehelper.PageInfo;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
 import com.sky.domain.dto.*;
-import com.sky.domain.entity.AddressBook;
-import com.sky.domain.entity.OrderDetail;
-import com.sky.domain.entity.Orders;
-import com.sky.domain.entity.User;
+import com.sky.domain.entity.*;
 import com.sky.domain.vo.BasePageQueryVO;
 import com.sky.domain.vo.OrderPaymentVO;
 import com.sky.domain.vo.OrderSubmitVO;
 import com.sky.domain.vo.OrderVO;
+import com.sky.exception.BaseException;
 import com.sky.mapper.AddressBookMapper;
 import com.sky.mapper.OrderDetailMapper;
 import com.sky.mapper.OrdersMapper;
 import com.sky.mapper.UserMapper;
+import com.sky.service.AddressBookService;
 import com.sky.service.OrdersService;
+import com.sky.service.ShoppingCartService;
+import com.sky.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
@@ -39,6 +41,15 @@ import java.util.stream.Collectors;
 @Service
 public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         implements OrdersService {
+
+    @Resource
+    private ShoppingCartService shoppingCartService;
+
+    @Resource
+    private AddressBookService addressBookService;
+
+    @Resource
+    private UserService userService;
 
     @Resource
     private OrdersMapper ordersMapper;
@@ -272,37 +283,39 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
      * @return
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public OrderSubmitVO submit(OrderSubmitDTO dto) {
-        Orders orders = new Orders();
-        //复制一遍
-        BeanUtils.copyProperties(dto, orders);
-        //根据地址蒲id 查询地址
-        AddressBook addressBook = addressBookMapper.selectById(dto.addressBookId());
-        if (ObjectUtils.isEmpty(addressBook)) {
-            throw new RuntimeException(MessageConstant.ADDRESS_BOOK_IS_NULL);
+        //获取当前用户购物车数据
+        List<ShoppingCart> shoppingCartList = shoppingCartService.listByCurrentUserId();
+        if (ObjectUtils.isEmpty(shoppingCartList)) {
+            throw new BaseException(MessageConstant.SHOPPING_CART_IS_NULL);
         }
-        String address = addressBook.getProvinceName() + addressBook.getCityName() + addressBook.getDistrictName() + addressBook.getDetail();
+        //根据地址蒲id 查询地址
+        AddressBook addressBook = addressBookService.getById(dto.addressBookId());
+        if (ObjectUtils.isEmpty(addressBook)) {
+            throw new BaseException(MessageConstant.ADDRESS_BOOK_IS_NULL);
+        }
         //根据用户id查询用户名
-        User user = userMapper.selectById(BaseContext.getCurrentId());
-        //补充orders
-        orders.setNumber(String.valueOf(System.currentTimeMillis()));//设置订单号
-        orders.setStatus(Orders.Status.TO_BE_CONFIRMED);//设置下单时的状态
-        orders.setUserId(BaseContext.getCurrentId());//给用户端的token同样有id负载，所以这样拿就行了
-        orders.setOrderTime(LocalDateTime.now());//设置下单时间
-        orders.setPayStatus(Orders.PayStatus.NOPAY);//设置支付状态
-        orders.setPhone(addressBook.getPhone());
-        orders.setAddress(address);
-        orders.setUserName(user.getName());
-        orders.setConsignee(addressBook.getConsignee());
-        //插入到数据库中
-        int orderId = ordersMapper.insert(orders);
+        User user = userService.getById(BaseContext.getCurrentId());
+        if (ObjectUtils.isEmpty(user)) {
+            throw new BaseException(MessageConstant.ACCOUNT_NOT_FOUND);
+        }
+        //1.插入到orders表中
+        Orders orders = getOrdersByFilled(addressBook, user, dto);
+        ordersMapper.insert(orders);
+        //2.插入到order_detail表中
+        //  根据购物车数据和orders的id生成订单明细
+        List<OrderDetail> orderDetailList = getOrderDetailListByShoppingCartListAndOrderId(shoppingCartList, orders.getId());
+        orderDetailMapper.insert(orderDetailList);
+        //3.清空当前用户的购物车
+        shoppingCartService.cleanByCurrentUserId();
         //vo
-        OrderSubmitVO vo = new OrderSubmitVO();
-        vo.setId((long) orderId);
-        vo.setOrderAmount(orders.getAmount());
-        vo.setOrderNumber(orders.getNumber());
-        vo.setOrderTime(orders.getOrderTime());
-        return vo;
+        return OrderSubmitVO.builder()
+                .id(orders.getId())
+                .orderAmount(orders.getAmount())
+                .orderNumber(orders.getNumber())
+                .orderTime(orders.getOrderTime())
+                .build();
     }
 
     /**
@@ -337,6 +350,47 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         }
         //返回
         return orderDishes.toString();
+    }
+
+    /**
+     * 根据参数填充到一个新的orders对象并返回
+     *
+     * @param addressBook
+     * @param user
+     * @param dto
+     * @return
+     */
+    private Orders getOrdersByFilled(AddressBook addressBook, User user, OrderSubmitDTO dto) {
+        Orders orders = new Orders();
+        BeanUtils.copyProperties(dto, orders);
+        String address = addressBook.getProvinceName() + addressBook.getCityName() + addressBook.getDistrictName() + addressBook.getDetail();
+        //补充orders
+        orders.setNumber(String.valueOf(System.currentTimeMillis()));//设置订单号
+        orders.setStatus(Orders.Status.TO_BE_CONFIRMED);//设置下单时的状态
+        orders.setUserId(BaseContext.getCurrentId());//给用户端的token同样有id负载，所以这样拿就行了
+        orders.setOrderTime(LocalDateTime.now());//设置下单时间
+        orders.setPayStatus(Orders.PayStatus.NOPAY);//设置支付状态
+        orders.setPhone(addressBook.getPhone());
+        orders.setAddress(address);
+        orders.setUserName(user.getName());
+        orders.setConsignee(addressBook.getConsignee());
+        return orders;
+    }
+
+    /**
+     * 根据购物车数据和orders的id生成订单明细
+     * @param shoppingCartList
+     * @return
+     */
+    private List<OrderDetail> getOrderDetailListByShoppingCartListAndOrderId(List<ShoppingCart> shoppingCartList, Long orderId) {
+        ArrayList<OrderDetail> orderDetails = new ArrayList<>();
+        shoppingCartList.forEach(shoppingCart -> {
+            OrderDetail detail = new OrderDetail();
+            BeanUtils.copyProperties(shoppingCart, detail, "id", "userId", "createTime");
+            detail.setOrderId(orderId);//关联orders表
+            orderDetails.add(detail);
+        });
+        return orderDetails;
     }
 }
 

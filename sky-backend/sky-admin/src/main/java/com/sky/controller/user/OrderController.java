@@ -103,7 +103,6 @@ public class OrderController {
     @PostMapping("/submit")
     @Operation(description = "用户下单")
     public Result<?> submit(@RequestBody OrderSubmitDTO dto) {
-        log.info("用户下单: {}", dto);
         OrderSubmitVO orderSubmitVO = ordersServiceImpl.submit(dto);
         return Result.success(orderSubmitVO);
     }

@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * @author 28927
@@ -122,6 +123,27 @@ public class ShoppingCartServiceImpl extends ServiceImpl<ShoppingCartMapper, Sho
             shoppingCartMapper.updateById(cartOfDB);
         }
 
+    }
+
+    /**
+     * 清空当前用户的购物车
+     */
+    @Override
+    public void cleanByCurrentUserId() {
+        //删除当前用户的所有购物车记录
+        shoppingCartMapper.delete(Wrappers.lambdaQuery(ShoppingCart.class)
+                .eq(ShoppingCart::getUserId, BaseContext.getCurrentId()));
+    }
+
+    /**
+     * 查看当前用户的购物车数据
+     *
+     * @return
+     */
+    @Override
+    public List<ShoppingCart> listByCurrentUserId() {
+        return shoppingCartMapper.selectList(Wrappers.lambdaQuery(ShoppingCart.class)
+                .eq(ShoppingCart::getUserId, BaseContext.getCurrentId()));
     }
 
     /**

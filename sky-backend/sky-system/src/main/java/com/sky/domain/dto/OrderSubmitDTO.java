@@ -5,6 +5,18 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ *
+ * @param addressBookId
+ * @param amount
+ * @param deliveryStatus
+ * @param estimatedDeliveryTime
+ * @param packAmount
+ * @param payMethod
+ * @param remark
+ * @param tablewareNumber
+ * @param tablewareStatus
+ */
 @Schema(description = "用户下单dto")
 public record OrderSubmitDTO(
         @Schema(description = "地址簿id")
