@@ -35,4 +35,10 @@ public class ShopController {
         }
         return Result.success(status);
     }
+
+    @GetMapping("/getMerchantInfo")
+    @Operation(summary = "")
+    public Result<?> getMerchantInfo(){
+        return Result.success("TODO");
+    }
 }

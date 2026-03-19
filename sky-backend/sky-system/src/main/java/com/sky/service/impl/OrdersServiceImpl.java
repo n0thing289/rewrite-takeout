@@ -213,7 +213,8 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
                 .eq(haveNumber, Orders::getNumber, dto.number())
                 .eq(havePhone, Orders::getPhone, dto.phone())
                 .eq(haveStatus, Orders::getStatus, dto.status())
-                .between(haveBeginTime && haveEndTime, Orders::getOrderTime, dto.beginTime(), dto.endTime()));
+                .between(haveBeginTime && haveEndTime, Orders::getOrderTime, dto.beginTime(), dto.endTime())
+                .orderByDesc(Orders::getOrderTime));
         if (ObjectUtils.isEmpty(orders)) {
             return new BasePageQueryVO<>(0L, Collections.emptyList());
         }
@@ -329,7 +330,10 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
      */
     @Override
     public OrderPaymentVO payment(OrderPaymentDTO dto) {
+        //调用微信支付接口
 
+        //修改订单支付结果
+        paySuccess(dto.orderNumber());
         return null;
     }
 
@@ -351,13 +355,24 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         webSocketServer.sendToAllClient(JSON.toJSONString(map));
     }
 
-    public void paySuccess(Orders orders, String outTradeNo){
+    /**
+     * 支付成功修改订单状态
+     */
+    private void paySuccess(String orderNumber){
+        Orders orders = ordersMapper.selectOne(Wrappers.lambdaQuery(Orders.class)
+                .eq(Orders::getUserId, BaseContext.getCurrentId())
+                .eq(Orders::getNumber, orderNumber));
+        //修改订单状态
+        orders.setStatus(Orders.Status.TO_BE_CONFIRMED);
+        orders.setPayStatus(Orders.PayStatus.PAID);
+        orders.setCheckoutTime(LocalDateTime.now());
+        ordersMapper.updateById(orders);
         ////TODO 来单提醒
         Map<String, Object> map = new HashMap<>();
         map.put("type",1);//1表示来单提醒， 2表示客户催单
         map.put("orderId",orders.getId());
-        map.put("content", "订单号: "+ outTradeNo);
-
+        map.put("content", "订单号: "+ orders.getNumber());
+        webSocketServer.sendToAllClient(JSON.toJSONString(map));
     }
 
     /**
@@ -365,7 +380,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
      *
      * @return 订单包含的菜品，以字符串形式展示
      */
-    public static String getOrderDishes(Long id, List<OrderDetail> orderDetails) {
+    private static String getOrderDishes(Long id, List<OrderDetail> orderDetails) {
         //转换
         List<String> names = orderDetails.stream()
                 .filter(orderDetail -> orderDetail.getOrderId().equals(id))

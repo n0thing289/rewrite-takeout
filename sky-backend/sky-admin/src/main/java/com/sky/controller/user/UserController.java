@@ -1,5 +1,7 @@
 package com.sky.controller.user;
 
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.sky.domain.vo.UserLoginVO;
 import com.sky.result.Result;
 import com.sky.service.UserService;
@@ -25,23 +27,32 @@ public class UserController {
 
     /**
      * c端用户登录，参数为code 微信授权码
+     *
      * @param map
      * @return
      */
     @PostMapping("/login")
     @Operation(summary = "c端用户登陆")
-    public Result<?> login(@RequestBody Map<String,String> map){
+    public Result<?> login(@RequestBody Map<String, String> map) {
         UserLoginVO vo = userServiceImpl.login(map.get("code"));
-        return Result.success(vo);
+        Map<String, Object> hashMap = Map.of(
+                "deliveryFee", 6,
+                "shopName", "小店",
+                "shopId", "999",
+                "shopAddress", "广东省佛山市高明区荷城街道江湾广场沙县小吃");
+        JSONObject json = (JSONObject) JSON.toJSON(vo);
+        json.putAll(hashMap);
+        return Result.success(null, json);
     }
 
     /**
      * 退出
+     *
      * @return
      */
     @PostMapping("/logout")
     @Operation(summary = "退出")
-    public Result<?> logout(){
+    public Result<?> logout() {
         return Result.success();
     }
 }
