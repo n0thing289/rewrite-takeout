@@ -348,7 +348,9 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         if(orders== null){
             throw new BaseException(MessageConstant.ORDER_NOT_FOUND);
         }
-        Map<String, Object> map = Map.of("type", 2,
+        //用户催单
+        Map<String, Object> map = Map.of(
+                "type", 2,
                 "orderId", id,
                 "content", "订单号: " + orders.getNumber());
         //向浏览器推送消息
@@ -367,7 +369,7 @@ public class OrdersServiceImpl extends ServiceImpl<OrdersMapper, Orders>
         orders.setPayStatus(Orders.PayStatus.PAID);
         orders.setCheckoutTime(LocalDateTime.now());
         ordersMapper.updateById(orders);
-        ////TODO 来单提醒
+        //来单提醒
         Map<String, Object> map = new HashMap<>();
         map.put("type",1);//1表示来单提醒， 2表示客户催单
         map.put("orderId",orders.getId());

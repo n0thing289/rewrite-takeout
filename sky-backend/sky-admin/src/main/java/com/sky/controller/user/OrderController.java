@@ -40,8 +40,7 @@ public class OrderController {
     @Operation(summary = "催单")
     public Result<?> reminder(@PathVariable Long id) {
         ordersServiceImpl.reminder(id);
-        //TODO 催单这里，我code要特殊，data应该也是传一个订单id这样前端才知道催哪个单，而且这是从用户端发过来的请求，要返回给工作台！！ws技术！
-        return new Result<>(100, null, id);
+        return Result.success();
     }
 
     @PostMapping("/repetition/{id}")
