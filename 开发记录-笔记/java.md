@@ -1,6 +1,7 @@
-## 初始化项目
+## 技术点
 
-- 依赖
+- springboot（Spring+SpringMvc+Mybatis）、Mybatisplus、Redis
+- 
 - spring系列的，直接导入spring-boot-starter-parent 这个夫项目（依赖和插件版本都写好了继承就可以）
 - `mybatisplus` `mybatisplus-test` `java-jwt` `knife4j` `hutool`
 - mvc+数据库
