@@ -193,9 +193,9 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
     @Override
     public OrderOverViewVO overviewOrders() {
         //查询orders
-        LocalDateTime now = LocalDateTime.now();
-        LocalDateTime start = now.withHour(0).withMinute(0).withSecond(0);
-        LocalDateTime end = now.withHour(23).withMinute(59).withSecond(59);
+        LocalDate now = LocalDate.now();
+        LocalDateTime start = LocalDateTime.of(now, LocalTime.MIN);
+        LocalDateTime end = LocalDateTime.of(now, LocalTime.MAX);
         List<Orders> ordersList = ordersMapper.selectList(Wrappers.lambdaQuery(Orders.class)
                 .select(Orders::getId, Orders::getStatus)
                 .between(Orders::getOrderTime, start, end));

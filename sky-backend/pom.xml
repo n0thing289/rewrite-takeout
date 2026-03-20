@@ -49,6 +49,8 @@
         <graalvm.native-buildtools.version>0.10.2</graalvm.native-buildtools.version>
         <!--fastjson-->
         <fastjson>2.0.61</fastjson>
+        <!--sa token-->
+        <satoken>1.45.0</satoken>
         <!-- my code end-->
     </properties>
 
@@ -65,6 +67,12 @@
             <!--                <artifactId>commons-lang</artifactId>-->
             <!--                <version>${commons-lang.version}</version>-->
             <!--            </dependency>-->
+            <!-- Sa-Token 权限认证，在线文档：https://sa-token.cc -->
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-spring-boot3-starter</artifactId>
+                <version>${satoken}</version>
+            </dependency>
             <dependency>
                 <groupId>com.alibaba.fastjson2</groupId>
                 <artifactId>fastjson2</artifactId>
@@ -154,11 +162,13 @@
     </dependencyManagement>
 
     <dependencies>
-<!--        <dependency>-->
-<!--            <groupId>com.alibaba.fastjson2</groupId>-->
-<!--            <artifactId>fastjson2</artifactId>-->
-<!--            <version>2.0.61</version>-->
-<!--        </dependency>-->
+        <!--        <dependency>-->
+        <!--            <groupId>com.alibaba.fastjson2</groupId>-->
+        <!--            <artifactId>fastjson2</artifactId>-->
+        <!--            <version>2.0.61</version>-->
+        <!--        </dependency>-->
+
+
 
     </dependencies>
 

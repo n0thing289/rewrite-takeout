@@ -1,31 +1,79 @@
+server:
+  port: ${server.port}
 spring:
   application:
     name: SkyApplication
   profiles:
     active: dev
-
+# mysql链接
   datasource:
     username: ${sky.datasource.username}
     password: ${sky.datasource.password}
     url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
     driver-class-name: ${sky.datasource.driver-class-name}
-#    hikari:
-
+# redis
   data:
     redis:
       host: ${sky.redis.host}
       port: ${sky.redis.port}
       password: ${sky.redis.password}
       database: ${sky.redis.database}
-
-
+#  文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+# mybatisplus
 mybatis-plus:
   configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl #Slf4j和Stdout比较常用
     map-underscore-to-camel-case: true
   mapper-locations: classpath*:/com/sky/mapper/*.xml
   type-aliases-package: com.sky.domain.entity
-
+# 日志配置
+logging:
+  level:
+    root: info
+    #    打印具体的sql
+    com:
+      baomidou:
+        mybatisplus: debug
+      sky:
+        mapper: debug
+      github:
+        pagehelper: debug
+      #        不展示hikari数据库初始化以及断开链接的日志行
+      zaxxer:
+        hikari: warn
+    #        不展示 Tomcat 触发 DispatcherServlet 初始化（tomcat检测第一个请求初始化) 日志行
+    org:
+      apache:
+        catalina:
+          core:
+            ContainerBase: warn
+      #   不展示 spring初始化 DispatcherServlet的日志行
+      springframework:
+        web:
+          servlet:
+            DispatcherServlet: warn
+# pagehelper
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  #  support-methods-arguments: true
+  #  params: count=countsql
+  banner-enabled: true
+  page-size-zero: true
+# 监控
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always # 显示健康检查详细信息
 
 sky:
 #  jwt配置
