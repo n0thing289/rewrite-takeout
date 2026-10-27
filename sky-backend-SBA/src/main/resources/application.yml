@@ -1,5 +1,0 @@
-server:
-  port: 8081 # SBA服务端端口（默认即可）
-spring:
-  application:
-    name: spring-boot-admin-server

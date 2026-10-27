@@ -10,7 +10,7 @@ spring:
     username: ${sky.datasource.username}
     password: ${sky.datasource.password}
     url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
-    driver-class-name: ${sky.datasource.driver-class-name}
+    driver-class-name: com.mysql.cj.jdbc.Driver
 # redis
   data:
     redis:
@@ -65,6 +65,31 @@ pagehelper:
   #  params: count=countsql
   banner-enabled: true
   page-size-zero: true
+#  knife4j
+knife4j: # knife4j的增强配置，不需要增强可以不配
+  enable: true    # 开启knife4j,无需添加@EnableKnife4j注解
+  setting:
+    language: zh_cn   #中文
+    swagger-model-name: 实体列表   #默认为: Swagger Models
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: '管理端'
+      paths-to-match:
+        - '/admin/**'
+      packages-to-scan:
+        - com.sky.controller.admin
+    - group: '用户端'
+      paths-to-match:
+        - '/user/**'
+      packages-to-scan:
+        - com.sky.controller.user
+
 # 监控
 management:
   endpoints:

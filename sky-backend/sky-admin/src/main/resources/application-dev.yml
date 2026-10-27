@@ -1,3 +1,5 @@
+server:
+  port: 8080
 sky:
   # mysql配置
   datasource:
@@ -6,7 +8,6 @@ sky:
     host: localhost
     port: 3306
     database: sky_take_out
-    driver-class-name: com.mysql.cj.jdbc.Driver
   # redis配置
   redis:
     host: 127.0.0.1
@@ -22,38 +23,6 @@ sky:
     userSecretKey: YOUR_JWT_SECRET
     userTtl: 2592000000
     userTokenName: authentication
-
-knife4j: # knife4j的增强配置，不需要增强可以不配
-  enable: true    # 开启knife4j,无需添加@EnableKnife4j注解
-  setting:
-    language: zh_cn   #中文
-    swagger-model-name: 实体列表   #默认为: Swagger Models
-springdoc:
-  swagger-ui:
-    path: /swagger-ui.html
-    tags-sorter: alpha
-    operations-sorter: alpha
-  api-docs:
-    path: /v3/api-docs
-  group-configs:
-    - group: '管理端'
-      paths-to-match:
-        - '/admin/**'
-      packages-to-scan:
-        - com.sky.controller.admin
-    - group: '用户端'
-      paths-to-match:
-        - '/user/**'
-      packages-to-scan:
-        - com.sky.controller.user
-
 spring:
   main:
     lazy-initialization: true
-
-server:
-  port: 8080
-# 自定义开关：控制SQL拦截回滚（true=开启，false=关闭）
-dev:
-  sql:
-    rollback: false

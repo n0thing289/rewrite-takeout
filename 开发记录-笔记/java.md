@@ -1,3 +1,9 @@
+>TODO:
+>
+>1. 短信验证码+登陆续期
+>
+>2. c端限流+管理端接口限流防刷
+
 ## 技术点
 
 - springboot（Spring+SpringMvc+Mybatis）、Mybatisplus、Redis
@@ -7,42 +13,6 @@
 - mvc+数据库
 - 热部署
 - jwt
-
-
-
-## 遇到的新api
-
-- springboot
-  - 的ObjectUtils  isEmpty()挺好用的拿来判断字符串有没有内容
-  - 的DigestUtil
-  - BeanUtils.copyProperties （貌似record的也可以复制到class的bean对象）
-  - 
-- apache 的common包
-  - StringUtils.join(dateList, ",");  将list转换为字符串，中间用分隔符分隔开
-
-- java stream
-
-  - 组装数据时的几个新用法
-
-    - ```java
-      Map<Long, Orders> ordersMap = ordersList.stream().collect(Collectors.toMap(Orders::getId, orders -> orders));
-      ```
-
-    - ```java
-      Map<Long, List<OrderDetail>> orderDetailListByGrouping = orderDetailList.stream().collect(Collectors.groupingBy(OrderDetail::getOrderId));
-      ```
-
-    - ```java
-      Collections.emptyList()
-      CollectionUtils.isEmpty(ordersList)
-      ```
-
-
-- Duration
-
-  - Duration.ofHours(12) 表示现在的时间加上12小时的时间，结合duration对象.toMillis()可以很方便得到12小时后的毫秒
-
-    等价于`System.currentMillis() + 12h的毫秒` 
 
 
 
@@ -299,7 +269,7 @@ private Long id;
    ```
    @TableField(fill = FieldFill.UPDATE)
    @TableField(fill = FieldFill.INSERT)
-   @TableField(fill = FieldFill.INSERT_UPDATE)
+   @TableField(fill = FieldFill.INSERT_UPDATE)//
    ```
 
 2. 新建一个类, 实现`MetaObjectHandler`这个接口, 并且将这个类作为bean注入到spring容器中
@@ -320,6 +290,11 @@ private Long id;
        }
    }
    ```
+
+### 注意事项
+
+- 在 `update(T entity, Wrapper<T> updateWrapper)` 时，`entity` 不能为空，否则自动填充失效。
+- 在 `update(Wrapper<T> updateWrapper)` 时不会自动填充，需要手动赋值字段条件。
 
 
 
