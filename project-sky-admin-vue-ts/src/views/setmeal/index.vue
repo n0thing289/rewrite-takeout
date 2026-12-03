@@ -4,22 +4,23 @@
       <div class="tableBar">
         <label style="margin-right: 5px;">套餐名称: </label>
         <el-input v-model="name" placeholder="请输入套餐名称" style="width: 15%;" clearable></el-input>
-        <label style="margin-right: 5px;">套餐分类: </label>
+        <label style="margin-right: 5px;  margin-left: 20px">套餐分类: </label>
         <el-select v-model="categoryId" placeholder="请选择套餐分类" style="width: 15%;" clearable>
           <el-option v-for="item in categoryOptions" :key="item.id" :label="item.name" :value="item.id"></el-option>
         </el-select>
-        <label style="margin-right: 5px;">售卖状态: </label>
+        <label style="margin-right: 5px;  margin-left: 20px">售卖状态: </label>
         <el-select v-model="status" placeholder="请选择" style="width: 15%;" clearable>
           <el-option v-for="item in saleStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
-        <el-button type="primary" style="margin-left: 15px;" @click="pageQuery()">搜索</el-button>
+        <el-button class="normal-btn" style="margin-left: 15px;" @click="pageQuery()">搜索</el-button>
         <div style="float: right;">
-          <el-button type="danger" @click="deleteHandle('批量', null)">批量删除</el-button>
-          <el-button type="info" @click="handleAddEmp()"> + 新建套餐</el-button>
+          <el-button type="text"
+                     class="delBut non" @click="deleteHandle('批量', null)">批量删除</el-button>
+          <el-button type="primary" style="margin-left: 30px" @click="handleAddEmp()"> + 新建套餐</el-button>
         </div>
       </div>
-      <el-table :data="records" border stripe @selection-change="handleSelectionChange">
-        <el-table-column type="selection"></el-table-column>
+      <el-table :data="records" stripe @selection-change="handleSelectionChange">
+        <el-table-column type="selection" align="left" style="padding-left: 0px;"></el-table-column>
         <el-table-column prop="name" label="套餐名称"></el-table-column>
         <el-table-column prop="image" label="套餐图片">
           <template slot-scope="scope">
@@ -36,13 +37,26 @@
           </template>
         </el-table-column>
         <el-table-column prop="updateTime" label="最后操作时间"></el-table-column>
-        <el-table-column label="操作">
+        <el-table-column label="操作" align="center" width="250">
           <template slot-scope="scope">
-            <el-button size="mini" type="primary" @click="handleEditEmp(scope.row)">修改</el-button>
-            <el-button size="mini" type="danger" @click="deleteHandle('单删', scope.row.id)">删除</el-button>
-            <el-button size="mini" type="primary" @click="handleStartOrStop(scope.row)">{{ scope.row.status !== 1 ? "起售"
-              : "停售"
-            }}</el-button>
+            <div class="operation-actions">
+              <el-button type="text" size="small" class="blueBug" 
+                @click="handleEditEmp(scope.row)">
+                修改
+              </el-button>
+              <el-button type="text" size="small" class="delBut"
+                @click="deleteHandle('单删', scope.row.id)">
+                删除
+              </el-button>
+              <el-button type="text" size="small" class="non" 
+                :class="{
+                  blueBug: scope.row.status == '0',
+                  delBut: scope.row.status != '0'
+                }" 
+                @click="handleStartOrStop(scope.row)">
+                  {{ scope.row.status !== 1 ? "起售": "停售"}}
+              </el-button>
+            </div>
           </template>
         </el-table-column>
       </el-table>
@@ -80,7 +94,7 @@ export default {
   },
   methods: {
     //初始化页面
-    init(){
+    init() {
       getCategoryByType({ type: 2 }).then(res => {
         if (res.data.code === 1) {
           this.categoryOptions = res.data.data

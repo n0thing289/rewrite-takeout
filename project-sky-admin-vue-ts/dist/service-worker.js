@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/3.6.3/workbox-sw.js");
 
 importScripts(
-  "precache-manifest.44b940393dbe5b05f68fbb6663fc0e3a.js"
+  "precache-manifest.32c5d3a1542aa2f3956f9b77603cb8cc.js"
 );
 
 workbox.core.setCacheNameDetails({prefix: "project-sky-admin-vue-ts"});

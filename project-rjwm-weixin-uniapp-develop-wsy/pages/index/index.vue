@@ -10,11 +10,11 @@
           <!-- 上部 -->
           <view class="info_top">
             <view class="info_top_left">
-              <image class="logo_ruiji" src="../../static/logo_ruiji.png"></image>
+              <image class="logo_ruiji" src="../../static/mark.svg"></image>
             </view>
             <view class="info_top_right">
               <view class="right_title">
-                <text>苍穹外卖</text>
+                <text>wk的外卖</text>
                 <view class="businessStatus" v-if="shopStatus === 1">营业中</view>
                 <view class="businessStatus close" v-else>休息中</view>
               </view>
@@ -30,7 +30,7 @@
           <!-- 下部---信息简介 -->
           <view class="info_bottom">
             <view>
-              <view class="word">苍穹餐厅为顾客打造专业的大众化美食外送餐饮</view>
+              <view class="word">为顾客打造专业的大众化美食外送餐饮</view>
               <view class="address">
                 <icon></icon>
                 {{ shopInfo().shopAddress || "商家店铺获取中.." }}

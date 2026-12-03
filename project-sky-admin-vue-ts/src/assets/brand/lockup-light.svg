@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88" role="img" aria-labelledby="title">
+  <title id="title">食序商家经营台</title>
+  <defs>
+    <linearGradient id="lockup-bg" x1="18" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24594E"/>
+      <stop offset="1" stop-color="#143B34"/>
+    </linearGradient>
+    <linearGradient id="lockup-accent" x1="34" y1="21" x2="67" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB75E"/>
+      <stop offset="1" stop-color="#FF6B3D"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="5" y="10" width="68" height="68" rx="19" fill="url(#lockup-bg)" stroke="#8FB4A6" stroke-opacity=".35"/>
+    <circle cx="56" cy="20" r="3.1" fill="#F4C75D"/>
+    <path d="M15 43h48" fill="none" stroke="#FFF8EC" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M21 44c1.3 12.1 8.3 19.2 18 19.2S55.7 56.1 57 44" fill="none" stroke="#FFF8EC" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M28 37.4c-3.5-5 .8-9.7 5.2-6.4 3.5 2.6 6.1.5 5-3.4" fill="none" stroke="url(#lockup-accent)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M43 29.2c-3-3.2.2-6.2 3.3-4.1 3.1 2.1 5 .4 4.3-2.6" fill="none" stroke="#F4C75D" stroke-width="3" stroke-linecap="round"/>
+    <path d="m34 49.6 3.9 3.9 8.1-9.3" fill="none" stroke="#FF6B3D" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="91" y="42" fill="#FFF8EC" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="700" letter-spacing="1">食序</text>
+  <circle cx="177" cy="34" r="3" fill="#FF7650"/>
+  <text x="91" y="61" fill="#C3D8CF" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="11" font-weight="500" letter-spacing="3">商家经营台</text>
+  <text x="222" y="61" fill="#88A89D" font-family="Arial,sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.5">MERCHANT</text>
+</svg>

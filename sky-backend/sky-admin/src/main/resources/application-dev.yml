@@ -5,12 +5,12 @@ sky:
   datasource:
     username: root
     password: YOUR_PASSWORD
-    host: localhost
+    host: 206.187.202.181
     port: 3306
     database: sky_take_out
   # redis配置
   redis:
-    host: 127.0.0.1
+    host: 206.187.202.181
     port: 6379
     password: YOUR_PASSWORD
     database: 1

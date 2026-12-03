@@ -39,7 +39,7 @@ public class UserController {
                 "deliveryFee", 6,
                 "shopName", "小店",
                 "shopId", "999",
-                "shopAddress", "广东省佛山市高明区荷城街道江湾广场沙县小吃");
+                "shopAddress", "广东省佛山市高明区荷城街道学府路8号");
         JSONObject json = (JSONObject) JSON.toJSON(vo);
         json.putAll(hashMap);
         return Result.success(null, json);

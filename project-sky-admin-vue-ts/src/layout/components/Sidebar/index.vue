@@ -13,12 +13,13 @@
       /> -->
       <div v-if="!isCollapse"
            class="sidebar-logo">
-        <img src="@/assets/login/logo.png"
-             style="width: 120px; height: 31px">
+        <img src="@/assets/brand/lockup-dark.svg"
+             alt="食序商家经营台">
       </div>
       <div v-else
            class="sidebar-logo-mini">
-        <img src="@/assets/login/mini-logo.png">
+        <img src="@/assets/brand/mark.svg"
+             alt="食序">
       </div>
     </div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
@@ -136,16 +137,22 @@ export default class extends Vue {
 .logo {
   text-align: center;
   background-color: #ffc100;
-  padding: 15px 0 0;
+  padding: 10px 0 0;
   height: 60px;
   img {
     display: inline-block;
   }
 }
+.sidebar-logo {
+  img {
+    width: 144px;
+    height: auto;
+  }
+}
 .sidebar-logo-mini {
   img {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
   }
 }
 .el-scrollbar {
@@ -157,6 +164,6 @@ export default class extends Vue {
   border: none;
   height: calc(95vh - 23px);
   width: 100% !important;
-  padding: 47px 15px 0;
+  padding: 30px 12px 0;
 }
 </style>
