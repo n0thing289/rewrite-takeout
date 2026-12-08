@@ -99,15 +99,5 @@ management:
   endpoint:
     health:
       show-details: always # 显示健康检查详细信息
-
-sky:
-#  jwt配置
-  jwt:
-    adminSecretKey: ${sky.jwt.adminSecretKey}
-    adminTtl: ${sky.jwt.adminTtl}
-    adminTokenName: ${sky.jwt.adminTokenName}
-
-    userSecretKey: ${sky.jwt.userSecretKey}
-    userTtl: ${sky.jwt.userTtl}
-    userTokenName: ${sky.jwt.userTokenName}
-  # OSS 密钥请写在 application-dev.yml / application-pro.yml（这两个文件不提交仓库）
+# jwt 配置请写在 application-dev.yml / application-pro.yml（这两个文件不提交仓库）
+# OSS 密钥请写在 application-dev.yml / application-pro.yml（这两个文件不提交仓库）
