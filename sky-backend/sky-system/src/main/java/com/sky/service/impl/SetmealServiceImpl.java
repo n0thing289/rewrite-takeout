@@ -42,6 +42,9 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
         implements SetmealService {
 
     @Resource
+    private AliOSSUtils aliOSSUtils;
+
+    @Resource
     private SetmealMapper setmealMapper;
 
     @Resource
@@ -132,7 +135,7 @@ public class SetmealServiceImpl extends ServiceImpl<SetmealMapper, Setmeal>
                 .map(Setmeal::getImage)
                 .toList();
         imgs.forEach(img -> {
-            AliOSSUtils.removeByImgUrl(img);
+            aliOSSUtils.removeByImgUrl(img);
         });
         //setmeal
         setmealMapper.deleteByIds(ids_long);

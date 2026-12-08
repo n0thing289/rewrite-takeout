@@ -1,37 +1,41 @@
 package com.sky.properties;
 
+import lombok.Data;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
+
 /**
- * 阿里云OSS的密钥文件
+ * 阿里云 OSS 配置
+ * 密钥统一写在 application-dev.yml / application-pro.yml 中，
+ * 这两个文件不提交仓库（见根目录 .gitignore）
  */
-//@Component
-//@ConfigurationProperties(prefix = "sky.aliyunOSS")
-//@Data
+@Component
+@ConfigurationProperties(prefix = "sky.aliyunoss")
+@Data
 public class OSSProperties {
 
     /**
-     * AccessKeyId，从环境变量 ALIYUN_OSS_AK 读取（禁止硬编码提交）
+     * AccessKeyId
      */
-    public static final String ACCESS_KEY_ID = resolve("ALIYUN_OSS_AK");
-    public static final String ENDPOINT =  "oss-cn-shenzhen.aliyuncs.com";
-    /**
-     * AccessKeySecret，从环境变量 ALIYUN_OSS_SK 读取（禁止硬编码提交）
-     */
-    public static final String ACCESS_KEY_SECRET = resolve("ALIYUN_OSS_SK");
-    public static final String BUCKET_NAME = "sky-take-out-weikai";
-    public static final String REGION = "cn-shenzhen";
+    private String aliyunKeyId;
 
     /**
-     * 优先读环境变量，其次读 JVM 系统属性；都没有则给出明确提示
+     * AccessKeySecret
      */
-    private static String resolve(String key) {
-        String value = System.getenv(key);
-        if (value == null || value.isBlank()) {
-            value = System.getProperty(key);
-        }
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException(
-                    "缺少 OSS 密钥配置，请设置环境变量或启动参数：" + key);
-        }
-        return value;
-    }
+    private String aliyunKeySecret;
+
+    /**
+     * Endpoint
+     */
+    private String endpoint = "oss-cn-shenzhen.aliyuncs.com";
+
+    /**
+     * Bucket 名称
+     */
+    private String bucketName = "sky-take-out-weikai";
+
+    /**
+     * 地域
+     */
+    private String region = "cn-shenzhen";
 }

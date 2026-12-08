@@ -1,61 +1,65 @@
 package com.sky.utils;
 
-import com.aliyun.oss.*;
+import com.aliyun.oss.ClientException;
+import com.aliyun.oss.ClientBuilderConfiguration;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSClientBuilder;
+import com.aliyun.oss.OSSException;
 import com.aliyun.oss.common.auth.DefaultCredentialProvider;
 import com.aliyun.oss.common.comm.SignVersion;
 import com.aliyun.oss.model.Bucket;
 import com.aliyun.oss.model.PutObjectRequest;
-import com.aliyun.oss.model.PutObjectResult;
 import com.sky.exception.BaseException;
 import com.sky.properties.OSSProperties;
+import jakarta.annotation.PostConstruct;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayInputStream;
 import java.util.List;
 
 /**
  * 封装好的阿里云oss工具类
+ * 配置来自 OSSProperties（application-{profile}.yml 的 sky.aliyunOSS）
  */
 @Slf4j
+@Component
+@RequiredArgsConstructor
 public class AliOSSUtils {
 
-    private static final String accessKeyId = OSSProperties.ACCESS_KEY_ID;
-    private static final String endpoint = OSSProperties.ENDPOINT;
-    private static final String accessKeySecret = OSSProperties.ACCESS_KEY_SECRET;
-    private static final String bucketName = OSSProperties.BUCKET_NAME;
-    private static final String region = OSSProperties.REGION;
+    private final OSSProperties ossProperties;
 
-    static {
+    /**
+     * 启动时检测一次 OSS 连通性；配置缺失或网络不通只告警，不阻断启动
+     */
+    @PostConstruct
+    public void checkOss() {
         try {
-            //启动 检测oss服务
-            OSS ossClient = start(accessKeyId, accessKeySecret, region, endpoint);
-            // 列出当前用户的所有Bucket
+            OSS ossClient = start();
             List<Bucket> buckets = ossClient.listBuckets();
             log.info("成功连接到OSS服务，当前账号下的Bucket列表：");
             if (buckets.isEmpty()) {
-                System.out.println("当前账号下暂无Bucket");
+                log.info("当前账号下暂无Bucket");
             } else {
-                for (Bucket bucket : buckets) {
-                    System.out.println("- " + bucket.getName());
-                }
+                buckets.forEach(bucket -> log.info("- {}", bucket.getName()));
             }
+            ossClient.shutdown();
         } catch (Exception e) {
-            throw new BaseException("ALIOSS客户端构建异常: " + e.getMessage());
+            log.warn("ALIOSS客户端构建异常（不影响启动）: {}", e.getMessage());
         }
     }
 
     /**
      * 根据配置创建oss客户端
-     *
-     * @param accessKeyId
-     * @param accessKeySecret
-     * @param region
-     * @param endpoint
-     * @return oss客户端
      */
-    public static OSS start(String accessKeyId, String accessKeySecret, String region, String endpoint) {
+    public OSS start() {
+        String accessKeyId = ossProperties.getAliyunKeyId();
+        if (accessKeyId == null || accessKeyId.isBlank()) {
+            throw new BaseException("缺少 OSS 配置：请检查 application-{profile}.yml 中的 sky.aliyunOSS.aliyunKeyId");
+        }
         DefaultCredentialProvider provider = new DefaultCredentialProvider(
-                accessKeyId, accessKeySecret
+                accessKeyId, ossProperties.getAliyunKeySecret()
         );
         // 配置客户端参数
         ClientBuilderConfiguration clientBuilderConfiguration = new ClientBuilderConfiguration();
@@ -65,8 +69,8 @@ public class AliOSSUtils {
         return OSSClientBuilder.create()
                 .credentialsProvider(provider)
                 .clientConfiguration(clientBuilderConfiguration)
-                .region(region)
-                .endpoint(endpoint)
+                .region(ossProperties.getRegion())
+                .endpoint(ossProperties.getEndpoint())
                 .build();
     }
 
@@ -76,14 +80,14 @@ public class AliOSSUtils {
      * @param bytes
      * @param objectName
      */
-    public static String upload(byte[] bytes, String objectName) {
+    public String upload(byte[] bytes, String objectName) {
         OSS oss = null;
         try {
             log.info("oss: 即将上传{}", objectName);
-            oss = start(accessKeyId, accessKeySecret, region, endpoint);
+            oss = start();
             PutObjectRequest objectRequest = new PutObjectRequest(
-                    bucketName, objectName, new ByteArrayInputStream(bytes));
-            PutObjectResult result = oss.putObject(objectRequest);
+                    ossProperties.getBucketName(), objectName, new ByteArrayInputStream(bytes));
+            oss.putObject(objectRequest);
         } catch (OSSException oe) {
             String builder = "Caught an OSSException, which means your request made it to OSS, \n" +
                     "but was rejected with an error response for some reason.\n" +
@@ -107,9 +111,9 @@ public class AliOSSUtils {
         //文件访问路径规则 https://BucketName.Endpoint/ObjectName
         StringBuilder stringBuilder = new StringBuilder("https://");
         stringBuilder
-                .append(bucketName)
+                .append(ossProperties.getBucketName())
                 .append(".")
-                .append(endpoint)
+                .append(ossProperties.getEndpoint())
                 .append("/")
                 .append(objectName);
 
@@ -123,29 +127,29 @@ public class AliOSSUtils {
      *
      * @param imgUrl
      */
-    public static void removeByImgUrl(String imgUrl) {
+    public void removeByImgUrl(String imgUrl) {
         String objectName = imgUrl.substring(imgUrl.lastIndexOf("/") + 1);
         OSS ossClient = null;
         try {
             //构建客户端
-            ossClient = start(accessKeyId, accessKeySecret, region, endpoint);
+            ossClient = start();
             // 删除文件或目录。如果要删除目录，目录必须为空。
-            ossClient.deleteObject(bucketName, objectName);
-            if (!ossClient.doesObjectExist(bucketName, objectName)) {
-                System.out.println(objectName + "删除成功");
+            ossClient.deleteObject(ossProperties.getBucketName(), objectName);
+            if (!ossClient.doesObjectExist(ossProperties.getBucketName(), objectName)) {
+                log.info("{}删除成功", objectName);
             }
         } catch (OSSException oe) {
-            System.out.println("Caught an OSSException, which means your request made it to OSS, "
+            log.error("Caught an OSSException, which means your request made it to OSS, "
                     + "but was rejected with an error response for some reason.");
-            System.out.println("Error Message:" + oe.getErrorMessage());
-            System.out.println("Error Code:" + oe.getErrorCode());
-            System.out.println("Request ID:" + oe.getRequestId());
-            System.out.println("Host ID:" + oe.getHostId());
+            log.error("Error Message: {}", oe.getErrorMessage());
+            log.error("Error Code: {}", oe.getErrorCode());
+            log.error("Request ID: {}", oe.getRequestId());
+            log.error("Host ID: {}", oe.getHostId());
         } catch (ClientException ce) {
-            System.out.println("Caught an ClientException, which means the client encountered "
+            log.error("Caught an ClientException, which means the client encountered "
                     + "a serious internal problem while trying to communicate with OSS, "
                     + "such as not being able to access the network.");
-            System.out.println("Error Message:" + ce.getMessage());
+            log.error("Error Message: {}", ce.getMessage());
         } finally {
             if (ossClient != null) {
                 ossClient.shutdown();

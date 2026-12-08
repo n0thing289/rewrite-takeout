@@ -6,6 +6,7 @@ import com.sky.utils.AliOSSUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,6 +21,9 @@ import java.util.UUID;
 @Slf4j
 @Tag(name = "通用接口", description = "文件上下传")
 public class CommonController {
+
+    @Resource
+    private AliOSSUtils aliOSSUtils;
 
     /**
      * 文件上传
@@ -36,7 +40,7 @@ public class CommonController {
             String extra = filename.substring(filename.lastIndexOf("."));
             String finalName = UUID.randomUUID() + extra;
             //上传到阿里云 oos
-            String upload = AliOSSUtils.upload(file.getBytes(), finalName);
+            String upload = aliOSSUtils.upload(file.getBytes(), finalName);
             return Result.success(null, upload);
         } catch (Exception e) {
             throw new BaseException("文件上传异常: " + e.getMessage());

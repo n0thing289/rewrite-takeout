@@ -1,11 +1,11 @@
-# 移动软开工作室 柜中服务器配置
+# 生产环境配置模板：复制为 application-pro.yml 后填写真实值，不要提交
 server:
   port: 8010 #默认8010
 sky:
   # mysql配置
   datasource:
-    username: root
-    password: YOUR_PASSWORD
+    username: 请填写
+    password: 请填写
     host: 127.0.0.1
     port: 3306
     database: sky_take_out
@@ -13,14 +13,18 @@ sky:
   redis:
     host: 127.0.0.1
     port: 6379
-    password: YOUR_PASSWORD
+    password: 请填写
     database: 1
   # jwt配置
   jwt:
-    adminSecretKey: YOUR_JWT_SECRET
+    adminSecretKey: 请填写
     adminTtl: 2592000000
     adminTokenName: token
 
-    userSecretKey: YOUR_JWT_SECRET
+    userSecretKey: 请填写
     userTtl: 2592000000
     userTokenName: authentication
+  # 阿里云OSS（密钥不要提交）
+  aliyunOSS:
+    aliyunKeyId: 请填写
+    aliyunKeySecret: 请填写

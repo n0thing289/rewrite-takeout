@@ -1,1 +1,5 @@
 /开发记录-笔记/ubuntu安装nvidia环境.md
+
+# 本地/生产环境配置（含数据库密码与密钥，禁止提交）
+sky-backend/sky-admin/src/main/resources/application-dev.yml
+sky-backend/sky-admin/src/main/resources/application-pro.yml

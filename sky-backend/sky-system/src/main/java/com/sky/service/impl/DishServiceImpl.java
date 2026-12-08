@@ -38,6 +38,9 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
         implements DishService {
 
     @Resource
+    private AliOSSUtils aliOSSUtils;
+
+    @Resource
     private DishMapper dishMapper;
 
     @Resource
@@ -90,7 +93,7 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish>
                 .in(Dish::getId, ids));
         List<String> imgs = dishes.stream().map(dish -> dish.getImage()).collect(Collectors.toList());
         for (String img : imgs) {
-            AliOSSUtils.removeByImgUrl(img);
+            aliOSSUtils.removeByImgUrl(img);
         }
         //dish表做删除处理
         int i = dishMapper.deleteByIds(ids);
