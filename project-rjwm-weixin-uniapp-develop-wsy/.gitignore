@@ -5,7 +5,7 @@ yarn-debug.log*
 yarn-error.log*
 package-lock.json
 tests/**/coverage/
-
+unpackage/
 # Editor directories and files
 .DS_Store
 .idea

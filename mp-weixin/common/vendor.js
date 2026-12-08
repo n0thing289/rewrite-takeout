@@ -20507,8 +20507,8 @@ function createAnimation(option, _this) {
 Object.defineProperty(exports, "__esModule", { value: true });exports.baseUrl = void 0;
 
 //var baseUrl = 'http://weikai.asia/sky';//请求nginx，由nginx将请求转发到后端服务
-var baseUrl = 'http://localhost:8080';
-//var baseUrl = 'https://c223c79.r2.cpolar.top';
+var baseUrl = 'https://takeout-backend.sssky.top';
+// var baseUrl = 'http://localhost:8080';
 
 exports.baseUrl = baseUrl;
 
