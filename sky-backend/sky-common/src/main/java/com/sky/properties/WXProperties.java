@@ -1,9 +1,26 @@
 package com.sky.properties;
 
+import lombok.Data;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
+
 /**
- * TODO 如果将来需要部署上去，且上传到gitee，这里到时候要用另一个文件做读取，不能写在这里
+ * 微信小程序配置
+ * appid 与 secret 写在 application-dev.yml / application-pro.yml 中，
+ * 这两个文件不提交仓库（见根目录 .gitignore）
  */
+@Component
+@ConfigurationProperties(prefix = "sky.wechat")
+@Data
 public class WXProperties {
-    public static final String appid = "YOUR_WECHAT_APPID";
-    public static final String secret = "YOUR_WECHAT_APPSECRET";
+
+    /**
+     * 小程序 AppID
+     */
+    private String appid;
+
+    /**
+     * 小程序 AppSecret
+     */
+    private String secret;
 }

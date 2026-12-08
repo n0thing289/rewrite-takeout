@@ -41,6 +41,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
     @Resource
     private JwtProperties jwtProperties;
 
+    @Resource
+    private WXProperties wxProperties;
+
     /**
      * 登陆
      *
@@ -86,7 +89,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
         try {
             client = HttpClientBuilder.create().build();
             String requestUrl = String.format("https://api.weixin.qq.com/sns/jscode2session?appid=%s&secret=%s&js_code=%s&grant_type=%s",
-                    WXProperties.appid, WXProperties.secret, code, "authorization_code");
+                    wxProperties.getAppid(), wxProperties.getSecret(), code, "authorization_code");
             HttpGet request = new HttpGet(requestUrl);
             response = client.execute(request);
             InputStream content = response.getEntity().getContent();

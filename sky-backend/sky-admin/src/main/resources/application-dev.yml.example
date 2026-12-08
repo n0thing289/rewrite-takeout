@@ -34,6 +34,10 @@ sky:
     endpoint: oss-cn-shenzhen.aliyuncs.com  # OSS 访问域名，深圳地域；换地域要同步改
     bucketName: 请填写                     # OSS Bucket 名称，需与地域一致
     region: cn-shenzhen                    # OSS 地域标识，必须和 endpoint 对应
+  # ---------- 微信小程序 ----------
+  wechat:
+    appid: 请填写                           # 小程序 AppID，微信公众平台 → 开发管理 → 开发设置
+    secret: 请填写                          # 小程序 AppSecret，泄露后需在公众平台重置
 # ---------- Spring 主配置 ----------
 spring:
   main:
