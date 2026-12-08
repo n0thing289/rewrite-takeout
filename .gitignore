@@ -3,3 +3,11 @@
 # 本地/生产环境配置（含数据库密码与密钥，禁止提交）
 sky-backend/sky-admin/src/main/resources/application-dev.yml
 sky-backend/sky-admin/src/main/resources/application-pro.yml
+
+# 小程序前端配置（含AppID，参照同名 .example 模板本地填写）
+mp-weixin/project.config.json
+sky-frontend-user/manifest.json
+project-rjwm-weixin-uniapp-develop-wsy/manifest.json
+# uniapp 编译产物中的配置（构建时自动生成）
+project-rjwm-weixin-uniapp-develop-wsy/unpackage/dist/build/mp-weixin/project.config.json
+project-rjwm-weixin-uniapp-develop-wsy/unpackage/dist/dev/mp-weixin/project.config.json
