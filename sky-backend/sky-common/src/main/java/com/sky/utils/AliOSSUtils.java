@@ -54,12 +54,14 @@ public class AliOSSUtils {
      * 根据配置创建oss客户端
      */
     public OSS start() {
-        String accessKeyId = ossProperties.getAliyunKeyId();
-        if (accessKeyId == null || accessKeyId.isBlank()) {
-            throw new BaseException("缺少 OSS 配置：请检查 application-{profile}.yml 中的 sky.aliyunOSS.aliyunKeyId");
-        }
+        String accessKeyId = require("aliyunKeyId", ossProperties.getAliyunKeyId());
+        String accessKeySecret = require("aliyunKeySecret", ossProperties.getAliyunKeySecret());
+        String endpoint = require("endpoint", ossProperties.getEndpoint());
+        String region = require("region", ossProperties.getRegion());
+        // bucketName 在 upload / removeByImgUrl 中使用，一并提前校验
+        require("bucketName", ossProperties.getBucketName());
         DefaultCredentialProvider provider = new DefaultCredentialProvider(
-                accessKeyId, ossProperties.getAliyunKeySecret()
+                accessKeyId, accessKeySecret
         );
         // 配置客户端参数
         ClientBuilderConfiguration clientBuilderConfiguration = new ClientBuilderConfiguration();
@@ -69,9 +71,16 @@ public class AliOSSUtils {
         return OSSClientBuilder.create()
                 .credentialsProvider(provider)
                 .clientConfiguration(clientBuilderConfiguration)
-                .region(ossProperties.getRegion())
-                .endpoint(ossProperties.getEndpoint())
+                .region(region)
+                .endpoint(endpoint)
                 .build();
+    }
+
+    private static String require(String name, String value) {
+        if (value == null || value.isBlank()) {
+            throw new BaseException("缺少 OSS 配置：请检查 application-{profile}.yml 中的 sky.aliyunOSS." + name);
+        }
+        return value;
     }
 
     /**

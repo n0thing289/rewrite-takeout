@@ -28,3 +28,6 @@ sky:
   aliyunOSS:
     aliyunKeyId: 请填写
     aliyunKeySecret: 请填写
+    endpoint: oss-cn-shenzhen.aliyuncs.com
+    bucketName: 请填写
+    region: cn-shenzhen

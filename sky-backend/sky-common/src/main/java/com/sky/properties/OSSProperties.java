@@ -27,15 +27,15 @@ public class OSSProperties {
     /**
      * Endpoint
      */
-    private String endpoint = "oss-cn-shenzhen.aliyuncs.com";
+    private String endpoint;
 
     /**
      * Bucket 名称
      */
-    private String bucketName = "sky-take-out-weikai";
+    private String bucketName;
 
     /**
      * 地域
      */
-    private String region = "cn-shenzhen";
+    private String region;
 }
